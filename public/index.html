@@ -2,7 +2,7 @@
 <html lang="en" data-slam="uso">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>drillo.pro</title>
 <meta name="description" content="drillo.pro – plan treningu tenisowego w 15 sekund, porady meczowe, dziennik treningów i karta zawodnika.">
 <meta name="theme-color" content="#0B132B">
@@ -42,10 +42,10 @@ html[data-slam=rg]{--img:url(bg/rg.jpg)}html[data-slam=wim]{--img:url(bg/wim.jpg
 .bgfade{position:absolute;left:0;right:0;top:0;height:120vh;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,.4) 38%,rgba(0,0,0,0) 100%)}
 body{position:relative;isolation:isolate;display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}body>.wrap,body>main,body>section{width:100%}
 .panel,.card,.dock,.pop,.modal{-webkit-backdrop-filter:blur(18px) saturate(1.2);backdrop-filter:blur(18px) saturate(1.2)}
-.botfade{position:fixed;left:0;right:0;bottom:0;height:150px;z-index:25;pointer-events:none;background:linear-gradient(0deg,rgba(0,0,0,.96) 0%,rgba(0,0,0,.7) 35%,rgba(0,0,0,0) 100%);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);-webkit-mask-image:linear-gradient(0deg,#000 55%,transparent);mask-image:linear-gradient(0deg,#000 55%,transparent)}
+.botfade{position:fixed;left:0;right:0;bottom:-80px;height:calc(230px + env(safe-area-inset-bottom));z-index:25;pointer-events:none;background:linear-gradient(0deg,#000 0%,#000 calc(80px + env(safe-area-inset-bottom)),rgba(0,0,0,.7) 60%,rgba(0,0,0,0) 100%);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);-webkit-mask-image:linear-gradient(0deg,#000 65%,transparent);mask-image:linear-gradient(0deg,#000 65%,transparent)}
 .cfg .sub{font-style:italic}
 .shead{text-shadow:0 1px 12px rgba(0,0,0,.35)}
-html{color-scheme:light}html[data-slam=uso]{color-scheme:dark}
+html{color-scheme:light;background:#000}html[data-slam=uso]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--onbg);font:16px/1.55 'Plus Jakarta Sans',system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip;transition:background-color .4s,color .4s}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -53,7 +53,7 @@ button:focus-visible{outline:3px solid #111;outline-offset:2px;box-shadow:0 0 0 
 .tn{font-variant-numeric:tabular-nums}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
 .top{position:sticky;top:0;z-index:30;background:transparent;transition:background-color .4s}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:64px;padding-block:8px}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:64px;padding-block:calc(8px + env(safe-area-inset-top)) 8px}
 .mark{font-weight:800;font-size:28px;letter-spacing:.005em;display:inline-flex;align-items:baseline;gap:.07em;white-space:nowrap;color:var(--onbg)}
 .mark svg{width:.42em;height:.42em;margin:0;align-self:baseline;transform:translateY(.02em);flex:none}
 .mark>span:nth-of-type(2){opacity:.86}
@@ -280,7 +280,7 @@ input.ta{height:46px}
 .wall{fill:#E9E3D7;stroke:#4B4B4B;stroke-width:.06}
 .bl{fill:var(--ball);stroke:#1C1917;stroke-width:.05}
 /* timer dock */
-.dock{position:fixed;left:50%;bottom:12px;transform:translate(-50%,140%);width:min(720px,calc(100% - 20px));z-index:40;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:22px;box-shadow:0 18px 50px -12px rgba(0,0,0,.45);padding:12px 12px 12px 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;transition:transform .35s ease}
+.dock{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translate(-50%,140%);width:min(720px,calc(100% - 20px));z-index:40;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:22px;box-shadow:0 18px 50px -12px rgba(0,0,0,.45);padding:12px 12px 12px 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;transition:transform .35s ease}
 .dock{visibility:hidden}.dock.open{transform:translate(-50%,0);visibility:visible}
 .dock .lbl{font-size:13px;color:var(--muted);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dock .lbl b{color:var(--ink)}

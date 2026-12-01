@@ -1,5 +1,9 @@
 # drillo.pro — wersje
 
+## 0.01 · poprawka 1
+- Dół ekranu: przyciemnienie z rozmyciem sięga pod samą krawędź (także pod pasek przeglądarki i strefę gestów iPhone’a), bez odsłoniętego pasa.
+- Obsługa wycięć ekranu (safe area): górna belka i timer nie wchodzą pod notch ani pasek domowy.
+
 ## 0.01 — pierwsza publikacja na drillo.pro
 - Trening: generator sesji (solo / 1 na 1 / 3 graczy, poziom, cel, czas), 4 fazy, 51 ćwiczeń z diagramami, blokada i losowanie, timer na korcie, udostępnianie planu.
 - Mecz: pytania przedmeczowe, plan meczowy oparty na literaturze, wynik i czas na górze, Coach na przerwie, zakończ set / mecz.
