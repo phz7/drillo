@@ -224,6 +224,32 @@ input.ta{height:46px}
 .sbm{width:100%}
 .savec{width:min(300px,78vw)}.motb{width:min(300px,78vw);justify-content:center}
 body,body *{touch-action:manipulation}.pcard,.pcard *{touch-action:none}
+.newsb{position:relative}.newsb[aria-pressed=true]{background:var(--hi);color:var(--hink);border-color:var(--hi)}
+.ndot{position:absolute;top:7px;right:7px;width:9px;height:9px;border-radius:50%;background:#FF5A5F;box-shadow:0 0 0 2px rgba(0,0,0,.4)}
+.iwm{display:flex;flex-wrap:wrap;align-items:baseline;gap:.25em}.wm{display:inline-flex;align-items:baseline;gap:.07em;font-weight:800;letter-spacing:.005em}.wm svg{width:.42em;height:.42em}.wm>span{opacity:.86}
+.hhero .kpis{margin-top:4px}.hgo{display:grid;grid-template-columns:1fr 1fr;gap:8px}.hgo .cta{grid-column:1/-1;margin:0}.hgo .btn{justify-content:center}
+.hslam{position:relative;border-radius:22px;overflow:hidden;color:#fff;min-height:240px;box-shadow:0 20px 40px -24px rgba(0,0,0,.5)}
+.hsbg{position:absolute;inset:0;background:center/cover}.hslam::after{content:'';position:absolute;inset:0;background:linear-gradient(160deg,rgba(0,0,0,.15),rgba(0,0,0,.7))}
+.hsin{position:relative;z-index:1;padding:20px}.hsk{margin:0 0 8px;font-size:13px;font-weight:700;opacity:.85}
+.hsrow{display:flex;align-items:center;gap:14px}.hsac{font-size:clamp(48px,14vw,72px);line-height:.9;font-weight:800;letter-spacing:-.03em}.hsmeta{font-size:14px;font-weight:600;line-height:1.4;opacity:.92}
+.cd{display:flex;gap:8px;margin:16px 0 10px;font-weight:700}.cd span{background:rgba(0,0,0,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:8px 10px;display:grid;justify-items:center;font-size:11px;min-width:58px}.cd b{font-size:24px;line-height:1.1}
+div.cd:not(#cd){font-size:18px}
+.hsch{margin:0 0 12px;font-size:13px;opacity:.85}
+.hslam .btn{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.4);color:#fff}
+.hcal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.hcc{position:relative;overflow:hidden;border:0;border-radius:16px;min-height:96px;padding:10px;color:#fff;text-align:left;display:grid;align-content:end;gap:2px;background:var(--img) center/cover}
+.hcc::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.72))}.hcc>*{position:relative}.hcc b{font-size:22px;font-weight:800;line-height:1}.hcc span{font-size:11px;opacity:.9}.hcc em{font-style:normal;font-size:12px;font-weight:800}
+.h2c{display:grid;gap:16px}@media(min-width:720px){.h2c{grid-template-columns:1fr 1fr}}
+.hh{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:17px}.hh .ic{color:var(--pt)}
+.chx{font-size:16px;font-weight:700;margin:0 0 6px;line-height:1.4}
+.okb{display:flex;align-items:center;gap:8px;background:var(--tint);border-radius:12px;padding:12px;font-weight:700;color:var(--pt)}
+.qopts{display:grid;gap:8px;margin-top:8px}.qopts .pill{text-align:left}.qopts .pill.ok{border-color:#34C759;background:rgba(52,199,89,.18)}.qopts .pill.bad{border-color:#FF5A5F;background:rgba(255,90,95,.16)}.qopts .pill:disabled{cursor:default;opacity:1}
+.qres{font-weight:700;margin:10px 0 0;font-size:14px}.qres.g{color:#34C759}.qres.r{color:#FF5A5F}
+.news{display:grid;gap:10px}@media(min-width:720px){.news{grid-template-columns:1fr 1fr}}
+.nw{border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:6px;align-content:start}
+.nwt{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);font-weight:700}.ntag{background:var(--tint);color:var(--pt);padding:3px 8px;border-radius:999px}.nnew{margin-left:auto;background:#FF5A5F;color:#fff;padding:2px 7px;border-radius:999px;font-size:11px}
+.nw h4{margin:0;font-size:16px;line-height:1.25}.nw p{margin:0;font-size:14px;line-height:1.5}.nw a{font-size:13px;font-weight:700;color:var(--pt);text-decoration:none}
+@media(max-width:440px){.ver{display:none}.slam{min-width:33px;padding:0 5px;font-size:11.5px}.gear{width:40px;height:40px}.tr{gap:5px}}
 .foot{margin-top:auto;position:relative;z-index:26;text-align:center;font-size:12px;color:rgba(255,255,255,.7);padding:4px 16px calc(10px + env(safe-area-inset-bottom))}
 .modal .btn{border-color:var(--line);background:var(--card);color:var(--ink)}
 .modal .btn.pri{background:var(--ink);color:var(--card);border-color:var(--ink)}
@@ -311,7 +337,7 @@ body,body *{touch-action:manipulation}.pcard,.pcard *{touch-action:none}
 <div class="bgimg" aria-hidden="true"></div><div class="topfade" aria-hidden="true"></div><div class="bgfade" aria-hidden="true"></div>
 <header class="top" id="hdr"><div class="wrap">
   <div class="mark" aria-label="drillo.pro"><span class="w1">drillo</span><svg viewBox="0 0 24 24" aria-hidden="true"><defs><mask id="seam"><rect width="24" height="24" fill="#fff"/><path d="M4 4.6c4.2 3.6 4.2 11.2 0 14.8M20 4.6c-4.2 3.6-4.2 11.2 0 14.8" fill="none" stroke="#000" stroke-width="2.1" stroke-linecap="round"/></mask></defs><circle cx="12" cy="12" r="11.5" fill="#DDEE3A" mask="url(#seam)"/></svg><span>pro</span><em class="ver">v0.01</em></div>
-  <div class="tr">
+  <div class="tr"><button class="gear newsb" id="newsBtn"></button>
     <div class="slams" role="group" id="slams"></div>
     <div class="setw">
       <button class="gear" id="gear" aria-haspopup="true" aria-expanded="false"></button>
@@ -350,6 +376,7 @@ body,body *{touch-action:manipulation}.pcard,.pcard *{touch-action:none}
     <div class="cards" id="cards"></div>
   </section>
 </main>
+<section class="wrap mone hidden" id="homeView"></section>
 <section class="wrap mone hidden" id="matchView"></section>
 <section class="wrap grid hidden" id="postView"></section>
 <footer class="foot wrap">© 2026 drillo.pro · <span data-t="rights"></span> · v0.01</footer>
@@ -411,6 +438,7 @@ const I={
  flame:'<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
  down:'<path d="M12 15V3"/><path d="m7 10 5 5 5-5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>',
  phone:'<rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/>',
+ news:'<path d="M15 18h-5M18 14h-8"/><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0v-9a2 2 0 0 1 2-2h2"/><rect width="8" height="4" x="10" y="6" rx="1"/>',
  gear:'<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>'
 };
 const ic=(n)=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
@@ -583,10 +611,11 @@ t13:['Turniej serwisowy','Każdy serwuje po 5 punktów każdemu rywalowi z zasad
 const byId=Object.fromEntries(DB.map(d=>[d.id,d]));
 
 /* state */
+const START_HASH=location.hash;
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let saved={};try{saved=JSON.parse(localStorage.getItem('drillo')||'{}')}catch(e){}
 const navLang=((navigator.languages&&navigator.languages[0])||navigator.language||'en').toLowerCase().startsWith('pl')?'pl':'en';
-const st={mode:['match','post'].includes(saved.mode)?saved.mode:'train',cards:['light','dark'].includes(saved.cards)?saved.cards:null,corners:saved.corners==='sharp'?'sharp':'round',lang:LANGS[saved.lang]?saved.lang:navLang,slam:SLAMS.includes(saved.slam)?saved.slam:'uso',su:saved.su||'d',lv:saved.lv||'i',foc:saved.foc||['g'],dur:saved.dur||60,ids:[],locks:[false,false,false,false],gen:null};
+const st={mode:'home',cards:['light','dark'].includes(saved.cards)?saved.cards:null,corners:saved.corners==='sharp'?'sharp':'round',lang:LANGS[saved.lang]?saved.lang:navLang,slam:SLAMS.includes(saved.slam)?saved.slam:'uso',su:saved.su||'d',lv:saved.lv||'i',foc:saved.foc||['g'],dur:saved.dur||60,ids:[],locks:[false,false,false,false],gen:null};
 const save=()=>{try{localStorage.setItem('drillo',JSON.stringify({mode:st.mode,cards:st.cards,corners:st.corners,lang:st.lang,slam:st.slam,su:st.su,lv:st.lv,foc:st.foc,dur:st.dur}))}catch(e){}};
 const $=(id)=>document.getElementById(id);
 const T=()=>L[st.lang];
@@ -1060,7 +1089,7 @@ pl:{you:'Twój profil',tapCard:'Dotknij, aby zobaczyć kartę zawodnika',noName:
  statsNote:'Statystyki: twoja samoocena z wywiadu + nauka z treningów i meczów.',imgHint:'Przytrzymaj obraz, aby go zapisać lub udostępnić.',copyImg:'Kopiuj obraz',shareNow:'Udostępnij',saveImg:'Zapisz',imgCopied:'Obraz skopiowany',imgFail:'Nie udało się skopiować – przytrzymaj obraz',linkCopied:'Link do karty skopiowany',
  shared:'Udostępniona karta zawodnika',makeOwn:'Stwórz własną kartę',photoErr:'Nie udało się zapisać zdjęcia',
  st:['SER','FOR','BEK','WOL','RUC','PSY'],stL:['Serwis','Forhend','Bekhend','Wolej','Ruch','Psychika'],hand:{R:'P',L:'L'},rec:'W {w} · P {l}',
- iT:'Witaj w drillo.pro',iP:'Minuta wywiadu. Na jego podstawie powstanie twoja karta zawodnika, a tryb meczowy nie będzie musiał pytać o twoje mocne strony.',
+ iT:'Witaj w',iP:'Minuta wywiadu. Na jego podstawie powstanie twoja karta zawodnika, a tryb meczowy nie będzie musiał pytać o twoje mocne strony.',
  name:'Jak się nazywasz?',namePh:'Imię lub ksywka',handQ:'Którą ręką grasz?',handO:[['R','Prawą'],['L','Lewą']],lvlQ:'Twój poziom',yrsQ:'Od ilu lat grasz?',yrsO:[['0','Poniżej roku'],['1','1–3 lata'],['3','3–10 lat'],['10','Ponad 10 lat']],
  styleQ:'Twój styl gry',styleO:[['atk','Atak z głębi'],['def','Obrona i regularność'],['sv','Serwis i wolej'],['all','Wszechstronny']],weaponQ:'Twoja najmocniejsza broń',pressQ:'Co psuje ci się pod presją?',
  rateQ:'Oceń się (1–10)',save:'Zapisz profil',later:'Później'},
@@ -1068,7 +1097,7 @@ en:{you:'Your profile',tapCard:'Tap to see your player card',noName:'Player',pho
  statsNote:'Stats: your interview self-rating + what the app learns from practice and matches.',imgHint:'Press and hold the image to save or share it.',copyImg:'Copy image',shareNow:'Share',saveImg:'Save',imgCopied:'Image copied',imgFail:"Couldn't copy — press and hold the image",linkCopied:'Card link copied',
  shared:'Shared player card',makeOwn:'Create your own card',photoErr:"Couldn't save the photo",
  st:['SRV','FH','BH','VOL','MOV','MEN'],stL:['Serve','Forehand','Backhand','Volley','Movement','Mental'],hand:{R:'R',L:'L'},rec:'W {w} · L {l}',
- iT:'Welcome to drillo.pro',iP:"A one-minute interview. It builds your player card, so match mode won't have to ask about your strengths.",
+ iT:'Welcome to',iP:"A one-minute interview. It builds your player card, so match mode won't have to ask about your strengths.",
  name:"What's your name?",namePh:'Name or nickname',handQ:'Which hand do you play with?',handO:[['R','Right'],['L','Left']],lvlQ:'Your level',yrsQ:'How long have you played?',yrsO:[['0','Under a year'],['1','1–3 years'],['3','3–10 years'],['10','10+ years']],
  styleQ:'Your playing style',styleO:[['atk','Aggressive baseliner'],['def','Defender / consistency'],['sv','Serve & volley'],['all','All-court']],weaponQ:'Your best weapon',pressQ:'What breaks down under pressure?',
  rateQ:'Rate yourself (1–10)',save:'Save profile',later:'Later'}};
@@ -1171,7 +1200,7 @@ $('cardSheet').addEventListener('click',async e=>{const c=CT();if(e.target===$('
 let IF=null;
 function openIntro(){const C=CARD||{};IF={name:C.name||'',hand:C.hand||'R',lvl:C.lvl||st.lv||'i',yrs:C.yrs||null,style:C.style||null,weapon:C.weapon||null,press:C.press||null,r:Object.assign({srv:5,fh:5,bh:5,vol:5,mov:5,men:5},C.r||{})};renderIntro();$('introSheet').classList.add('open');document.body.style.overflow='hidden'}
 function renderIntro(){const c=CT(),t=T(),ch=(k,opts)=>`<div class="opts any">${opts.map(o=>`<button class="pill" data-ik="${k}" data-v="${o[0]}" aria-pressed="${IF[k]===o[0]}">${o.length>2?o[1+lj()]:o[1]}</button>`).join('')}</div>`;
-  $('introIn').innerHTML=`<button class="ib sx" data-i="later" aria-label="${c.later}">${ic('x')}</button><h2 class="mh">${c.iT}</h2><p class="mut">${c.iP}</p>
+  $('introIn').innerHTML=`<button class="ib sx" data-i="later" aria-label="${c.later}">${ic('x')}</button><h2 class="mh iwm">${c.iT} <span class="wm">drillo<svg viewBox="0 0 24 24" aria-hidden="true"><defs><mask id="seam2"><rect width="24" height="24" fill="#fff"/><path d="M4 4.6c4.2 3.6 4.2 11.2 0 14.8M20 4.6c-4.2 3.6-4.2 11.2 0 14.8" fill="none" stroke="#000" stroke-width="2.1" stroke-linecap="round"/></mask></defs><circle cx="12" cy="12" r="11.5" fill="#DDEE3A" mask="url(#seam2)"/></svg><span>pro</span></span></h2><p class="mut">${c.iP}</p>
   <div class="mq"><h3>${c.name}</h3><input class="ta" id="iName" name="given-name" autocomplete="given-name" autocapitalize="words" maxlength="24" value="${esc(IF.name)}" placeholder="${c.namePh}"></div>
   <div class="mq"><h3>${c.handQ}</h3>${ch('hand',c.handO)}</div>
   <div class="mq"><h3>${c.lvlQ}</h3>${ch('lvl',Object.entries(t.lv))}</div>
@@ -1247,15 +1276,114 @@ $('rulesSheet').addEventListener('click',e=>{if(e.target===$('rulesSheet')||e.ta
 $('introSheet').addEventListener('click',e=>{if(e.target===$('introSheet'))closeSheet('introSheet')});
 addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.sheet.open').forEach(s=>closeSheet(s.id))});
 
+/* ===== HOME / NEWS ===== */
+const SL_DATA={
+ ao:{city:['Melbourne','Melbourne'],surf:['kort twardy','hard court'],s:'2027-01-17',e:'2027-01-31',champ:'Alcaraz · Rybakina',note:['Opening Week od 11 stycznia','Opening Week from 11 January']},
+ rg:{city:['Paryż','Paris'],surf:['mączka','clay'],s:'2027-05-23',e:'2027-06-06',champ:'Zverev · Andreeva',note:['Opening Week od 17 maja','Opening Week from 17 May']},
+ wim:{city:['Londyn','London'],surf:['trawa','grass'],s:'2027-06-28',e:'2027-07-11',champ:'Sinner · Nosková',note:['',' ']},
+ uso:{city:['Nowy Jork','New York'],surf:['kort twardy','hard court'],s:'2027-08-29',e:'2027-09-12',champ:'Zverev · Rybakina',note:['termin wstępny','provisional dates']}};
+const HS={
+pl:{hi:'Cześć',hiN:'Cześć, {n}',sub:'Co dziś robimy na korcie?',ovr:'OVR',wk:'treningi · 7 dni',rec:'bilans meczów',calT:'Kalendarz Wielkiego Szlema 2027',next:'Następny',in:'za',days:'dni',d:'d',h:'godz.',m:'min',live:'Trwa · dzień {d} z {n}',done:'Zakończony',champ:'Obrońcy tytułu',setTheme:'Ustaw motyw',themeSet:'Motyw {s} ustawiony',
+ chT:'Wyzwanie tygodnia',chDone:'Zrobione!',chMark:'Oznacz jako zrobione',chStreak:'Seria: {n} tyg. z rzędu',chInfo:'Ukończone wyzwanie podnosi statystykę na twojej karcie.',chNew:'Nowe wyzwanie w poniedziałek',
+ qT:'Quiz dnia',qOk:'Dobrze!',qBad:'Niestety nie.',qStreak:'Seria trafień: {n} dni',qNext:'Nowe pytanie jutro',
+ nT:'Aktualności',nSub:'Stan na 1 grudnia 2026 · odświeżane z każdą wersją aplikacji',nNew:'Nowe',src:'Źródło',
+ tags:{rules:'Przepisy',tour:'Turnieje',rank:'Ranking',pro:'Z zawodowców'},go:{train:'Generuj trening',match:'Mecz',post:'Po treningu'}},
+en:{hi:'Hi',hiN:'Hi, {n}',sub:"What's on court today?",ovr:'OVR',wk:'sessions · 7 days',rec:'match record',calT:'2027 Grand Slam calendar',next:'Next up',in:'in',days:'days',d:'d',h:'h',m:'min',live:'Live · day {d} of {n}',done:'Finished',champ:'Defending champions',setTheme:'Use this theme',themeSet:'{s} theme on',
+ chT:'Challenge of the week',chDone:'Done!',chMark:'Mark as done',chStreak:'Streak: {n} weeks in a row',chInfo:'A completed challenge raises a stat on your card.',chNew:'New challenge on Monday',
+ qT:'Quiz of the day',qOk:'Correct!',qBad:'Not quite.',qStreak:'Correct streak: {n} days',qNext:'New question tomorrow',
+ nT:'News',nSub:'As of 1 December 2026 · refreshed with every app version',nNew:'New',src:'Source',
+ tags:{rules:'Rules',tour:'Tournaments',rank:'Rankings',pro:'From the pros'},go:{train:'Generate session',match:'Match',post:'After practice'}}};
+const HT=()=>HS[st.lang];
+const NEWS=[
+ {id:'n6',tag:'tour',d:'2026-12-01',pl:['AO 2027 startuje 11 stycznia','Turniej w Melbourne potrwa trzy tygodnie: Opening Week od 11 stycznia, a turniej główny od 17 do 31 stycznia. Finał kobiet 30, mężczyzn 31 stycznia.'],en:['AO 2027 starts on 11 January','The Melbourne event runs three weeks: Opening Week from 11 January and the main draw from 17 to 31 January. Women’s final on the 30th, men’s on the 31st.'],u:'https://www.melbournepark.com.au/event/australian-open-2027/'},
+ {id:'n1',tag:'rules',d:'2026-01-01',pl:['Debel: gdzie może stać serwujący','Przepisy ITF na 2026 rok doprecyzowały, że w deblu serwujący może stanąć za linią końcową także na odcinku między linią boczną singla a debla.'],en:['Doubles: where the server may stand','The 2026 ITF Rules clarified that in doubles the server may stand behind the baseline between the singles and doubles sidelines.'],u:'https://www.itftennis.com/media/7224/2026-amendments-to-the-rules-of-tennis-and-beach-tennis.pdf'},
+ {id:'n2',tag:'rules',d:'2026-01-01',pl:['Tie-break na złych stronach','Nowe doprecyzowanie ITF: jeśli w tie-breaku okaże się, że gracze stoją po złych stronach, błąd serwisowy zagrany przed odkryciem pomyłki nie jest liczony.'],en:['Tiebreak at the wrong ends','New ITF clarification: if players are found at the wrong ends during a tiebreak, a fault served before the mistake was discovered does not stand.'],u:'https://www.itftennis.com/media/7224/2026-amendments-to-the-rules-of-tennis-and-beach-tennis.pdf'},
+ {id:'n3',tag:'rules',d:'2025-01-01',pl:['Trener z trybun w trakcie meczu','Od 2025 roku przepisy ITF pozwalają na podpowiedzi trenera spoza kortu w trakcie gry – o ile organizator turnieju lub ligi na to pozwala. Warto sprawdzić regulamin swoich rozgrywek.'],en:['Coaching from the stands','Since 2025 the ITF Rules allow off-court coaching during play — if the tournament or league organiser permits it. Check your competition’s rules.'],u:'https://itftennis.com/media/7224/2025-amendments-to-the-rules-of-tennis-and-beach-tennis.pdf'},
+ {id:'n4',tag:'pro',d:'2026-01-01',pl:['Przerwa na upał także u mężczyzn','ATP wprowadziło na 2026 rok 10-minutową przerwę w meczach do dwóch wygranych setów przy ekstremalnym upale (wskaźnik WBGT). Lekcja dla amatora: w upale planuj picie i cień na każdej zmianie stron.'],en:['Heat break now on the men’s tour too','For 2026 the ATP added a 10-minute break in best-of-three matches in extreme heat (WBGT index). Amateur takeaway: in heat, plan fluids and shade at every changeover.'],u:'https://www.skysports.com/tennis/news/12040/13484027/atp-introduce-new-rules-to-combat-heat-stress'},
+ {id:'n5',tag:'rank',d:'2026-09-12',pl:['Rybakina liderką rankingu','Elena Rybakina wygrała w 2026 roku AO i USO, a po finale w Nowym Jorku po raz pierwszy została numerem 1 na świecie.'],en:['Rybakina reaches No. 1','Elena Rybakina won AO and USO in 2026 and became world No. 1 for the first time after the New York final.'],u:'https://www.usopen.org/en_US/news/articles/2026-09-12/who_won_the_2026_us_open.html'},
+ {id:'n7',tag:'pro',d:'2026-09-13',pl:['Zverev z dwoma tytułami w sezonie','Alexander Zverev wygrał w 2026 roku RG i USO. W finale w Nowym Jorku pokonał Bena Sheltona w czterech setach.'],en:['Two majors for Zverev','Alexander Zverev won RG and USO in 2026, beating Ben Shelton in four sets in the New York final.'],u:'https://www.atptour.com/en/news/us-open-2026-results'},
+ {id:'n8',tag:'pro',d:'2026-02-01',pl:['Alcaraz skompletował wszystkie cztery tytuły','Wygrywając AO 2026, Carlos Alcaraz ma na koncie zwycięstwa we wszystkich czterech największych turniejach.'],en:['Alcaraz completes the set','By winning AO 2026, Carlos Alcaraz has now won all four of the biggest tournaments.'],u:'https://sport.sky.de/a/12779566'}];
+const CHAL=[
+ ['serve','30 drugich serwisów z rotacją – cel: co najmniej 21 w karo.','30 kick second serves — target: at least 21 in.'],
+ ['fh','Seria 20 forhendów po krosie za linię serwisową bez błędu.','A run of 20 cross-court forehands past the service line without a miss.'],
+ ['bh','20 bekhendów wzdłuż linii w pas 2 m od linii bocznej – cel: 12.','20 down-the-line backhands into a 2 m lane by the sideline — target: 12.'],
+ ['net','10 woleji z rzędu z partnerem albo przy ścianie, trzy serie.','10 volleys in a row with a partner or at a wall, three sets.'],
+ ['foot','Bieg „pająk” na korcie: 3 serie, każda poniżej 20 sekund.','Spider drill on court: 3 runs, each under 20 seconds.'],
+ ['cons','Wymiana 30 piłek z partnerem bez błędu.','A 30-ball rally with a partner without a miss.'],
+ ['mental','Cały sparing z tą samą rutyną między punktami.','A whole practice match with the same between-point routine.'],
+ ['ret','20 returnów głęboko przez środek – cel: 14 za linią serwisową.','20 deep returns through the middle — target: 14 past the service line.'],
+ ['tac','Sparing tylko schematem: serwis + forhend w otwarty kort.','A practice set using one pattern: serve + forehand to the open court.'],
+ ['serve','Serwis na T: trafienie 10 z 20 prób.','Serve to the T: hit 10 of 20.'],
+ ['foot','5 serii po 30 s: split-step i wypad w bok.','5 × 30 s sets: split-step and lateral push-off.'],
+ ['cons','5 minut mini-tenisa bez błędu w karo.','5 minutes of mini tennis without a miss.']];
+const QUIZ=[
+ ['Piłka dotyka linii – jest…','A ball touching the line is…',[['Dobra','Good'],['Aut','Out'],['Do powtórki','A let']]],
+ ['Strony kortu zmienia się po gemach…','Players change ends after…',[['Nieparzystych','Odd games'],['Parzystych','Even games'],['Tylko po secie','Each set only']]],
+ ['Zwykły tie-break gra się do…','A standard tiebreak is played to…',[['7 z przewagą 2','7, win by 2'],['10','10'],['6','6']]],
+ ['Serwis dotknął taśmy i wpadł w karo. Co dalej?','The serve clipped the net and landed in. What now?',[['Let – powtórka serwisu','Let — replay the serve'],['Błąd serwisu','Fault'],['Punkt dla serwującego','Point to server']]],
+ ['Ile maksymalnie czasu między punktami?','Maximum time between points?',[['25 sekund','25 seconds'],['15 sekund','15 seconds'],['60 sekund','60 seconds']]],
+ ['Piłka trafiła cię przed kozłem, choć stoisz za kortem.','The ball hits you before bouncing, though you stand outside the court.',[['Tracisz punkt','You lose the point'],['Wygrywasz punkt','You win the point'],['Powtórka','Replay']]],
+ ['W tie-breaku strony zmienia się co…','In a tiebreak players change ends every…',[['6 punktów','6 points'],['4 punkty','4 points'],['10 punktów','10 points']]],
+ ['Mecz bez sędziego: nie jesteś pewien, czy był aut.','No umpire: you’re not sure if it was out.',[['Piłka jest dobra','The ball is good'],['Powtarzacie punkt','Replay the point'],['Decydujesz na swoją korzyść','You decide in your favour']]],
+ ['Maksymalna przerwa przy zmianie stron to…','The maximum break at a change of ends is…',[['90 sekund','90 seconds'],['120 sekund','120 seconds'],['60 sekund','60 seconds']]],
+ ['Czy serwis od dołu jest dozwolony?','Is an underarm serve legal?',[['Tak','Yes'],['Nie','No'],['Tylko w deblu','Doubles only']]],
+ ['Dotknąłeś siatki w trakcie wymiany.','You touched the net during a rally.',[['Tracisz punkt','You lose the point'],['Nic się nie dzieje','Nothing happens'],['Powtórka','Replay']]],
+ ['Super tie-break gra się do…','A match tiebreak is played to…',[['10 z przewagą 2','10, win by 2'],['7','7'],['15','15']]],
+ ['Kto serwuje w pierwszym gemie po tie-breaku?','Who serves the first game after a tiebreak?',[['Kto odbierał w 1. punkcie tie-breaka','Who received the first tiebreak point'],['Zwycięzca tie-breaka','The tiebreak winner'],['Decyduje losowanie','A coin toss']]],
+ ['Rakieta wypadła ci z ręki i odbiła piłkę.','Your racket slipped out and hit the ball.',[['Tracisz punkt','You lose the point'],['Piłka jest dobra','The shot is good'],['Powtórka','Replay']]],
+ ['Sędzia woła „Not up”. Co to znaczy?','The umpire calls “Not up”. Meaning?',[['Piłka odbiła się dwa razy','The ball bounced twice'],['Piłka w siatce','Ball in the net'],['Aut','Out']]],
+ ['Debel: gdzie może stać serwujący?','Doubles: where may the server stand?',[['Za linią końcową, także między liniami singla i debla','Behind the baseline, incl. between singles and doubles sidelines'],['Tylko przy środku','Only near the centre'],['W korytarzu przed linią','In the alley inside the baseline']]]];
+const dayNo=()=>{const d=new Date();return Math.floor((d-d.getTimezoneOffset()*6e4)/864e5)};
+const weekId=(t=new Date())=>{const d=new Date(Date.UTC(t.getFullYear(),t.getMonth(),t.getDate()));const n=d.getUTCDay()||7;d.setUTCDate(d.getUTCDate()+4-n);const y=d.getUTCFullYear();return y*100+Math.ceil(((d-Date.UTC(y,0,1))/864e5+1)/7)};
+let HM=Object.assign({ch:{},q:{},seen:[]},ld('drillo-home',{}));const saveH=()=>sv('drillo-home',HM);
+const unseen=()=>NEWS.filter(n=>!HM.seen.includes(n.id)).length;
+function slamState(k){const D=SL_DATA[k],s=new Date(D.s+'T00:00:00'),e=new Date(D.e+'T23:59:59'),now=new Date();if(now>e)return{st:'done'};if(now>=s)return{st:'live',d:Math.floor((now-s)/864e5)+1,n:Math.round((e-s)/864e5)+1};return{st:'soon',ms:s-now,days:Math.ceil((s-now)/864e5)}}
+const fmtD=iso=>new Date(iso+'T12:00:00').toLocaleDateString(st.lang==='pl'?'pl-PL':'en-GB',{day:'numeric',month:'short'});
+function chStreak(){let n=0,w=weekId();if(!HM.ch[w]){const p=new Date();p.setDate(p.getDate()-7);w=weekId(p)}let t=new Date();if(!HM.ch[weekId()])t.setDate(t.getDate()-7);while(HM.ch[weekId(t)]){n++;t.setDate(t.getDate()-7)}return n}
+function qStreak(){let n=0,d=dayNo();if(HM.q[d]===undefined)d--;while(HM.q[d]&&HM.q[d].ok){n++;d--}return n}
+let homeTick=null;
+function renderHome(){const h=HT(),t=T(),el=$('homeView'),d=cardData(),now=Date.now();
+  const wk=JR.filter(e=>now-e.ts<7*864e5).length;
+  const order=SLAMS.slice().sort((a,b)=>{const A=slamState(a),B=slamState(b),r=x=>x.st==='live'?-1e15:x.st==='soon'?x.ms:1e15;return r(A)-r(B)});
+  const nx=order[0],ns=slamState(nx),ND=SL_DATA[nx];
+  const wkI=weekId(),ch=CHAL[wkI%CHAL.length],chDone=!!HM.ch[wkI];
+  const dn=dayNo(),qi=((dn%QUIZ.length)+QUIZ.length)%QUIZ.length,Q=QUIZ[qi],qa=HM.q[dn];
+  const perm=[0,1,2].sort((a,b)=>((a*7+dn)%5)-((b*7+dn)%5));
+  el.innerHTML=`<section class="panel hhero"><h2 class="mh">${esc(d.n?fill2(h.hiN,{n:d.n.split(' ')[0]}):h.hi+'!')}</h2><p class="mut">${h.sub}</p>
+   <div class="kpis"><div><b class="tn">${d.o}</b><span>${h.ovr}</span></div><div><b class="tn">${wk}</b><span>${h.wk}</span></div><div><b class="tn">${PROF.w}–${PROF.l}</b><span>${h.rec}</span></div></div>
+   <div class="hgo"><button class="cta" data-h="go" data-m="train">${ic('zap')}${h.go.train}</button><button class="btn" data-h="go" data-m="match">${ic('trophy')}${h.go.match}</button><button class="btn" data-h="go" data-m="post">${ic('post')}${h.go.post}</button></div></section>
+  <section class="hslam" data-t="${nx}"><div class="hsbg" style="background-image:url(bg/${nx}.jpg)"></div><div class="hsin">
+   <p class="hsk">${h.calT} · ${h.next}</p><div class="hsrow"><b class="hsac">${nx.toUpperCase()}</b><div class="hsmeta">${ND.city[lj()]} · ${ND.surf[lj()]}<br><span class="tn">${fmtD(ND.s)} – ${fmtD(ND.e)} 2027</span>${ND.note[lj()].trim()?` · ${ND.note[lj()]}`:''}</div></div>
+   ${ns.st==='soon'?`<div class="cd tn" id="cd"></div>`:`<div class="cd">${ns.st==='live'?fill2(h.live,{d:ns.d,n:ns.n}):h.done}</div>`}
+   <p class="hsch">${h.champ}: ${ND.champ}</p><button class="btn" data-h="theme" data-k="${nx}">${h.setTheme} ${nx.toUpperCase()}</button></div></section>
+  <div class="hcal">${order.slice(1).map(k=>{const S=slamState(k),D=SL_DATA[k];return `<button class="hcc" data-h="theme" data-k="${k}" style="--img:url(bg/${k}.jpg)"><b>${k.toUpperCase()}</b><span class="tn">${fmtD(D.s)} – ${fmtD(D.e)}</span><em class="tn">${S.st==='soon'?`${h.in} ${S.days} ${h.days}`:S.st==='live'?fill2(h.live,{d:S.d,n:S.n}):h.done}</em></button>`}).join('')}</div>
+  <div class="h2c">
+   <section class="panel"><h3 class="hh">${ic('flame')}${h.chT}</h3><p class="chx">${ch[1+lj()]}</p><p class="mut small">${h.chInfo}</p>
+    ${chDone?`<div class="okb">${ic('target')}${h.chDone} · ${h.chNew}</div>`:`<button class="cta" data-h="ch">${h.chMark}</button>`}<p class="mut small tn">${fill2(h.chStreak,{n:chStreak()})}</p></section>
+   <section class="panel"><h3 class="hh">${ic('bulb')}${h.qT}</h3><p class="chx">${Q[lj()]}</p><div class="qopts">${perm.map(i=>{const cls=qa?(i===0?' ok':(qa.a===i?' bad':'')):'';return `<button class="pill${cls}" data-h="q" data-i="${i}" ${qa?'disabled':''}>${Q[2][i][lj()]}</button>`}).join('')}</div>
+    ${qa?`<p class="qres ${qa.ok?'g':'r'}">${qa.ok?h.qOk:h.qBad} ${h.qNext}</p>`:''}<p class="mut small tn">${fill2(h.qStreak,{n:qStreak()})}</p></section></div>
+  <section class="panel"><h3 class="hh">${ic('news')}${h.nT}</h3><p class="mut small">${h.nSub}</p><div class="news">${NEWS.map(n=>`<article class="nw"><div class="nwt"><span class="ntag">${h.tags[n.tag]}</span><span class="tn">${fmtD(n.d)} ${n.d.slice(0,4)}</span>${HM.seen.includes(n.id)?'':`<span class="nnew">${h.nNew}</span>`}</div><h4>${n[st.lang][0]}</h4><p>${n[st.lang][1]}</p><a href="${n.u}" target="_blank" rel="noopener">${h.src} ↗</a></article>`).join('')}</div></section>`;
+  clearInterval(homeTick);
+  if(ns.st==='soon'){const tick=()=>{const c=$('cd');if(!c){clearInterval(homeTick);return}const ms=new Date(ND.s+'T00:00:00')-Date.now(),dd=Math.floor(ms/864e5),hh=Math.floor(ms%864e5/36e5),mm=Math.floor(ms%36e5/6e4),ss=Math.floor(ms%6e4/1e3);c.innerHTML=`<span><b>${dd}</b>${h.d}</span><span><b>${String(hh).padStart(2,'0')}</b>${h.h}</span><span><b>${String(mm).padStart(2,'0')}</b>${h.m}</span><span><b>${String(ss).padStart(2,'0')}</b>s</span>`};tick();homeTick=setInterval(tick,1000)}
+  const newIds=NEWS.map(n=>n.id).filter(id=>!HM.seen.includes(id));if(newIds.length){setTimeout(()=>{HM.seen.push(...newIds);saveH();renderNewsBtn()},4000)}
+}
+function renderNewsBtn(){const b=$('newsBtn');b.innerHTML=ic('news')+(unseen()?'<i class="ndot"></i>':'');b.setAttribute('aria-label',HT().nT);b.setAttribute('aria-pressed',st.mode==='home')}
+$('newsBtn').onclick=()=>{setMode('home');scrollTo({top:0,behavior:RM?'auto':'smooth'})};
+$('homeView').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(!b)return;const k=b.dataset.h,h=HT();
+  if(k==='go'){setMode(b.dataset.m);scrollTo({top:0})}
+  else if(k==='theme'){st.slam=b.dataset.k;save();renderCfg();if(st.gen)renderSession();writeHash();toast(fill2(h.themeSet,{s:st.slam.toUpperCase()}))}
+  else if(k==='ch'){const w=weekId();if(HM.ch[w])return;const before=statsNow();HM.ch[w]=1;saveH();const area=CHAL[w%CHAL.length][0];inc(PROF.str,area);saveP();recordDelta(before);renderProfBar();renderHome()}
+  else if(k==='q'){const dn=dayNo();if(HM.q[dn])return;const i=+b.dataset.i;HM.q[dn]={a:i,ok:i===0};saveH();renderHome()}});
+
 /* modes */
-function setMode(m){st.mode=m;save();for(const v of ['train','match','post'])$(v+'View').classList.toggle('hidden',m!==v);
-  document.querySelectorAll('.mode').forEach(b=>b.setAttribute('aria-selected',b.dataset.m===m));if(m==='match')renderMatch();if(m==='post')renderPost();renderCtx()}
+function setMode(m){st.mode=m;save();for(const v of ['train','match','post','home'])$(v+'View').classList.toggle('hidden',m!==v);
+  document.querySelectorAll('.mode').forEach(b=>b.setAttribute('aria-selected',b.dataset.m===m));if(m==='match')renderMatch();if(m==='post')renderPost();if(m==='home')renderHome();else clearInterval(homeTick);renderNewsBtn();renderCtx()}
 $('modes').onclick=e=>{const b=e.target.closest('.mode');if(b)setMode(b.dataset.m)};
 function renderModes(){const t=T();$('modes').innerHTML=`<button class="mode" role="tab" data-m="train" aria-selected="${st.mode==='train'}">${ic('target')}${t.trainM}</button><button class="mode" role="tab" data-m="match" aria-selected="${st.mode==='match'}">${ic('trophy')}${t.matchM}</button><button class="mode" role="tab" data-m="post" aria-selected="${st.mode==='post'}">${ic('post')}${t.postM}</button>`;
   const w=top(PROF.weak)[0],h=$('profHint');if(w&&W2F[w[0]]&&!st.foc.includes(W2F[w[0]])){const f=W2F[w[0]];h.innerHTML=`${MT().hint} <b>${t.fo[f]}</b> <button class="lnk" data-f="${f}">${MT().apply}</button>`;h.hidden=false}else{h.hidden=true;h.innerHTML=''}
   if(PROF.hw){h.innerHTML+=`${h.hidden?'':'<br>'}${PT().hwHint} <b>${esc(PROF.hw)}</b>`;h.hidden=false}
   renderProfBar();$('rulesBtn').innerHTML=ic('book');$('rulesBtn').setAttribute('aria-label',st.lang==='pl'?'Zasady tenisa':'Tennis rules');
-  if(st.mode==='match')renderMatch();if(st.mode==='post')renderPost();renderCtx()}
+  renderNewsBtn();if(st.mode==='match')renderMatch();if(st.mode==='post')renderPost();if(st.mode==='home')renderHome();renderCtx()}
 $('profHint').onclick=e=>{const b=e.target.closest('[data-f]');if(b){st.foc=[b.dataset.f];save();renderCfg()}};
 {let hT=null;const rb=$('resetProf');
  const start=e=>{if(e.type==='keydown'&&!(e.key==='Enter'||e.key===' '))return;if(hT)return;e.preventDefault();rb.classList.add('holding');
@@ -1267,7 +1395,7 @@ $('profHint').onclick=e=>{const b=e.target.closest('[data-f]');if(b){st.foc=[b.d
 
 /* boot */
 if(readHash()){renderCfg();renderSession()}else{renderCfg();generate(false)}
-setMode(st.mode);
+setMode(START_HASH.startsWith('#s-')?'train':'home');
 $('factBtn').onclick=()=>{const f=$('fact');f.hidden=!f.hidden;$('factBtn').setAttribute('aria-expanded',!f.hidden)};
 {const R=document.documentElement,fit=()=>{R.style.setProperty('--hh',$('hdr').offsetHeight+'px');R.style.setProperty('--sh',$('snav').offsetHeight+'px')};const ro3=new ResizeObserver(fit);ro3.observe($('hdr'));ro3.observe($('snav'));fit()}
 ['rg','wim','ao','uso'].forEach(k=>{const im=new Image();im.decoding='async';im.src='bg/'+k+'.jpg'});

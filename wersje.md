@@ -1,5 +1,13 @@
 # drillo.pro — wersje
 
+## 0.01 · strona startowa
+- Nowa strona startowa (ikona aktualności w górnej belce, czerwona kropka przy nowych wpisach): powitanie z OVR, treningami z 7 dni i bilansem meczów, szybkie przejście do trybów.
+- Kalendarz Wielkiego Szlema 2027 (AO, RG, WIM, USO): odliczanie do najbliższego turnieju na żywo, terminy, miasto, nawierzchnia, obrońcy tytułu, przełączenie motywu jednym dotknięciem.
+- Wyzwanie tygodnia (12 rotujących zadań) z serią tygodni – ukończenie podnosi statystykę na karcie.
+- Quiz dnia z przepisów (16 pytań) z serią trafień.
+- Aktualności: zmiany w przepisach ITF 2025–2026 ważne dla amatorów, terminy AO 2027, wyniki sezonu 2026.
+- Wywiad powitalny: tytuł „Witaj w drillo●pro” z logotypem.
+
 ## 0.01 · poprawka 3
 - Dolne przyciemnienie z rozmyciem leży pod boxami (tylko na tle), karty przewijają się nad nim.
 
