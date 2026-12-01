@@ -1,5 +1,8 @@
 # drillo.pro — wersje
 
+## 0.01 · poprawka 3
+- Dolne przyciemnienie z rozmyciem leży pod boxami (tylko na tle), karty przewijają się nad nim.
+
 ## 0.01 · poprawka 2
 - Karta zawodnika: „Zapisz jako zdjęcie” otwiera systemowe menu udostępniania (na iPhonie „Zapisz obraz” → Zdjęcia); na komputerze pobiera plik PNG. Obraz przygotowuje się w tle po otwarciu karty.
 - Przycisk „Włącz reakcję na ruch telefonu” (iPhone wymaga zgody) – karta mieni się przy przechylaniu telefonu.
