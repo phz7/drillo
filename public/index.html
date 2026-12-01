@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="en" data-slam="uso">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>drillo.pro</title>
+<meta name="description" content="drillo.pro – plan treningu tenisowego w 15 sekund, porady meczowe, dziennik treningów i karta zawodnika.">
+<meta name="theme-color" content="#0B132B">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="drillo">
+<link rel="canonical" href="https://drillo.pro/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://drillo.pro/"><meta property="og:title" content="drillo.pro – trening tenisowy w 15 sekund">
+<meta property="og:description" content="Plan treningu, porady meczowe, dziennik i karta zawodnika.">
+<meta property="og:image" content="https://drillo.pro/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script>try{var _s=JSON.parse(localStorage.getItem("drillo")||"{}").slam;if(_s)document.documentElement.setAttribute("data-slam",_s)}catch(e){}</script>
+<link rel="preload" as="image" href="bg/rg.jpg"><link rel="preload" as="image" href="bg/wim.jpg"><link rel="preload" as="image" href="bg/ao.jpg"><link rel="preload" as="image" href="bg/uso.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a coach's clipboard — terse, confident, scannable on a sunlit court.
+   IDEA: the tactics board a coach sketches between drills, dressed in the colours of each major's surface.
+   PICTURE: themed top-down court diagrams with animated ball paths, one per phase.
+   COLOUR and TYPE: full-bleed surface colour per theme (clay orange, grass green, hard-court blue, night navy); Plus Jakarta Sans, tabular numbers.
+   LAYOUT: sticky top bar with theme pills + settings; configurator + session columns on desktop, stacked on phones; live timer dock. */
+html[data-slam=rg]{--bg:#C2552E;--onbg:#FFFFFF;--onbg2:rgba(255,255,255,.84);--hi:#FFFFFF;--hink:#A8461F;--card:rgba(255,255,255,.8);--ink:#1C1917;--muted:#6B625B;--line:#EAE3DA;--p:#C85A32;--pt:#A8461F;--pi:#FFFFFF;--tint:#F7EAE3;--cin:#C85A32;--cout:#B04A25;--ball:#FFF27A;--cone:#1E4D3B;--pa:#1C1917}
+html[data-slam=wim]{--bg:#235731;--onbg:#FFFFFF;--onbg2:rgba(255,255,255,.84);--hi:#FFFFFF;--hink:#235731;--card:rgba(255,255,255,.8);--ink:#14261C;--muted:#566A5D;--line:#DEE7E0;--p:#542E71;--pt:#542E71;--pi:#FFFFFF;--tint:#EFE8F4;--cin:#2E6F40;--cout:#235731;--ball:#F4F27A;--cone:#F28C28;--pa:#542E71}
+html[data-slam=ao]{--bg:#0A74BA;--onbg:#FFFFFF;--onbg2:rgba(255,255,255,.86);--hi:#FFFFFF;--hink:#0A5E99;--card:rgba(255,255,255,.8);--ink:#0F1E2E;--muted:#55697D;--line:#DAE6EF;--p:#0091D5;--pt:#0071A8;--pi:#FFFFFF;--tint:#E6F4FA;--cin:#1A75BC;--cout:#135891;--ball:#E8F55A;--cone:#FF9F1C;--pa:#0F1E2E}
+html[data-slam=uso]{--bg:#0B132B;--onbg:#F8FAFC;--onbg2:#AEBBD3;--hi:#D4F828;--hink:#0B132B;--card:rgba(22,33,62,.68);--ink:#F8FAFC;--muted:#9AA8C3;--line:#26355C;--p:#D4F828;--pt:#D4F828;--pi:#0B132B;--tint:#1E2C52;--cin:#234B82;--cout:#2D6A4F;--ball:#D4F828;--cone:#FF9F1C;--pa:#3A86FF}
+html[data-cards=dark][data-slam=rg]{--card:rgba(36,23,19,.66);--ink:#F7EFEA;--muted:#BBA79D;--line:#3D2A22;--tint:#3A241B;--pt:#F2946D;--p:#D8643A}
+html[data-cards=dark][data-slam=wim]{--card:rgba(17,34,24,.66);--ink:#EEF5F0;--muted:#9DB3A5;--line:#26402F;--tint:#2B2238;--pt:#C9A6E8;--p:#8E5CC0}
+html[data-cards=dark][data-slam=ao]{--card:rgba(12,30,48,.66);--ink:#EEF6FC;--muted:#96AEC4;--line:#1F3A55;--tint:#12344F;--pt:#6CCBF5;--p:#0091D5}
+html[data-cards=light][data-slam=uso]{--card:rgba(255,255,255,.82);--ink:#0B132B;--muted:#5A6680;--line:#E1E6EF;--tint:#EEF2F8;--pt:#2563EB;--p:#0B132B;--pi:#D4F828}
+html[data-corners=sharp] *{border-radius:0!important}
+html[data-slam=rg]{--img:url(bg/rg.jpg)}html[data-slam=wim]{--img:url(bg/wim.jpg)}html[data-slam=ao]{--img:url(bg/ao.jpg)}html[data-slam=uso]{--img:url(bg/uso.jpg)}
+.bgimg{position:fixed;inset:0;z-index:-2;background:linear-gradient(rgba(0,0,0,.12),rgba(0,0,0,.12)),var(--img) center/cover no-repeat,var(--bg);transition:background-image .4s}
+.bgfade{position:absolute;left:0;right:0;top:0;height:120vh;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,.4) 38%,rgba(0,0,0,0) 100%)}
+body{position:relative;isolation:isolate;display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}body>.wrap,body>main,body>section{width:100%}
+.panel,.card,.dock,.pop,.modal{-webkit-backdrop-filter:blur(18px) saturate(1.2);backdrop-filter:blur(18px) saturate(1.2)}
+.botfade{position:fixed;left:0;right:0;bottom:0;height:150px;z-index:25;pointer-events:none;background:linear-gradient(0deg,rgba(0,0,0,.96) 0%,rgba(0,0,0,.7) 35%,rgba(0,0,0,0) 100%);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);-webkit-mask-image:linear-gradient(0deg,#000 55%,transparent);mask-image:linear-gradient(0deg,#000 55%,transparent)}
+.cfg .sub{font-style:italic}
+.shead{text-shadow:0 1px 12px rgba(0,0,0,.35)}
+html{color-scheme:light}html[data-slam=uso]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--onbg);font:16px/1.55 'Plus Jakarta Sans',system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip;transition:background-color .4s,color .4s}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid #111;outline-offset:2px;box-shadow:0 0 0 5px #fff}
+.tn{font-variant-numeric:tabular-nums}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.top{position:sticky;top:0;z-index:30;background:transparent;transition:background-color .4s}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:64px;padding-block:8px}
+.mark{font-weight:800;font-size:28px;letter-spacing:.005em;display:inline-flex;align-items:baseline;gap:.07em;white-space:nowrap;color:var(--onbg)}
+.mark svg{width:.42em;height:.42em;margin:0;align-self:baseline;transform:translateY(.02em);flex:none}
+.mark>span:nth-of-type(2){opacity:.86}
+.ver{font-style:normal;font-size:11px;font-weight:700;letter-spacing:0;align-self:center;margin-left:.45em;padding:2px 6px;border-radius:6px;background:rgba(0,0,0,.2);color:var(--onbg);opacity:.9}
+.tr{display:flex;align-items:center;gap:8px}
+.slams{display:flex;gap:2px;padding:3px;border-radius:999px;background:rgba(0,0,0,.18)}
+.slam{min-height:40px;min-width:46px;padding:0 11px;border:0;border-radius:999px;background:transparent;font-weight:700;font-size:13px;color:var(--onbg2);transition:background-color .3s,color .3s}
+.slam[aria-pressed=true]{background:var(--hi);color:var(--hink)}
+.setw{position:relative}
+.gear{width:44px;height:44px;border-radius:999px;border:1.5px solid rgba(255,255,255,.35);background:transparent;color:var(--onbg);display:grid;place-items:center}
+.gear[aria-expanded=true]{background:var(--hi);color:var(--hink);border-color:var(--hi)}
+.pop{position:absolute;right:0;top:calc(100% + 8px);width:min(300px,calc(100vw - 24px));max-height:calc(100vh - 90px);overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 18px 50px -12px rgba(0,0,0,.4)}
+.pop[hidden]{display:none}
+.pop h3{margin:0 0 10px;font-size:16px}
+.pop .lab{font-size:13px;font-weight:700;color:var(--muted);margin-bottom:6px}
+.pop .opts{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid{display:grid;gap:24px;padding-block:6px 110px}
+@media(min-width:980px){.grid{grid-template-columns:372px minmax(0,1fr);gap:32px}.cfg{position:sticky;top:88px;align-self:start}}
+.panel{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 20px 40px -24px rgba(0,0,0,.35);transition:background-color .4s}
+.cfg h1{font-size:30px;line-height:1.08;letter-spacing:-.025em;margin:0 0 4px;text-wrap:balance}
+.cfg .sub{color:var(--muted);margin:0 0 18px;font-size:15px}
+.q{margin-bottom:18px}
+.q h2{font-size:14px;font-weight:700;margin:0 0 8px;display:flex;justify-content:space-between;gap:8px}
+.q h2 small{font-weight:500;color:var(--muted);font-size:13px}
+.opts{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.opts.foc{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opts.foc .pill:last-child{grid-column:1/-1}
+.pill{min-height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;font-size:14px;line-height:1.2;padding:8px 8px;text-align:center;hyphens:manual;transition:border-color .2s,background-color .3s}
+.pill small{display:block;font-weight:500;font-size:12px;color:var(--muted);margin-top:2px}
+.pill[aria-pressed=true]{border-color:var(--p);background:var(--tint);box-shadow:inset 0 0 0 1px var(--p)}
+.cta{width:100%;min-height:58px;border:0;border-radius:16px;background:var(--p);color:var(--pi);font-weight:800;font-size:17px;display:flex;align-items:center;justify-content:center;gap:10px;transition:transform .15s,background-color .4s;box-shadow:0 3px 12px -5px var(--p)}
+.cta:active{transform:scale(.98)}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.shead h2{font-size:clamp(28px,4vw,40px);line-height:1.05;letter-spacing:-.03em;margin:0;text-wrap:balance}
+.meta{color:var(--onbg2);margin:6px 0 14px;font-size:15px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.btn{min-height:44px;padding:0 16px;border-radius:12px;border:1.5px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:var(--onbg);font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:8px;transition:background-color .3s}
+.btn.pri{background:var(--hi);color:var(--hink);border-color:var(--hi)}
+.hidden{display:none!important}
+.modes{display:inline-flex;gap:4px;padding:4px;border-radius:16px;background:rgba(0,0,0,.28);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);margin:2px 0 12px;max-width:100%}
+.mode{min-height:44px;padding:0 18px;border:0;border-radius:12px;background:transparent;color:var(--onbg2);font-weight:800;font-size:15px;display:inline-flex;align-items:center;gap:8px}
+.mode[aria-selected=true]{background:var(--hi);color:var(--hink)}
+.grid{padding-top:0!important}
+.panel .btn,.pop .btn{border-color:var(--line);background:var(--card);color:var(--ink)}
+.btn.wide{width:100%;justify-content:center}
+.pop .btn.wide{margin-top:0}
+.mstack{display:grid;gap:16px;align-content:start}
+@media(min-width:980px){.side-wrap{position:sticky;top:88px;align-self:start}}
+.ph{display:flex;align-items:center;gap:8px;font-size:20px;margin:0 0 6px;letter-spacing:-.01em}
+.mh{font-size:clamp(24px,3vw,30px);line-height:1.1;letter-spacing:-.02em;margin:0 0 6px}
+.mut{color:var(--muted);font-size:14px;margin:0 0 14px}.small{font-size:12px;margin-top:12px}
+.sh{font-size:13px;margin:14px 0 8px;color:var(--muted)}
+.bars .b{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 24px;gap:8px;align-items:center;font-size:13px;font-weight:600;margin-bottom:7px}
+.bars .t{height:8px;border-radius:8px;background:var(--tint);overflow:hidden}.bars .t i{display:block;height:100%;background:var(--p)}.bars b{text-align:right}
+.side .btn.wide{margin-top:14px}
+.mq{margin-bottom:16px}.mq h3{font-size:15px;margin:0 0 8px}.mq h3 small{color:var(--pt);font-weight:600}
+.mq .opts,.panel .opts.any{grid-template-columns:repeat(auto-fill,minmax(min(100%,128px),1fr))}
+.tips{counter-reset:t;display:grid;gap:14px;margin:4px 0 0;padding:0;list-style:none}
+.tips li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;font-size:15px;line-height:1.5}
+.tips li::before{counter-increment:t;content:counter(t);width:30px;height:30px;border-radius:9px;background:var(--p);color:var(--pi);display:grid;place-items:center;font-weight:800;font-size:14px}
+.src{display:block;font-size:12px;color:var(--muted);font-style:italic;margin-top:3px}
+.panel .cta{margin-top:6px}
+.score{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;text-align:center;margin-top:8px}
+.who{font-size:13px;font-weight:700;color:var(--muted);margin-bottom:6px}
+.stp{display:flex;align-items:center;justify-content:center;gap:8px}.stp b{font-size:clamp(40px,8vw,56px);font-weight:800;min-width:1.2em;font-variant-numeric:tabular-nums;line-height:1}
+.stp .ib{width:46px;height:46px;font-size:24px;font-weight:700}
+.colon{font-size:40px;font-weight:800;color:var(--muted);padding-top:18px}
+.sets{font-size:14px;color:var(--muted);font-weight:700;margin:0}
+.tipbox{margin-top:18px;padding:16px;border-radius:16px;background:var(--tint)}.tipbox h3{margin:0 0 10px;font-size:16px}.tipbox h3 small{color:var(--muted);font-weight:600}
+.more{margin-top:14px;font-size:14px}.more summary{cursor:pointer;font-weight:700;min-height:36px;display:flex;align-items:center}.old{margin:10px 0;padding-top:10px;border-top:1px solid var(--line)}.old>b{display:block;font-size:12px;color:var(--muted);margin-bottom:8px}
+.phint{margin:10px 0 0;font-size:13px;color:var(--muted)}.phint b{color:var(--ink)}
+.lnk{border:0;background:none;color:var(--pt);font-weight:800;text-decoration:underline;padding:4px;min-height:32px}
+.dr{display:grid;gap:8px;padding:10px 0;border-top:1px solid var(--line)}.dr b{display:block;font-size:15px}.dr .mut{display:block;margin:0;font-size:13px}
+.opts.tri{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rpe{display:grid;gap:6px}.rpe input{width:100%;height:32px;accent-color:var(--p)}.rpe output{font-weight:700;font-size:14px}
+.ta{width:100%;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:16px/1.45 'Plus Jakarta Sans',sans-serif;padding:10px 12px;resize:vertical}
+.ta::placeholder{color:var(--muted)}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px 0 14px}.kpis div{background:var(--tint);border-radius:14px;padding:10px 12px}.kpis b{display:block;font-size:22px;line-height:1.1}.kpis span{font-size:12px;color:var(--muted);font-weight:600}
+.sum{margin:0 0 12px;padding-left:20px;display:grid;gap:8px;font-size:15px;line-height:1.5}
+.cnote{margin:0 0 10px;font-size:15px}.cnote b{color:var(--pt)}
+.jr{display:grid;gap:2px}.je{display:grid;grid-template-columns:4.5em minmax(0,1fr) auto;gap:8px;font-size:13px;padding:7px 0;border-top:1px solid var(--line)}.je span:last-child{color:var(--muted)}
+.side-wrap{display:grid;gap:16px;align-content:start}
+.mode{padding:0 14px}
+@media(max-width:600px){.mode{padding:0 10px;font-size:14px;gap:6px}.mode .ic{width:17px;height:17px}}
+.mode{white-space:nowrap}@media(max-width:440px){.mode .ic{display:none}.mode{padding:0 10px}.tabrow{gap:6px}}@media(max-width:370px){.mode{padding:0 7px;font-size:13px}}
+.topfade{position:fixed;left:0;right:0;top:0;height:calc(var(--hh,64px) + var(--sh,70px) + 26px);z-index:28;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.66) 0%,rgba(0,0,0,.5) 55%,rgba(0,0,0,0) 100%);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);-webkit-mask-image:linear-gradient(180deg,#000 72%,transparent);mask-image:linear-gradient(180deg,#000 72%,transparent)}
+.profb{width:44px;height:44px;flex:none;border-radius:12px;border:1.5px solid rgba(255,255,255,.35);background:var(--hi);color:var(--hink);display:grid;place-items:center;align-content:center;line-height:1;padding:0;overflow:hidden;position:relative}
+.profb small{font-size:9px;font-weight:800;letter-spacing:.04em}.profb b{font-size:17px;font-weight:800}
+.profb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35}.profb>span{position:relative;display:grid;justify-items:center}
+.phs4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.ph4{min-height:40px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.3);color:var(--onbg);font-weight:800;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 4px}
+.ph4 .ic{width:18px;height:18px;color:var(--hi)}
+.pbw{padding-top:4px}
+.profbar{width:100%;display:flex;align-items:center;gap:10px;min-height:46px;padding:5px 12px 5px 5px;border-radius:14px;border:1px solid rgba(255,255,255,.22);background:rgba(0,0,0,.3);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:var(--onbg);text-align:left}
+.av{width:36px;height:36px;border-radius:10px;background:var(--hi);color:var(--hink);display:grid;place-items:center;font-weight:800;font-size:14px;flex:none;overflow:hidden}.av img{width:100%;height:100%;object-fit:cover}
+.pbn{flex:1;font-weight:800;font-size:15px;line-height:1.2;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pbn small{display:block;font-weight:600;font-size:12px;color:var(--onbg2)}
+.ovrb{font-weight:800;font-size:13px;background:var(--hi);color:var(--hink);border-radius:8px;padding:4px 8px;white-space:nowrap}
+.snav{position:sticky;top:var(--hh,64px);z-index:29;padding:8px 0 10px}
+.tabrow{display:flex;align-items:center;gap:8px}.tabrow .modes{margin:0}
+.profb{margin-left:auto}.rulesb{width:44px;height:44px;flex:none;border-radius:12px;border:1.5px solid rgba(255,255,255,.35);background:rgba(0,0,0,.22);color:var(--onbg);display:grid;place-items:center}
+#ctx{margin-top:8px}
+.phs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.phs::-webkit-scrollbar{display:none}
+.phc{flex:none;min-height:36px;padding:0 12px 0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.28);color:var(--onbg);font-weight:700;font-size:13px;display:inline-flex;gap:7px;align-items:center}
+.phc b{background:var(--hi);color:var(--hink);border-radius:999px;width:22px;height:22px;display:grid;place-items:center;font-size:12px}.phc span{opacity:.8}
+.card{scroll-margin-top:calc(var(--hh,64px) + var(--sh,110px) + 8px)}
+.sb{display:flex;align-items:center;gap:10px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:6px 6px 6px 12px;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.sbs{flex:1;min-width:0}.sbm{font-size:12px;color:var(--muted);font-weight:700;display:flex;align-items:center;gap:4px;white-space:nowrap}.sbm .ic{width:14px;height:14px}
+.sbr{display:flex;align-items:center;gap:4px;margin-top:2px}.sbr b{font-size:26px;font-weight:800;min-width:1.1em;text-align:center;line-height:1}.sbc{font-size:22px;font-weight:800;color:var(--muted);padding:0 2px}
+.sbb{width:32px;height:32px;border-radius:9px;border:1.5px solid var(--line);background:transparent;font-size:18px;font-weight:700;display:grid;place-items:center;padding:0}
+.coach{min-height:52px;padding:0 14px;border:0;border-radius:12px;background:var(--p);color:var(--pi);font-weight:800;font-size:15px;display:inline-flex;align-items:center;gap:6px;flex:none}
+.mone{display:grid;gap:16px;max-width:760px;padding-block:6px 110px}
+.h1row{display:flex;align-items:flex-start;gap:8px;justify-content:space-between}.h1row h1{margin-bottom:12px}.factb{flex:none;width:40px;height:40px}.factb[aria-expanded=true]{background:var(--p);color:var(--pi);border-color:var(--p)}
+.cfg #fact{margin-top:-4px}
+.sheet{position:fixed;inset:0;z-index:70;display:none;background:rgba(5,10,20,.62);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);overflow:auto;padding:max(16px,env(safe-area-inset-top)) 14px 40px}
+.sheet.open{display:block}
+.sheet .in{position:relative;max-width:640px;margin:0 auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:22px;padding:22px 18px}
+.sheet .in.cardin{background:transparent;border:0;display:grid;justify-items:center;gap:14px;padding-top:52px;color:#fff}
+.sx{position:absolute;top:10px;right:10px;background:var(--card);color:var(--ink)}
+.cardin .sx{top:0;right:0}
+.shl{margin:0;font-weight:700}
+.cnote2{margin:0;font-size:13px;opacity:.85;text-align:center;max-width:340px}
+.cbtns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.cbtns .btn{cursor:pointer}
+.cimg{width:min(300px,78vw);border-radius:12px}
+.pcwrap{perspective:1000px;filter:drop-shadow(0 30px 40px rgba(0,0,0,.55))}
+.pcard{position:relative;width:min(300px,78vw);aspect-ratio:300/430;clip-path:polygon(50% 0,100% 6%,100% 88%,50% 100%,0 88%,0 6%);transform:rotateX(var(--rx)) rotateY(var(--ry));touch-action:none;color:#fff}
+.pcard[data-t=rg]{--cf:linear-gradient(160deg,#F6A07A,#C85A32 45%,#8E3418 75%,#F2B394);--ct:rgba(200,90,50,.38);--ca:#E8794B}
+.pcard[data-t=wim]{--cf:linear-gradient(160deg,#A57BCB,#542E71 45%,#2E6F40 75%,#C2A6DD);--ct:rgba(46,111,64,.38);--ca:#9B6BC4}
+.pcard[data-t=ao]{--cf:linear-gradient(160deg,#8AD8FF,#0091D5 45%,#135891 75%,#B3E6FF);--ct:rgba(26,117,188,.38);--ca:#3FB5F0}
+.pcard[data-t=uso]{--cf:linear-gradient(160deg,#F2FF8A,#D4F828 40%,#3A86FF 75%,#E9FF9C);--ct:rgba(35,75,130,.45);--ca:#D4F828}
+.pcard{background:var(--cf)}
+.pc-in{position:absolute;inset:6px;clip-path:polygon(50% 0,100% 5.6%,100% 88.2%,50% 100%,0 88.2%,0 5.6%);overflow:hidden;isolation:isolate;background:#111}
+.pc-bgimg{position:absolute;inset:-12%;background:center/cover;filter:blur(22px) saturate(1.35)}
+.pc-bgimg.nobg{inset:0;filter:none}
+.pc-tint{position:absolute;inset:0;background:var(--ct)}
+.pc-court{position:absolute;left:8%;top:6%;width:84%;height:84%;fill:none;stroke:#fff;stroke-width:.7;opacity:.18}
+.pc-photo{position:absolute;left:0;right:0;top:3%;height:66%;background:center top/cover no-repeat;-webkit-mask-image:radial-gradient(ellipse 60% 62% at 50% 40%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 60% 62% at 50% 40%,#000 55%,transparent 100%)}
+.pc-mono{position:absolute;left:50%;top:12%;transform:translateX(-50%);width:54%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:clamp(40px,14vw,64px);font-weight:800;background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 3px rgba(255,255,255,.55);text-shadow:0 2px 12px rgba(0,0,0,.35)}
+.pc-dark{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 38%,rgba(0,0,0,.55) 62%,rgba(0,0,0,.88) 100%)}
+.pc-holo{position:absolute;inset:0;background:linear-gradient(115deg,#ff3cac,#7df9ff 25%,#fff27a 45%,#7cff6b 62%,#b388ff 80%,#ff3cac);background-size:200% 200%;background-position:var(--hx) var(--hy);mix-blend-mode:overlay;opacity:.85;-webkit-mask-image:radial-gradient(ellipse 55% 40% at var(--mx) var(--my),#000 0%,rgba(0,0,0,.5) 45%,transparent 75%);mask-image:radial-gradient(ellipse 55% 40% at var(--mx) var(--my),#000 0%,rgba(0,0,0,.5) 45%,transparent 75%)}
+.pc-holo::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(58deg,rgba(255,255,255,.55) 0 2px,transparent 2px 13px);mix-blend-mode:overlay}
+.pc-spark{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.95) 0 1px,transparent 1.6px),radial-gradient(circle,rgba(255,255,255,.8) 0 .8px,transparent 1.4px);background-size:23px 29px,37px 31px;mix-blend-mode:overlay;opacity:.9;-webkit-mask-image:radial-gradient(circle at var(--mx) var(--my),#000,transparent 45%);mask-image:radial-gradient(circle at var(--mx) var(--my),#000,transparent 45%)}
+.pc-glare{position:absolute;inset:0;background:radial-gradient(circle at var(--mx) var(--my),rgba(255,255,255,.55),rgba(255,255,255,.12) 26%,transparent 52%);mix-blend-mode:overlay}
+.pc-c{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;padding:12% 9% 14%}
+.pc-l{align-self:flex-start;display:grid;justify-items:center;line-height:1;gap:4px;padding:8px 10px;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.pc-l.t-gold{background:linear-gradient(160deg,#F7E08D,#C9962F);color:#2A1D08}.pc-l.t-silver{background:linear-gradient(160deg,#F1F4F6,#A9B4BD);color:#1E262D}.pc-l.t-bronze{background:linear-gradient(160deg,#EDBE98,#A86E44);color:#2B160A}
+.pc-l b{font-size:clamp(32px,10.5vw,46px);font-weight:800}.pc-l span{font-size:13px;font-weight:800}
+.pc-sp{flex:1}
+.pc-name{text-align:center;font-size:clamp(17px,5.5vw,22px);font-weight:800;letter-spacing:.03em;margin:0 0 6px;border-bottom:3px solid var(--ca);padding-bottom:5px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 2px 10px rgba(0,0,0,.4)}
+.pc-stats{display:grid;grid-template-columns:1fr 1fr;gap:2px 14px;padding:0 4%}.pc-stats div{display:flex;gap:7px;align-items:baseline;font-size:clamp(13px,4.3vw,17px)}.pc-stats b{font-weight:800;min-width:1.7em;text-align:right}.pc-stats span{font-weight:600;opacity:.85}
+.pcwrap{position:relative;--mx:50%;--my:40%;--hx:50%;--hy:50%;--rx:0deg;--ry:0deg}
+.pc-hair{position:absolute;left:0;top:0;width:min(300px,78vw);aspect-ratio:300/430;pointer-events:none;overflow:visible;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.pc-hair polygon{fill:none;stroke:rgba(255,255,255,.3);stroke-width:1;vector-effect:non-scaling-stroke}
+.dlt{font-style:normal;font-size:.62em;font-weight:800;line-height:1;padding:3px 5px;border-radius:6px;align-self:center;animation:dIn .7s cubic-bezier(.2,1.5,.4,1) both,dGlow 2.6s ease-in-out infinite}
+.dlt.up{background:#34C759;color:#fff;--g:rgba(52,199,89,.75)}.dlt.dn{background:#FF5A5F;color:#fff;--g:rgba(255,90,95,.75)}
+@keyframes dIn{0%{opacity:0;transform:translateY(10px) scale(.4)}60%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes dGlow{0%,100%{box-shadow:0 0 0 0 transparent;transform:translateY(0)}50%{box-shadow:0 0 12px 1px var(--g);transform:translateY(-2px)}}
+.pc-foot{margin-top:8px;text-align:center;font-size:11px;font-weight:700;opacity:.75}
+.pc-foot{margin-top:auto;text-align:center;font-size:12px;font-weight:700;opacity:.8}
+.rg2{display:grid;grid-template-columns:7em minmax(0,1fr) 2em;gap:10px;align-items:center;font-size:14px;font-weight:600;margin-bottom:4px}.rg2 input{width:100%;height:32px;accent-color:var(--p)}.rg2 output{text-align:right;font-weight:800}
+input.ta{height:46px}
+.rcat{margin-top:16px}.rcat h3{font-size:15px;margin:0 0 6px;color:var(--pt)}
+.rq{border-top:1px solid var(--line)}.rq summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;font-size:15px;padding:6px 0}.rq p{margin:0 0 12px;font-size:15px;line-height:1.5;color:var(--ink)}
+.sheet .mh .ic{width:24px;height:24px;vertical-align:-3px}
+.holdb{position:relative;overflow:hidden;color:#E5484D!important;border-color:#E5484D!important;user-select:none;-webkit-user-select:none;touch-action:none}
+.holdb .hold{position:absolute;inset:0;width:0;background:rgba(229,72,77,.22)}.holdb.holding .hold{width:100%;transition:width 5s linear}.holdb span{position:relative}
+.pop .hint{font-weight:500;font-size:12px;margin:6px 0 0}
+.sbset{margin-left:auto;min-height:26px;padding:0 9px;border-radius:8px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-size:12px;font-weight:800}.sbset:disabled{opacity:.35}
+.sbm{width:100%}
+.foot{margin-top:auto;position:relative;z-index:26;text-align:center;font-size:12px;color:rgba(255,255,255,.7);padding:4px 16px calc(10px + env(safe-area-inset-bottom))}
+.modal .btn{border-color:var(--line);background:var(--card);color:var(--ink)}
+.modal .btn.pri{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.pbar{display:flex;gap:4px;margin-bottom:12px}
+.pseg{border-radius:10px;background:rgba(255,255,255,.15);padding:7px 10px;font-size:12px;font-weight:600;line-height:1.25;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;transition:background-color .3s,color .3s}
+.pseg b{display:block;font-size:15px}
+.pseg.on{background:var(--hi);color:var(--hink)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;background:rgba(0,0,0,.2);color:#fff;border-radius:14px;padding:10px 14px;font-size:13px;font-weight:600;margin-bottom:16px}
+.legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.legend svg{width:30px;height:12px}
+.cards{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+.card{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 20px 40px -26px rgba(0,0,0,.4);transition:box-shadow .3s,background-color .4s}
+.card.locked{box-shadow:0 0 0 3px var(--hi),0 20px 40px -26px rgba(0,0,0,.4)}
+.card.live{box-shadow:0 0 0 4px var(--hi)}
+.card.fresh{animation:pop .45s ease}
+@keyframes pop{from{opacity:.2;transform:translateY(6px)}to{opacity:1;transform:none}}
+.ch{display:flex;align-items:center;gap:8px;padding:12px 12px 0 16px}
+.tag{overflow:hidden;text-overflow:ellipsis;font-size:12px;font-weight:700;color:var(--pt);background:var(--tint);padding:4px 9px;border-radius:999px;white-space:nowrap}
+.min{font-weight:800;font-size:13px;white-space:nowrap}
+.ch .sp{flex:1}
+.ib{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:transparent;display:grid;place-items:center;transition:background-color .2s,color .2s}
+.ib[aria-pressed=true]{background:var(--p);border-color:var(--p);color:var(--pi)}
+.ib:disabled{opacity:.35;cursor:not-allowed}
+.card h3{font-size:20px;line-height:1.15;letter-spacing:-.015em;margin:8px 16px 2px}
+.badges{display:flex;flex-wrap:wrap;gap:4px 10px;margin:0 16px;font-size:12px;color:var(--muted);font-weight:600}
+.court{position:relative;margin:12px 12px 0;border-radius:14px;overflow:hidden;aspect-ratio:29.77/14.97;background:var(--cout)}
+.court svg{display:block;width:100%;height:100%}
+.txt{padding:12px 16px 16px;display:grid;gap:10px;flex:1}
+.row{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;font-size:15px;line-height:1.45}
+.row .ic{width:18px;height:18px;margin-top:2px;color:var(--pt)}
+.row b{display:block;font-size:12px;color:var(--muted);font-weight:700}
+.prog{height:5px;background:var(--tint);display:none}
+.card.live .prog{display:block}
+.prog i{display:block;height:100%;background:var(--p);width:0}
+/* court svg */
+.c-out{fill:var(--cout)}.c-in{fill:var(--cin)}
+.ln{stroke:#fff;stroke-width:.09;fill:none}
+.netsh{stroke:rgba(0,0,0,.28);stroke-width:.34}.net{stroke:#F4F4F4;stroke-width:.15}.post{fill:#F4F4F4}
+.zn{fill:#fff;fill-opacity:.17;stroke:#fff;stroke-opacity:.75;stroke-width:.06;stroke-dasharray:.3 .2}
+.zn.x{fill:#FF3B30;fill-opacity:.22;stroke:#FFC2BD}
+.bp{stroke:var(--ball);stroke-width:.15;stroke-opacity:.5;fill:none;stroke-linecap:round}
+.bp.s{stroke-dasharray:.55 .38}
+.ah{fill:var(--ball)}.am{fill:#fff}
+.mv{stroke:#fff;stroke-width:.16;fill:none;stroke-dasharray:.02 .34;stroke-linecap:round;animation:mvf .8s linear infinite}
+@keyframes mvf{to{stroke-dashoffset:-.36}}
+.flow{stroke:var(--ball);stroke-width:.26;fill:none;stroke-dasharray:.55 .9;stroke-linecap:round;animation:flow .6s linear infinite;filter:drop-shadow(0 0 .12px rgba(0,0,0,.6))}
+@keyframes flow{to{stroke-dashoffset:-1.45}}
+.pl circle{stroke:#fff;stroke-width:.14}
+.pl text{font-size:.8px;font-weight:800;text-anchor:middle;dominant-baseline:central;font-family:'Plus Jakarta Sans',sans-serif}
+.pA circle{fill:var(--pa)}.pA text{fill:#fff}
+.pB circle{fill:#fff}.pB text{fill:#14171C}
+.pC circle{fill:var(--cone)}.pC text{fill:#14171C}
+.gh{opacity:.55}.gh circle{stroke-dasharray:.25 .18}
+.cone{fill:var(--cone);stroke:#fff;stroke-width:.07}
+.bk rect{fill:#F5F1E8;stroke:#1C1917;stroke-width:.08}.bk circle{fill:var(--ball);stroke:#1C1917;stroke-width:.04}
+.wall{fill:#E9E3D7;stroke:#4B4B4B;stroke-width:.06}
+.bl{fill:var(--ball);stroke:#1C1917;stroke-width:.05}
+/* timer dock */
+.dock{position:fixed;left:50%;bottom:12px;transform:translate(-50%,140%);width:min(720px,calc(100% - 20px));z-index:40;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:22px;box-shadow:0 18px 50px -12px rgba(0,0,0,.45);padding:12px 12px 12px 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;transition:transform .35s ease}
+.dock{visibility:hidden}.dock.open{transform:translate(-50%,0);visibility:visible}
+.dock .lbl{font-size:13px;color:var(--muted);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dock .lbl b{color:var(--ink)}
+.dock .clock{font-size:clamp(34px,7vw,44px);font-weight:800;letter-spacing:-.03em;line-height:1}
+.dock .ctl{display:flex;gap:6px;grid-row:1/3;grid-column:2}
+.dock .ctl .ib.play{background:var(--p);border-color:var(--p);color:var(--pi);width:52px;height:52px;border-radius:16px}
+.dock .ctl .ib{align-self:center}
+.dock .bar{grid-column:1/-1;height:6px;border-radius:6px;background:var(--tint);overflow:hidden;margin-top:6px}
+.dock .bar i{display:block;height:100%;width:0;background:var(--p)}
+/* modal */
+.scrim{position:fixed;inset:0;z-index:50;background:rgba(5,10,20,.55);display:none;align-items:center;justify-content:center;padding:16px}
+.scrim.open{display:flex}
+.modal{background:var(--card);color:var(--ink);border-radius:22px;width:min(560px,100%);max-height:calc(100vh - 32px);overflow:auto;padding:20px;border:1px solid var(--line)}
+.modal h2{margin:0 0 4px;font-size:24px;letter-spacing:-.02em}
+.modal p{margin:0 0 12px;color:var(--muted);font-size:15px}
+.modal textarea{width:100%;min-height:260px;border-radius:14px;border:1.5px solid var(--line);background:var(--tint);color:var(--ink);font:14px/1.5 'Plus Jakarta Sans',sans-serif;padding:12px;resize:vertical}
+.modal .acts{margin:12px 0 0}
+.toast{position:fixed;top:76px;left:50%;transform:translate(-50%,-20px);opacity:0;z-index:60;background:#111;color:#fff;padding:10px 16px;border-radius:12px;font-weight:700;font-size:14px;transition:opacity .25s,transform .25s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:600px){.top .wrap{min-height:58px;gap:6px}.mark{font-size:22px}.ver{font-size:9px;padding:1px 4px;margin-left:.3em;align-self:flex-start}.tr{gap:5px}.slam{padding:0 6px;min-width:37px;font-size:12px}.cfg h1{font-size:26px}.pill{font-size:13px}.pseg{padding:6px 7px;font-size:11px}.pseg b{font-size:14px}.dock .ctl .ib:not(.play){width:40px;height:40px}}
+@media(max-width:360px){.mark{font-size:20px}.slam{min-width:36px;padding:0 5px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="bgimg" aria-hidden="true"></div><div class="topfade" aria-hidden="true"></div><div class="bgfade" aria-hidden="true"></div>
+<header class="top" id="hdr"><div class="wrap">
+  <div class="mark" aria-label="drillo.pro"><span class="w1">drillo</span><svg viewBox="0 0 24 24" aria-hidden="true"><defs><mask id="seam"><rect width="24" height="24" fill="#fff"/><path d="M4 4.6c4.2 3.6 4.2 11.2 0 14.8M20 4.6c-4.2 3.6-4.2 11.2 0 14.8" fill="none" stroke="#000" stroke-width="2.1" stroke-linecap="round"/></mask></defs><circle cx="12" cy="12" r="11.5" fill="#DDEE3A" mask="url(#seam)"/></svg><span>pro</span><em class="ver">v0.01</em></div>
+  <div class="tr">
+    <div class="slams" role="group" id="slams"></div>
+    <div class="setw">
+      <button class="gear" id="gear" aria-haspopup="true" aria-expanded="false"></button>
+      <div class="pop" id="pop" hidden><h3 data-t="settings"></h3><div class="lab" data-t="lang"></div><div class="opts" id="o-lang"></div><div class="lab" data-t="cards" style="margin-top:12px"></div><div class="opts" id="o-cards"></div><div class="lab" data-t="corners" style="margin-top:12px"></div><div class="opts" id="o-corners"></div><div class="lab" data-t="profH" style="margin-top:12px"></div><button class="btn wide holdb" id="resetProf"></button><p class="lab hint" id="resetHint"></p></div>
+    </div>
+  </div>
+</div></header>
+
+<div class="snav" id="snav"><div class="wrap"><div class="tabrow"><nav class="modes" id="modes" role="tablist"></nav><button class="profb" id="profBar"></button><button class="rulesb" id="rulesBtn"></button></div><div id="ctx" hidden></div></div></div>
+<main class="wrap grid" id="trainView">
+  <section class="cfg panel" aria-labelledby="cfgT">
+    <div class="h1row"><h1 id="cfgT"></h1><button class="ib factb" id="factBtn" aria-expanded="false"></button></div>
+    <p class="sub" id="fact" hidden></p>
+    <div class="q"><h2 data-t="who"></h2><div class="opts" id="o-su"></div></div>
+    <div class="q"><h2 data-t="lvl"></h2><div class="opts" id="o-lv"></div></div>
+    <div class="q"><h2><span data-t="foc"></span> <small id="focHint"></small></h2><div class="opts foc" id="o-foc"></div><p class="phint" id="profHint" hidden></p></div>
+    <div class="q"><h2 data-t="dur"></h2><div class="opts" id="o-dur"></div></div>
+    <button class="cta" id="gen"></button>
+  </section>
+
+  <section id="session" aria-live="polite">
+    <div class="shead"><h2 id="sTitle"></h2><p class="meta" id="sMeta"></p></div>
+    <div class="acts">
+      <button class="btn pri" id="bTimer"></button>
+      <button class="btn" id="bShare"></button>
+      <button class="btn" id="bRe"></button>
+    </div>
+    <div class="pbar" id="pbar"></div>
+    <div class="legend">
+      <span><svg viewBox="0 0 30 12"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--ball)" stroke-width="2.6" stroke-linecap="round"/></svg><i data-t="lg1" style="font-style:normal"></i></span>
+      <span><svg viewBox="0 0 30 12"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--ball)" stroke-width="2.6" stroke-dasharray="6 4"/></svg><i data-t="lg2" style="font-style:normal"></i></span>
+      <span><svg viewBox="0 0 30 12"><line x1="2" y1="6" x2="28" y2="6" stroke="#fff" stroke-width="2.6" stroke-dasharray=".5 4.5" stroke-linecap="round"/></svg><i data-t="lg3" style="font-style:normal"></i></span>
+      <span><svg viewBox="0 0 30 12"><rect x="6" y="1" width="18" height="10" fill="rgba(255,255,255,.2)" stroke="#fff" stroke-dasharray="3 2"/></svg><i data-t="lg4" style="font-style:normal"></i></span>
+      <span><svg viewBox="0 0 30 12"><polygon points="15,1 21,11 9,11" fill="var(--cone)" stroke="#fff"/></svg><i data-t="lg5" style="font-style:normal"></i></span>
+    </div>
+    <div class="cards" id="cards"></div>
+  </section>
+</main>
+<section class="wrap mone hidden" id="matchView"></section>
+<section class="wrap grid hidden" id="postView"></section>
+<footer class="foot wrap">© 2026 drillo.pro · <span data-t="rights"></span> · v0.01</footer>
+
+<div class="dock" id="dock" role="region">
+  <div class="lbl" id="dLbl"></div>
+  <div class="clock tn" id="dClock">00:00</div>
+  <div class="ctl">
+    <button class="ib" id="dPrev" aria-label="Previous"></button>
+    <button class="ib play" id="dPlay" aria-label="Play / pause"></button>
+    <button class="ib" id="dNext" aria-label="Next"></button>
+    <button class="ib" id="dClose" aria-label="Close"></button>
+  </div>
+  <div class="bar"><i id="dBar"></i></div>
+</div>
+
+<div class="scrim" id="scrim" role="dialog" aria-modal="true" aria-labelledby="shT">
+  <div class="modal">
+    <h2 id="shT" data-t="shT"></h2>
+    <p data-t="shP"></p>
+    <textarea id="shText" readonly></textarea>
+    <div class="acts">
+      <button class="btn pri" id="cpText"></button>
+      <button class="btn" id="cpLink"></button>
+      <button class="btn" id="shClose" data-t="close"></button>
+    </div>
+  </div>
+</div>
+<div class="sheet" id="cardSheet"><div class="in cardin" id="cardIn"></div></div>
+<div class="sheet" id="introSheet"><div class="in" id="introIn"></div></div>
+<div class="sheet" id="rulesSheet"><div class="in" id="rulesIn"></div></div>
+<div class="toast" id="toast"></div>
+<div class="botfade" aria-hidden="true"></div>
+
+<script>
+{
+const I={
+ reroll:'<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>',
+ lock:'<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+ unlock:'<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/>',
+ share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/>',
+ timer:'<path d="M10 2h4M12 14l3-3"/><circle cx="12" cy="14" r="8"/>',
+ play:'<path d="M6 3l14 9-14 9z"/>',
+ pause:'<rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/>',
+ next:'<path d="M5 4l10 8-10 8z"/><path d="M19 5v14"/>',
+ prev:'<path d="M19 20 9 12l10-8z"/><path d="M5 19V5"/>',
+ x:'<path d="M18 6 6 18M6 6l12 12"/>',
+ copy:'<rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
+ link:'<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
+ zap:'<path d="M13 2 3 14h9l-1 8 10-12h-9z"/>',
+ list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
+ target:'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+ bulb:'<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6M10 22h4"/>',
+ user:'<circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/>',
+ trophy:'<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>',
+ flag:'<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/>',
+ post:'<rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/>',
+ book:'<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>',
+ flame:'<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
+ gear:'<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>'
+};
+const ic=(n)=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
+
+const SLAMS=['rg','wim','ao','uso'];
+const SL=k=>k.toUpperCase();
+const DURS=[30,60,90];
+const PCT=[.15,.35,.30,.20];
+const LANGS={pl:'Polski',en:'English'};
+
+/* UI strings */
+const L={
+en:{h1:"What's on court today?",sub:'Four taps, one coach-built session.',who:"Who's on court?",lvl:'Level',foc:"Today's focus",dur:'Duration',pick:'pick 1–2',picked:'2 of 2 selected',
+ gen:'Generate session',title:'Your {d}-minute session',timer:'On-court timer',share:'Share session',re:'Reroll unlocked',
+ lg1:'Drive / topspin',lg2:'Slice / lob / drop',lg3:'Movement',lg4:'Target zone',lg5:'Cone',phase:'Phase',min:'MIN',setup:'Setup & rule',goal:'Goal',tip:'Coach tip',
+ rr:'Reroll this drill',lock:'Lock this drill',unlock:'Unlock this drill',none:'No other drill fits this phase',shT:'Send the plan',shP:'Paste it to your hitting partner before you walk on court.',
+ cpT:'Copy plan',cpL:'Copy link',close:'Close',copiedT:'Plan copied',copiedL:'Link copied',sel:'Selected — press Ctrl/⌘+C to copy',of:'of',done:'<b>Session complete</b> · great work',
+ open:'Open the plan:',goalL:'Goal:',tipL:'Tip:',settings:'Settings',lang:'Language',trainM:'Practice',matchM:'Match',postM:'After practice',profH:'App data',reset:'Reset everything',resetSure:'Hold for 5 seconds — this deletes your profile, card, journal and settings',resetDone:'Everything reset',rights:'All rights reserved',cards:'Boxes',light:'Light',dark:'Dark',corners:'Corners',round:'Rounded',sharp:'Sharp',theme:'Theme',court:'Court diagram',sessionOf:'{s} session',
+ su:{o:['Solo','Basket / wall'],d:['1 vs 1','Partner'],t:['3 Players','2 + 1']},
+ lv:{b:'Beginner',i:'Intermediate',a:'Advanced'},
+ fo:{c:'Consistency & Footwork',g:'Forehand / Backhand',n:'Net Game',s:'Serve & Return',t:'Tactics & Points'},
+ fs:{c:'Consistency',g:'Groundstrokes',n:'Net game',s:'Serve & return',t:'Tactics'},
+ ph:[['Warm-up','Directional warm-up'],['Technical','Technical / consistency'],['Dynamic','Dynamic / transition'],['Points','Point-play']]},
+pl:{h1:'Co dziś na korcie?',sub:'Cztery kliknięcia i gotowy plan treningu.',who:'Kto gra?',lvl:'Poziom',foc:'Dzisiejszy cel',dur:'Czas',pick:'wybierz 1–2',picked:'wybrano 2 z 2',
+ gen:'Generuj sesję',title:'Twoja sesja · {d} min',timer:'Timer na korcie',share:'Udostępnij',re:'Losuj odblokowane',
+ lg1:'Drive / topspin',lg2:'Slajs / lob / skrót',lg3:'Ruch',lg4:'Strefa celu',lg5:'Pachołek',phase:'Faza',min:'MIN',setup:'Ustawienie i zasady',goal:'Cel',tip:'Wskazówka trenera',
+ rr:'Wylosuj inne ćwiczenie',lock:'Zablokuj ćwiczenie',unlock:'Odblokuj ćwiczenie',none:'Brak innego ćwiczenia dla tej fazy',shT:'Wyślij plan',shP:'Wklej go partnerowi, zanim wejdziecie na kort.',
+ cpT:'Kopiuj plan',cpL:'Kopiuj link',close:'Zamknij',copiedT:'Plan skopiowany',copiedL:'Link skopiowany',sel:'Zaznaczono — naciśnij Ctrl/⌘+C',of:'z',done:'<b>Sesja zakończona</b> · świetna robota',
+ open:'Otwórz plan:',goalL:'Cel:',tipL:'Wskazówka:',settings:'Ustawienia',lang:'Język',trainM:'Trening',matchM:'Mecz',postM:'Po treningu',profH:'Dane aplikacji',reset:'Wyzeruj wszystko',resetSure:'Przytrzymaj 5 sekund – usuwa profil, kartę, dziennik i ustawienia',resetDone:'Wszystko wyzerowane',rights:'Wszelkie prawa zastrzeżone',cards:'Boxy',light:'Jasne',dark:'Ciemne',corners:'Narożniki',round:'Zaokrąglone',sharp:'Ostre',theme:'Motyw',court:'Diagram kortu',sessionOf:'sesja {s}',
+ su:{o:['Solo','Kosz / ściana'],d:['1 na 1','Z partnerem'],t:['3 graczy','2 + 1']},
+ lv:{b:'Począt\u00ADkujący',i:'Średni',a:'Zaawan\u00ADsowany'},
+ fo:{c:'Regularność i praca nóg',g:'Forhend / bekhend',n:'Gra przy siatce',s:'Serwis i return',t:'Taktyka i punkty'},
+ fs:{c:'Regularność',g:'Uderzenia z głębi',n:'Siatka',s:'Serwis i return',t:'Taktyka'},
+ ph:[['Rozgrzewka','Rozgrzewka kierunkowa'],['Technika','Technika / regularność'],['Dynamika','Dynamika / przejście'],['Punkty','Gra na punkty']]}
+};
+
+/* Headlines & motivational facts (pairs by index: [pl, en]) */
+const HEAD=[['Jedziemy z tym treningiem',"Let's get to work"],['Albo grubo, albo wcale','Go big or go home'],['Dziś gramy na serio','Today we play for real'],['Mniej gadania, więcej uderzeń','Less talk, more swings'],['Rakieta w dłoń i lecimy','Grab the racquet, let\'s go'],['Każda piłka się liczy','Every ball counts'],['Robimy formę','Building form today'],['Plan jest. Teraz ty','The plan is set. Your move'],['Zero bezcelowego odbijania','No aimless rallies today'],['Pot, kreda i czyste uderzenia','Sweat, chalk and clean hits'],['Kort wynajęty. Wyciśnij go','Court booked. Make it count'],['Gramy z głową','Play with purpose']];
+const FACTS=[
+['Mecz Isner–Mahut trwał 11 godzin i 5 minut przez trzy dni, a ostatni set skończył się 70:68 — kondycję buduje się na treningu.','The Isner–Mahut match lasted 11 hours 5 minutes over three days, with a 70–68 final set — stamina is built in practice.'],
+['Andre Agassi spadł na 141. miejsce w rankingu w 1997 roku, a dwa lata później znów był numerem 1.','Andre Agassi fell to No. 141 in 1997 and was world No. 1 again two years later.'],
+['Iga Świątek wygrała w 2022 roku 37 meczów z rzędu — najdłuższą serię w kobiecym tenisie XXI wieku.','Iga Świątek won 37 matches in a row in 2022 — the longest streak in women\'s tennis this century.'],
+['Roger Federer wygrał turniej wielkoszlemowy w wieku 36 lat — na progres nigdy nie jest za późno.','Roger Federer won a major at 36 — it\'s never too late to improve.'],
+['Stan Wawrinka zdobył swój pierwszy wielki tytuł dopiero w wieku 28 lat.','Stan Wawrinka won his first major title at 28.'],
+['Rafael Nadal wygrał 81 meczów z rzędu na mączce w latach 2005–2007.','Rafael Nadal won 81 straight matches on clay between 2005 and 2007.'],
+['Novak Djokovic spędził 428 tygodni jako numer 1 rankingu — więcej niż ktokolwiek w historii.','Novak Djokovic spent 428 weeks as world No. 1 — more than anyone in history.'],
+['Martina Navratilova wygrała 167 turniejów singlowych — najwięcej w erze open.','Martina Navratilova won 167 singles titles — the most in the Open Era.'],
+['Jimmy Connors zdobył 109 tytułów singlowych, rekord wśród mężczyzn w erze open.','Jimmy Connors won 109 singles titles, the men\'s Open Era record.'],
+['Federer zagrał 10 wielkoszlemowych finałów z rzędu w latach 2005–2007 — regularność to supermoc.','Federer reached 10 straight major finals in 2005–2007 — consistency is a superpower.'],
+['Flavia Pennetta wygrała wielki turniej w wieku 33 lat, w swoim 49. występie w imprezach tej rangi.','Flavia Pennetta won a major at 33, in her 49th appearance at that level.'],
+['Serena Williams zdobyła 23 wielkie tytuły w singlu — najwięcej w erze open.','Serena Williams won 23 major singles titles — the most in the Open Era.'],
+['Agnieszka Radwańska doszła do 2. miejsca w rankingu, grając głównie sprytem i czuciem, a nie siłą.','Agnieszka Radwańska reached world No. 2 winning mainly with craft and touch rather than power.'],
+['Tie-break wszedł do zawodowego tenisa dopiero w 1970 roku — każdą zasadę gry ktoś kiedyś wymyślił od nowa.','The tiebreak only arrived in pro tennis in 1970 — every rule of the game was new once.']];
+let hi=Math.floor(Math.random()*HEAD.length),fi=Math.floor(Math.random()*FACTS.length);
+function rollCopy(){let h,f;do{h=Math.floor(Math.random()*HEAD.length)}while(h===hi&&HEAD.length>1);do{f=Math.floor(Math.random()*FACTS.length)}while(f===fi&&FACTS.length>1);hi=h;fi=f;$('fact').hidden=true;$('factBtn').setAttribute('aria-expanded','false');paintCopy()}
+function paintCopy(){const fb=$('factBtn');fb.innerHTML=ic('bulb');fb.setAttribute('aria-label',st.lang==='pl'?'Ciekawostka':'Fun fact');const j=st.lang==='pl'?0:1;$('cfgT').textContent=HEAD[hi][j];$('fact').textContent=FACTS[fi][j]}
+
+/* Drill library (English source). Court coords in metres, landscape: x 0–23.77 (net 11.885), y 0–10.97. */
+const DB=[
+// SOLO
+{id:'o1',su:'o',ph:1,l:'bia',f:'cg',n:'Drop-Feed Rhythm',s:'Stand on the center mark with the basket beside you. Drop-feed and hit easy topspin to the deep-middle box, 1 m over the net.',g:'# clean balls landing past the service line',k:[10,15,20],t:'Say "bounce – hit" out loud to lock in your timing.',d:{P:[[-0.6,5.49,'A']],K:[-2.2,7.6],Z:[[19.5,3.6,4,3.8]],B:[[-0.3,5.49,21.5,5.49,'d',0.9]]}},
+{id:'o2',su:'o',ph:1,l:'bi',f:'cn',n:'Mini-Court Touch',s:'Start on your service line and drop-feed soft, arcing balls into each far service box. Take one step back every 10 balls.',g:'# balls into the boxes without a miss',k:[10,15,20],t:'Lift with your legs, not your wrist — finish with the strings facing the sky.',d:{P:[[5.5,5.49,'A']],K:[4.2,7.8],Z:[[12.4,1.6,5.4,3.6],[12.4,5.8,5.4,3.6]],B:[[5.8,5.3,15.4,3.2,'s',-1],[5.8,5.7,15.4,7.8,'s',1]],M:[[5,4.2,1.4,4.2,0]]}},
+{id:'o3',su:'o',ph:1,l:'bia',f:'cgn',n:'Wall Rhythm Warm-up',s:'Stand 6 m from a practice wall and rally forehands, then backhands, at medium pace. Let it bounce once every time.',g:'# consecutive hits per wing',k:[15,25,40],t:'Split-step as the ball hits the wall, not after.',d:{W:1,P:[[5,5.49,'A']],B:[[5.5,5.1,11.5,4.4,'d',-0.5],[11.5,5.2,5.8,6.4,'d',-0.5]]}},
+{id:'o4',su:'o',ph:1,l:'bia',f:'s',n:'Serve Motion Primer',s:'Do 10 shadow swings, then serve at 70% pace from the deuce side: 5 flat, 5 with spin.',g:'# of 10 serves in',k:[5,7,9],t:'Toss to the same spot every time, slightly in front of your front shoulder.',d:{P:[[-0.6,6.6,'A']],K:[-2.2,8.8],Z:[[12.3,1.5,5.8,3.85]],B:[[-0.3,6.4,16.5,3.2,'d',0.5],[-0.3,6.7,15.2,2,'s',1.6]]}},
+{id:'o5',su:'o',ph:2,l:'bia',f:'gc',n:'Cross-Court Basket Grind',s:'Drop-feed from the deuce corner and drive 10 forehands cross-court, then move to the ad corner for 10 backhands.',g:'# of 20 landing in the deep cross-court zones',k:[10,14,17],t:'Stay sideways through contact — the chest turns only after the ball leaves.',d:{P:[[-0.6,7.8,'A'],[-0.6,3.2,'_A']],K:[-2.3,5.49],Z:[[19.2,1.5,4.4,3.4],[19.2,6.1,4.4,3.4]],B:[[-0.3,7.6,21.3,3,'d',0.7],[-0.3,3.4,21.3,8,'d',-0.7]],M:[[-1.4,7,-1.4,4,0.6]]}},
+{id:'o6',su:'o',ph:2,l:'bi',f:'c',n:'Cone Shuffle & Drive',s:'Set a cone on each singles sideline. Side-shuffle to a cone, back to center, then drop-feed and drive deep.',g:'# rounds with every ball deep',k:[4,6,8],t:'Small steps on the way in, one big step to load.',d:{P:[[-0.6,5.49,'A']],K:[-2.3,5.49],C:[[-0.6,1.6],[-0.6,9.4]],M:[[-0.9,4.9,-0.9,2.2,-0.4],[-0.9,6.1,-0.9,8.8,0.4]],B:[[-0.2,5.49,21.5,5.49,'d',0.7]],Z:[[19.5,2.6,4,5.8]]}},
+{id:'o7',su:'o',ph:2,l:'bia',f:'s',n:'Serve Target Ladder',s:'Put cones at the T, body and wide in the box. Serve 3 balls per target and only move on after you hit a cone zone.',g:'Finish the ladder in under # serves',k:[60,45,30],t:'Aim with your toss and shoulders, not by steering the racquet.',d:{P:[[-0.6,6.6,'A']],K:[-2.2,8.8],C:[[17.6,5],[17.6,3.5],[17.6,1.9]],Z:[[16.8,4.3,1.4,1.1],[16.8,1.5,1.4,1.1]],B:[[-0.3,6.4,17.3,4.8,'d',0.3],[-0.3,6.7,17.3,2,'s',1.4]]}},
+{id:'o8',su:'o',ph:2,l:'ia',f:'n',n:'Self-Toss Volley Series',s:'Stand 2–3 m from the net. Toss to yourself and punch volleys to the deep corners, finishing with one soft drop volley.',g:'# of 10 volleys past the service line',k:[5,7,9],t:'Keep the racquet head above your wrist and step toward the ball.',d:{P:[[9.2,5.49,'A']],K:[7.6,7.8],Z:[[19.5,1.5,4,3],[19.5,6.5,4,3],[12.4,7,2.8,2.4]],B:[[9.5,5.3,21.5,2.8,'d',-0.4],[9.5,5.7,21.5,8.2,'d',0.4],[9.6,5.9,13.6,8.1,'s',0.8]]}},
+{id:'o9',su:'o',ph:2,l:'ia',f:'gt',n:'Inside-Out Builder',s:'Drop-feed from the ad side, run around your backhand and drive inside-out forehands. Every fifth ball, go inside-in down the line.',g:'# inside-out forehands in the deep ad-court zone',k:[6,10,15],t:'Run around early — get your hips past the ball before you swing.',d:{P:[[-0.6,2.6,'A']],K:[-2.3,4.2],Z:[[19.2,6.1,4.4,3.4],[19.2,1.5,4.4,3]],B:[[-0.3,2.7,21.3,8,'d',-0.8],[-0.3,2.4,21.3,2.8,'d',0.4]],M:[[0.6,5.4,-0.3,3.3,-0.5]]}},
+{id:'o10',su:'o',ph:3,l:'bia',f:'ntg',n:'Approach & Close',s:'Drop-feed a short ball near the service line and approach down the line. Close two steps, self-toss and finish with a cross-court volley.',g:'# full sequences with both shots in',k:[5,8,12],t:'Split-step as your approach shot lands on the other side.',d:{P:[[3.6,7.6,'A'],[9.4,6.6,'_A']],K:[3.4,9.9],Z:[[19.2,7,4.4,2.5],[12.4,1.5,4,3]],B:[[3.9,7.6,21.3,8.3,'d',-0.3],[9.6,6.4,15,2.8,'d',0.4]],M:[[4.3,7,8.7,6.6,0.3]]}},
+{id:'o11',su:'o',ph:3,l:'bia',f:'cg',n:'Sprint & Recover',s:'Place cones on both singles sidelines. Sprint to a cone, recover to center, then drop-feed and drive deep — alternate sides.',g:'# rounds with every ball deep',k:[6,10,14],t:'Recover with crossover steps, then split-step before you feed.',d:{P:[[-0.6,5.49,'A']],K:[-2.2,5.49],C:[[-0.6,1.37],[-0.6,9.6]],M:[[-0.1,4.9,-0.1,1.9,-0.5],[-0.1,6.1,-0.1,9.1,0.5]],B:[[0.1,5.49,21.5,5.49,'d',0.7]],Z:[[19.5,2.6,4,5.8]]}},
+{id:'o12',su:'o',ph:3,l:'ia',f:'ct',n:'Defend-to-Neutral Lobs',s:'Drop-feed from a cone outside the sideline and hit a high defensive lob deep middle. Recover to the center mark after each.',g:'# lobs landing past the service line',k:[6,10,14],t:'Open the face and finish high — height buys you time.',d:{P:[[-0.9,10.2,'A']],K:[-2.4,11.6],C:[[-0.9,11.2]],Z:[[19.5,2.8,4,5.4]],B:[[-0.6,10,21.5,5.49,'s',2]],M:[[-0.4,9.5,-0.4,6.1,0.4]]}},
+{id:'o13',su:'o',ph:3,l:'ia',f:'st',n:'Serve + First Ball',s:'Serve wide into the deuce box and recover to the middle. Drop-feed and drive a forehand into the open court.',g:'# serve + forehand patterns with both balls in',k:[4,7,10],t:'Land inside the baseline after serving and recover in two steps.',d:{P:[[-0.6,6.6,'A']],K:[-2.2,8.8],Z:[[16.4,1.5,1.8,1.4],[19.2,6.1,4.4,3.4]],B:[[-0.3,6.4,17.2,2,'s',1.2],[-0.2,5.3,21.3,8,'d',-0.5]],M:[[-0.6,6.2,-0.4,5.5,0]]}},
+{id:'o14',su:'o',ph:3,l:'ia',f:'n',n:'Wall Volley-to-Volley',s:'Stand 3 m from the wall and keep the ball in the air with continuous volleys, alternating forehand and backhand.',g:'# volleys in a row',k:[10,25,50],t:'Short punch, no swing — the wall gives you the pace.',d:{W:1,P:[[8.6,5.49,'A']],B:[[9,5.1,11.5,4.5,'d',-0.3],[11.5,5.3,9,6,'d',-0.3]]}},
+{id:'o15',su:'o',ph:4,l:'bia',f:'tgc',n:'Ghost Points',s:'Drop-feed, then hit a 3-ball pattern: deep cross, deep cross, down the line. All three in is your point; any miss goes to the ghost.',g:'Reach 11 before the ghost gets #',k:[9,7,5],t:'Decide the pattern before you feed, then commit to it.',d:{P:[[-0.6,6.2,'A']],K:[-2.2,8.2],Z:[[19.2,1.5,4.4,3.4],[19.2,6.1,4.4,3.4]],B:[[-0.3,6.1,21.3,3,'d',0.6],[-0.3,6.3,21.3,8.2,'d',-0.2]]}},
+{id:'o16',su:'o',ph:4,l:'bia',f:'gc',n:'21 Target Challenge',s:'Mark three zones: deep middle (1 pt), deep corners (2 pts), short angle (3 pts). Race to 21 points.',g:'Reach 21 in under # balls',k:[40,30,22],t:'Bank the percentage zone first; go for 3s only off a perfect feed.',d:{P:[[-0.6,5.49,'A']],K:[-2.2,7.6],Z:[[19.5,3.7,4,3.6],[20.5,7.5,3,2],[13.5,1.5,3,1.8]],B:[[-0.3,5.49,21.5,5.49,'d',0.5],[-0.3,5.7,22,8.5,'d',-0.5],[-0.3,5.3,15,2.4,'s',1]]}},
+{id:'o17',su:'o',ph:4,l:'bia',f:'s',n:'Serve Games vs. Ghost',s:'Play service games: on target wins the point, in the box but off target is replayed, a double fault loses it.',g:'Win # of 6 service games',k:[3,4,5],t:'Same routine every point: bounce, breathe, toss.',d:{P:[[-0.6,6.6,'A'],[-0.6,4.4,'_A']],K:[-2.2,8.8],Z:[[16.8,4.2,1.4,1.2],[16.8,8.2,1.4,1.2]],B:[[-0.3,6.4,17.4,4.8,'d',0.3],[-0.3,4.6,17.4,8.8,'s',-1.3]]}},
+{id:'o18',su:'o',ph:4,l:'bia',f:'cgn',n:'Wall Survival',s:'Five rounds against the wall: rally until you miss. Each round must beat your previous best or it counts as a lost game.',g:'Win # of 5 rounds',k:[2,3,4],t:'Ease off pace when the streak gets long — consistency is the score.',d:{W:1,P:[[5,5.49,'A']],B:[[5.5,5,11.5,4,'d',-0.4],[11.5,4.6,5.8,6.6,'d',-0.6]],M:[[4.4,6.4,4.4,4.6,0.5]]}},
+// 1 VS 1
+{id:'d1',su:'d',ph:1,l:'bia',f:'cgn',n:'Mini-Tennis Build-Up',s:'Rally softly from the service lines for 3 minutes, then both step back to the baseline in stages.',g:'# shot rally before each step back',k:[10,20,30],t:'Stay low and move your feet to every ball — no reaching.',d:{P:[[5.5,5.49,'A'],[18.3,5.49,'B']],B:[[5.8,5.4,16.8,4.4,'s',-1],[18,5.6,7,6.4,'s',-1]],M:[[5,4.2,0.2,4.2,0],[18.8,6.8,23.6,6.8,0]]}},
+{id:'d2',su:'d',ph:1,l:'bia',f:'gc',n:'Cross-Court Rhythm',s:'Rally forehand to forehand cross-court for 4 minutes, then backhand to backhand.',g:'# consecutive cross-court balls',k:[10,15,25],t:'Recover one step behind the baseline after each shot.',d:{P:[[-0.6,8,'A'],[24.4,3,'B']],Z:[[19.2,1.5,4.4,3.4],[0.2,6.1,4.4,3.4]],B:[[-0.3,7.9,21.3,3,'d',0.6],[24.1,3.1,2.5,7.9,'d',0.6]]}},
+{id:'d3',su:'d',ph:1,l:'bia',f:'s',n:'Serve & Return Groove',s:'Server hits 70% serves alternating boxes; returner blocks every ball back to the middle. Swap after 10 serves.',g:'# of 10 returns past the service line',k:[5,7,9],t:'Returner: shorten the backswing and borrow the server\'s pace.',d:{P:[[-0.6,6.6,'A'],[24.4,2.6,'B']],Z:[[12.3,1.5,5.8,3.85],[0.2,3.6,4.4,3.8]],B:[[-0.3,6.4,16.4,3.2,'d',0.5],[24.1,2.7,2.4,5.4,'d',-0.6]]}},
+{id:'d4',su:'d',ph:1,l:'bia',f:'ng',n:'Volley–Drive Feed',s:'A at the net, B at the baseline. B drives at waist height, A volleys back deep; swap every 3 minutes.',g:'# volley–drive exchanges in a row',k:[8,12,20],t:'Volleyer: catch the ball out in front, don\'t swing.',d:{P:[[9,5.49,'A'],[24.4,5.49,'B']],Z:[[19.5,3.5,4,4]],B:[[24.1,5.2,9.4,5.2,'d',-0.4],[9.4,5.8,21.5,5.8,'d',-0.4]]}},
+{id:'d5',su:'d',ph:2,l:'bia',f:'gc',n:'Figure-8 Rally',s:'A hits only cross-court, B only down the line, so both run corner to corner. Swap roles after 5 minutes.',g:'# shot rallies without a miss',k:[6,10,16],t:'Recover to the middle of your opponent\'s possible shots, not the center mark.',d:{P:[[-0.6,8,'A'],[24.4,3,'B']],B:[[-0.3,7.9,21.3,3,'d',0.6],[24.1,3,2.4,2.8,'d',0.4]],M:[[-1.4,7.2,-1.4,3.6,0.6],[25.2,3.6,25.2,7.4,0.6]]}},
+{id:'d6',su:'d',ph:2,l:'bia',f:'cg',n:'Deep Zone Consistency',s:'Rally through the middle; any ball short of the service line restarts the count.',g:'# deep balls in a row',k:[8,15,25],t:'Aim 1–2 m over the net — height gives you depth.',d:{P:[[-0.6,5.49,'A'],[24.4,5.49,'B']],Z:[[19.5,1.5,4,8],[0.3,1.5,4,8]],B:[[-0.3,5.3,21.5,5,'d',-0.8],[24.1,5.7,2.3,6,'d',-0.8]]}},
+{id:'d7',su:'d',ph:2,l:'ia',f:'g',n:'Backhand Cross-Court Duel',s:'Backhand-to-backhand rally in the ad-court half only. The loser of each rally does 3 shadow swings.',g:'# backhands in the cross-court half',k:[10,15,25],t:'Load the back leg and drive through with the front shoulder closed.',d:{P:[[-0.6,3,'A'],[24.4,8,'B']],Z:[[19.2,6.1,4.4,3.4],[0.2,1.5,4.4,3.4]],B:[[-0.3,3.1,21.3,8,'d',-0.6],[24.1,7.9,2.5,3,'d',-0.6]]}},
+{id:'d8',su:'d',ph:2,l:'bia',f:'s',n:'Serve Location Battle',s:'Server calls T, body or wide before each serve; returner blocks deep middle. 10 serves per box, then swap.',g:'# of 10 serves on the called location',k:[4,6,8],t:'Same toss for every location — disguise beats pace.',d:{P:[[-0.6,6.6,'A'],[24.4,3,'B']],Z:[[16.8,4.3,1.4,1.1],[16.8,1.5,1.4,1.1]],B:[[-0.3,6.4,17.3,4.8,'d',0.3],[-0.3,6.7,17.3,2,'s',1.3],[24.1,3,2.4,5.4,'d',-0.5]]}},
+{id:'d9',su:'d',ph:2,l:'ia',f:'n',n:'Volley to the Corners',s:'B drives from the middle of the baseline; A volleys alternately to each corner and B chases every ball down.',g:'# deep volleys in a row',k:[6,10,15],t:'Turn your shoulders to aim the volley; keep the wrist firm.',d:{P:[[9,5.49,'A'],[24.4,5.49,'B']],Z:[[20,1.5,3.6,3],[20,6.5,3.6,3]],B:[[24.1,5.49,9.4,5.49,'d',0],[9.4,5.3,21.8,2.6,'d',-0.3],[9.4,5.7,21.8,8.4,'d',0.3]],M:[[24.9,4.8,24.9,2.6,-0.5],[24.9,6.2,24.9,8.4,0.5]]}},
+{id:'d10',su:'d',ph:2,l:'bi',f:'cg',n:'Net Clearance Rally',s:'Rally with every ball clearing the net by at least a racquet length; anything lower doesn\'t count.',g:'# high, deep balls in a row',k:[8,12,20],t:'Brush up the back of the ball, low to high.',d:{P:[[-0.6,5.49,'A'],[24.4,5.49,'B']],Z:[[19.5,2,4,7]],B:[[-0.3,5.2,21.5,4.6,'d',-1.8],[24.1,5.8,2.4,6.4,'d',-1.8]]}},
+{id:'d11',su:'d',ph:3,l:'bia',f:'ntg',n:'Short-Ball Approach',s:'B feeds short; A approaches down the line and the point is played out from there.',g:'Win # of 10 approach points',k:[4,5,6],t:'Hit through the approach, then split-step at the service line.',d:{P:[[-0.6,5.49,'A'],[24.4,5.49,'B']],B:[[24.1,5.49,5,7.4,'s',0.8],[5.2,7.6,21.3,8.4,'d',-0.2]],M:[[0,5.9,4.6,7.2,0.4],[5.7,7.2,9.4,6.6,0]],Z:[[19.2,7.2,4.4,2.3]]}},
+{id:'d12',su:'d',ph:3,l:'bia',f:'cg',n:'Side-to-Side Pressure',s:'B stays central and feeds alternately to each corner; A runs and sends every ball back to B.',g:'Return # balls in a row without a miss',k:[6,10,16],t:'Plant the outside foot to stop, then push back toward center.',d:{P:[[-0.6,5.49,'A'],[24.4,5.49,'B']],B:[[24.1,5.3,0.5,9,'d',-0.4],[24.1,5.7,0.5,2,'d',0.4]],M:[[-1.3,6,-1.3,8.8,0.5],[-1.3,5,-1.3,2.2,-0.5]]}},
+{id:'d13',su:'d',ph:3,l:'ia',f:'nc',n:'Up & Back',s:'B alternates a short ball and a deep ball; A charges in for the short one and recovers back for the deep one.',g:'# ball sequence without a miss',k:[6,8,12],t:'Turn and crossover-step back — never back-pedal flat-footed.',d:{P:[[-0.6,5.49,'A'],[24.4,5.49,'B']],B:[[24.1,5.3,7.2,4.4,'s',0.6],[24.1,5.7,1,6.6,'d',-0.6]],M:[[-0.2,5,6.6,4.6,0],[6.6,5.9,0.2,5.9,0]]}},
+{id:'d14',su:'d',ph:3,l:'ia',f:'st',n:'Return + Plus-One',s:'Server serves, returner goes cross-court, server hits the plus-one forehand into the open court. Play out 2 more shots.',g:'Server wins # of 10 patterns',k:[5,6,7],t:'Server: pick your plus-one target before you toss.',d:{P:[[-0.6,6.6,'A'],[24.4,2.4,'B']],B:[[-0.3,6.4,16.6,3,'d',0.5],[24.1,2.6,2,8,'d',0.6],[-0.2,8.1,21.5,8.4,'d',-0.2]],M:[[-0.6,6.9,-0.4,7.8,0],[24.8,3,24.8,7,0.5]]}},
+{id:'d15',su:'d',ph:3,l:'ia',f:'n',n:'Lob & Smash Exchange',s:'A starts at the net; B lobs deep and A smashes to a target, then recovers forward. Swap after 10 smashes.',g:'# of 10 smashes on target',k:[5,6,8],t:'Turn sideways and point at the ball with your free hand.',d:{P:[[9,5.49,'A'],[24.4,5.49,'B']],Z:[[20,1.5,3.6,3]],B:[[24.1,5.49,6.2,5.49,'s',2.2],[6.4,5.3,21.8,2.8,'d',-0.2]],M:[[8.6,6.4,6.2,6.4,0],[6.6,4.4,9,4.4,0]]}},
+{id:'d16',su:'d',ph:4,l:'bia',f:'gtc',n:'Half-Court Cross Points',s:'Play points in the cross-court singles half only. One down-the-line ball is allowed per point and a winner with it counts double.',g:'First to 11, with # rallies of 6+ shots',k:[3,5,7],t:'Build with height cross-court; change direction only on a short ball.',d:{P:[[-0.6,8,'A'],[24.4,3,'B']],Z:[[11.9,1.37,11.87,4.12],[0,5.49,11.88,4.11]],B:[[-0.3,7.9,21.3,3,'d',0.6],[24.1,3.1,2.5,7.9,'d',0.6]]}},
+{id:'d17',su:'d',ph:4,l:'bia',f:'st',n:'Serve +1 Tiebreaks',s:'Play tiebreaks where the server\'s first groundstroke must go to the open court. Points won within 3 shots count double.',g:'Win # double-value points per tiebreak',k:[1,2,3],t:'Serve wide, hit big to the open court, recover — make it a habit.',d:{P:[[-0.6,6.6,'A'],[24.4,2.4,'B']],B:[[-0.3,6.4,17.2,2,'s',1.2],[24.1,2.5,3,6,'d',0.6],[-0.2,6.1,21.5,8.4,'d',-0.3]],Z:[[19.2,6.4,4.4,3]]}},
+{id:'d18',su:'d',ph:4,l:'ia',f:'nt',n:'Approach or Lose',s:'Any ball landing inside your service line must be approached. Points won at the net count 2; letting a short ball go loses the point.',g:'Win # points at the net in a game to 11',k:[3,4,6],t:'Approach behind a deep, low ball — then cover the line.',d:{P:[[5,7,'A'],[24.4,5.49,'B']],Z:[[5.5,1.37,6.38,8.23]],B:[[5.3,7,21.3,8.4,'d',-0.2],[24.1,8.2,9.8,6.6,'d',0.3]],M:[[5.5,6.6,9.4,6.6,0]]}},
+{id:'d19',su:'d',ph:4,l:'bi',f:'cg',n:'King of the Deep',s:'Rally points start with a feed. Any ball landing in front of the service line loses the point.',g:'Win a game to 11 with # or fewer short balls',k:[6,4,2],t:'Aim for the back third of the court and let your opponent go for lines.',d:{P:[[-0.6,5.49,'A'],[24.4,5.49,'B']],Z:[[11.9,1.37,6.38,8.23,1],[5.5,1.37,6.38,8.23,1]],B:[[-0.3,5.3,21.5,4.4,'d',-0.8],[24.1,5.7,2.3,6.6,'d',-0.8]]}},
+{id:'d20',su:'d',ph:4,l:'ia',f:'n',n:'Volley Battle to 11',s:'Both players start at the service line; begin with a soft feed and play volley-only points. No smashing above shoulder height.',g:'Win to 11, opponent held to # or less',k:[9,7,5],t:'Keep the racquet out front and aim at your opponent\'s feet.',d:{P:[[6.5,5.49,'A'],[17.3,5.49,'B']],B:[[6.8,5.3,16.8,6.6,'d',-0.3],[17,6.4,7,4.2,'d',-0.3]]}},
+// 3 PLAYERS
+{id:'t1',su:'t',ph:1,l:'bia',f:'cg',n:'Triangle Rally',s:'A and B share one baseline, one per half; C rallies alone, alternating to A and B. Rotate C every 4 minutes.',g:'# consecutive balls without a miss',k:[10,16,24],t:'C: recover to the center after every ball — you cover the full court.',d:{P:[[-0.6,8,'A'],[-0.6,3,'B'],[24.4,5.49,'C']],B:[[24.1,5.3,1,7.8,'d',-0.4],[24.1,5.7,1,3.2,'d',0.4],[-0.3,8,21.5,5.6,'d',0.4]]}},
+{id:'t2',su:'t',ph:1,l:'bia',f:'nc',n:'Two-Up Volley Warm-up',s:'A and B at the net, one per side; C at the baseline drives alternately to each volleyer. Rotate every 3 minutes.',g:'# volleys in a row back to C',k:[10,15,25],t:'Volleyers: split-step every time C makes contact.',d:{P:[[9,8,'A'],[9,3,'B'],[24.4,5.49,'C']],B:[[24.1,5.3,9.4,7.8,'d',-0.3],[9.4,3.2,21.5,5.3,'d',0.4]]}},
+{id:'t3',su:'t',ph:1,l:'bia',f:'s',n:'Serve–Return Rotation',s:'A serves, B returns, C waits behind B. After 5 serves rotate: server to returner to waiting.',g:'# of 5 serves in per turn',k:[3,4,5],t:'Waiting player: shadow the return swing in rhythm with the live one.',d:{P:[[-0.6,6.6,'A'],[24.4,2.6,'B'],[26.2,7.2,'C']],B:[[-0.3,6.4,16.4,3.2,'d',0.5],[24.1,2.7,2.4,5.4,'d',-0.6]],M:[[26,6.4,25.6,3.4,0.5]]}},
+{id:'t4',su:'t',ph:2,l:'ia',f:'gc',n:'Two vs One Workhorse',s:'B and C each cover half the court while A covers the whole court alone. Rally cooperatively and rotate the solo player every 4 minutes.',g:'Solo player returns # balls in a row',k:[8,12,18],t:'Solo player: hit high through the middle to buy recovery time.',d:{P:[[-0.6,5.49,'A'],[24.4,3,'B'],[24.4,8,'C']],B:[[24.1,3.1,0.6,8.6,'d',0.4],[24.1,7.9,0.6,2.4,'d',-0.4],[-0.3,8.4,21.4,3.4,'d',0.4]],M:[[-1.3,6,-1.3,8.6,0.5],[-1.3,5,-1.3,2.4,-0.5]]}},
+{id:'t5',su:'t',ph:2,l:'bia',f:'gc',n:'Feed & Rotate',s:'C feeds from a basket near the net; A and B take turns hitting 4 forehands cross-court, rotating out after each set.',g:'# of 4 balls in the cross-court zone per turn',k:[2,3,4],t:'Complete your shoulder turn before the feed bounces.',d:{P:[[-0.6,7.6,'A'],[-2.6,5.49,'_B'],[14.4,5.49,'C']],K:[15.6,7.2],Z:[[19.2,1.5,4.4,3.4]],B:[[14.1,5.6,1.2,7.6,'s',-0.6],[-0.3,7.6,21.3,3,'d',0.6]],M:[[-0.9,6.9,-2.3,6.2,0.4]]}},
+{id:'t6',su:'t',ph:2,l:'ia',f:'n',n:'Volley Gauntlet',s:'A at the net faces B and C on the baseline, who drive alternately. A volleys each ball back to the hitter.',g:'# volleys in a row',k:[8,12,20],t:'Keep the racquet up between balls — no resetting.',d:{P:[[9,5.49,'A'],[24.4,3,'B'],[24.4,8,'C']],B:[[24.1,3.2,9.4,5.2,'d',0.3],[9.4,5.8,21.6,7.8,'d',0.3]]}},
+{id:'t7',su:'t',ph:2,l:'bia',f:'st',n:'Called-Target Serving',s:'A serves, B returns, and C stands by the net post calling the target (T, body, wide) just before the toss.',g:'# of 10 serves on the called target',k:[3,5,7],t:'Commit to the call — a miss on target beats a safe serve elsewhere.',d:{P:[[-0.6,6.6,'A'],[24.4,2.6,'B'],[11.9,11.6,'C']],Z:[[16.8,4.3,1.4,1.1],[16.8,1.5,1.4,1.1]],B:[[-0.3,6.4,17.3,4.8,'d',0.3],[-0.3,6.7,17.3,2,'s',1.3]]}},
+{id:'t8',su:'t',ph:3,l:'ia',f:'nt',n:'Two Back, One Up',s:'A at the net vs B and C at the baseline, who mix passing shots and lobs. A rotates out after 3 errors.',g:'A survives # balls in a row',k:[4,6,10],t:'Cover the middle first — make them hit the perfect pass.',d:{P:[[9,5.49,'A'],[24.4,3,'B'],[24.4,8,'C']],B:[[24.1,3.2,9.4,5.3,'d',0.3],[24.1,8,5.6,6.1,'s',1.6]],M:[[8.7,6.3,6,6.3,0]]}},
+{id:'t9',su:'t',ph:3,l:'bia',f:'cg',n:'Australian Rotation',s:'C feeds alternately wide right and wide left; A hits and rotates out, B steps in for the next ball. Keep the conveyor moving.',g:'# balls in a row across both players',k:[8,12,20],t:'Walk off with purpose — your next ball comes fast.',d:{P:[[-0.6,8,'A'],[-2.6,5.49,'_B'],[24.4,5.49,'C']],B:[[24.1,5.3,0.6,8.6,'d',-0.4],[-0.3,8.4,21.5,5.6,'d',0.4],[24.1,5.7,1.2,3,'d',0.4]],M:[[-0.4,8.9,-2.3,6.4,-0.6],[-2.3,4.6,-0.4,3,-0.6]]}},
+{id:'t10',su:'t',ph:3,l:'bia',f:'ngt',n:'Approach Waves',s:'C feeds a short ball, then a passing ball; A approaches and volleys, and B follows as the next wave.',g:'# complete waves without a miss',k:[4,6,10],t:'Approach down the line, then shade toward that side of the net.',d:{P:[[-0.6,5.49,'A'],[-2.6,3,'_B'],[24.4,5.49,'C']],B:[[24.1,5.49,5,7.4,'s',0.8],[5.2,7.6,21.3,8.4,'d',-0.2],[24.1,6,9.6,6.6,'d',0.2]],M:[[0,5.9,4.6,7.2,0.4],[5.7,7.2,9.4,6.6,0]]}},
+{id:'t11',su:'t',ph:4,l:'bia',f:'tcg',n:'King of the Court',s:'A is king on one side; B and C challenge in turn. Points start with a feed, and a challenger who wins 2 in a row takes the throne.',g:'Hold the throne for # points in total',k:[4,6,8],t:'As king, play safe and deep — make the challenger come through you.',d:{P:[[-0.6,5.49,'A'],[24.4,5.49,'B'],[26.2,8.4,'_C']],B:[[24.1,5.5,2.4,7,'d',-0.6],[-0.3,6.8,21.3,3,'d',0.6]],M:[[26,7.8,25,6.3,0.3]]}},
+{id:'t12',su:'t',ph:4,l:'ia',f:'tn',n:'Two-on-One Points',s:'B and C play into the doubles court; A defends the singles court only. Rotate the solo player every 7 points.',g:'Solo player wins # of 7 points',k:[2,3,4],t:'Duo: one up, one back. Solo: hit through the middle.',d:{P:[[-0.6,5.49,'A'],[15.4,3.2,'B'],[24.4,8,'C']],Z:[[0,1.37,11.88,8.23]],B:[[-0.3,5.4,23.5,5.8,'d',-0.7],[24.1,8,1,3,'d',-0.6],[15.1,3.4,4,8.4,'d',0.3]]}},
+{id:'t13',su:'t',ph:4,l:'bia',f:'st',n:'Serve Round Robin',s:'Each player serves 5 points to each opponent with serve +1 rules. Aces and unreturned serves count double.',g:'Score # points over the round',k:[8,10,12],t:'Pick one serve pattern per opponent and stick with it.',d:{P:[[-0.6,6.6,'A'],[24.4,2.6,'B'],[26.2,7.6,'_C']],B:[[-0.3,6.4,17.2,2,'s',1.2],[24.1,2.6,2.4,5,'d',-0.5],[-0.2,5.2,21.5,8.4,'d',-0.3]]}}
+];
+
+/* Polish drill texts: [name, setup & rule, goal (# = level target), coach tip] */
+const PL={
+o1:['Rytm z wyrzutu','Stań na środku linii końcowej z koszem obok. Wyrzucaj sobie piłkę i graj spokojny topspin w głęboki środek, 1 m nad siatką.','# czystych piłek za linią serwisową','Mów na głos „kozioł – uderzenie”, żeby złapać timing.'],
+o2:['Mini-kort na czucie','Zacznij z linii serwisowej i wyrzucaj sobie miękkie, wysokie piłki w oba dalsze karo. Co 10 piłek cofnij się o krok.','# piłek w karo bez błędu','Podnoś piłkę nogami, nie nadgarstkiem — skończ z naciągiem skierowanym w niebo.'],
+o3:['Rozgrzewka przy ścianie','Stań 6 m od ściany i odbijaj forhendy, potem bekhendy, w średnim tempie. Zawsze po jednym koźle.','# odbić z rzędu na każdą stronę','Split-step w momencie, gdy piłka uderza w ścianę, nie później.'],
+o4:['Rozruch serwisu','Zrób 10 serwisów na sucho, potem serwuj na 70% z prawej strony: 5 płaskich, 5 z rotacją.','# z 10 serwisów w karo','Podrzucaj zawsze w to samo miejsce, lekko przed przednim barkiem.'],
+o5:['Kros z kosza','Wyrzucaj z prawego narożnika i zagraj 10 forhendów po krosie, potem przejdź w lewy narożnik na 10 bekhendów.','# z 20 w głębokich strefach po krosie','Zostań bokiem do kontaktu — klatka obraca się dopiero, gdy piłka odejdzie.'],
+o6:['Pachołki i drive','Postaw pachołek na każdej linii bocznej singla. Krokiem dostawnym do pachołka, powrót na środek, wyrzut i głęboki drive.','# serii z każdą piłką głęboko','Drobne kroki w drodze, jeden duży krok na załadowanie.'],
+o7:['Drabinka celów serwisowych','Ustaw pachołki na T, w ciało i na zewnątrz karo. 3 serwisy na cel — dalej idziesz dopiero po trafieniu strefy.','Ukończ drabinkę w mniej niż # serwisów','Celuj podrzutem i barkami, nie sterowaniem rakietą.'],
+o8:['Seria woleji z wyrzutu','Stań 2–3 m od siatki. Podrzucaj sobie i graj krótkie woleje w głębokie narożniki, na koniec jeden miękki skrót.','# z 10 woleji za linią serwisową','Główka rakiety nad nadgarstkiem, krok w stronę piłki.'],
+o9:['Budowanie inside-out','Wyrzucaj z lewej strony, obiegnij bekhend i graj forhend inside-out. Co piątą piłkę zagraj inside-in wzdłuż linii.','# forhendów inside-out w głębokiej lewej strefie','Obiegaj wcześnie — biodra muszą minąć piłkę przed zamachem.'],
+o10:['Atak i zamknięcie siatki','Wyrzuć sobie krótką piłkę przy linii serwisowej i zaatakuj wzdłuż linii. Zrób dwa kroki do siatki, podrzuć i skończ wolejem po krosie.','# pełnych sekwencji z oboma uderzeniami w korcie','Split-step, gdy twoje podejście ląduje po drugiej stronie.'],
+o11:['Sprint i powrót','Postaw pachołki na obu liniach bocznych singla. Sprint do pachołka, powrót na środek, wyrzut i głęboki drive — na zmianę strony.','# serii z każdą piłką głęboko','Wracaj krokiem skrzyżnym, potem split-step przed wyrzutem.'],
+o12:['Lob z obrony do neutralu','Wyrzucaj z pachołka za linią boczną i graj wysoki lob obronny w głęboki środek. Po każdym wracaj na środek.','# lobów za linią serwisową','Otwórz rakietę i skończ wysoko — wysokość daje czas.'],
+o13:['Serwis + pierwsza piłka','Zaserwuj na zewnątrz w prawe karo i wróć na środek. Wyrzuć piłkę i zagraj forhend w otwarty kort.','# sekwencji serwis + forhend z obiema piłkami w korcie','Wyląduj w korcie po serwisie i wróć w dwóch krokach.'],
+o14:['Wolej-wolej przy ścianie','Stań 3 m od ściany i utrzymuj piłkę w powietrzu ciągłymi wolejami, na zmianę forhend i bekhend.','# woleji z rzędu','Krótkie pchnięcie, bez zamachu — ściana daje tempo.'],
+o15:['Punkty z duchem','Wyrzuć piłkę i zagraj schemat 3 uderzeń: głęboko kros, głęboko kros, wzdłuż linii. Wszystkie w korcie to twój punkt; każdy błąd to punkt dla ducha.','Dojdź do 11, zanim duch zdobędzie #','Wybierz schemat przed wyrzutem i graj go zdecydowanie.'],
+o16:['Wyzwanie 21','Wyznacz trzy strefy: głęboki środek (1 pkt), głębokie narożniki (2 pkt), krótki kąt (3 pkt). Wyścig do 21 punktów.','Zdobądź 21 w mniej niż # piłek','Najpierw zbieraj pewne punkty; po 3 sięgaj tylko po idealnym wyrzucie.'],
+o17:['Gemy serwisowe z duchem','Graj gemy serwisowe: serwis w cel wygrywa punkt, w karo poza celem to powtórka, podwójny błąd to strata punktu.','Wygraj # z 6 gemów serwisowych','Ta sama rutyna przy każdym punkcie: kozłowanie, oddech, podrzut.'],
+o18:['Przetrwanie przy ścianie','Pięć rund przy ścianie: odbijaj do pierwszego błędu. Każda runda musi pobić poprzedni rekord, inaczej to przegrany gem.','Wygraj # z 5 rund','Przy długiej serii zwolnij — liczy się regularność.'],
+d1:['Mini-tenis z cofaniem','Grajcie miękko z linii serwisowych przez 3 minuty, potem etapami cofajcie się do linii końcowej.','# uderzeń w wymianie przed każdym cofnięciem','Bądź nisko i dochodź nogami do każdej piłki — bez sięgania.'],
+d2:['Rytm po krosie','Wymiana forhend–forhend po krosie przez 4 minuty, potem bekhend–bekhend.','# piłek z rzędu po krosie','Po każdym uderzeniu wracaj krok za linię końcową.'],
+d3:['Rytm serwisu i returnu','Serwujący gra na 70% na zmianę w oba karo; returnujący blokuje każdą piłkę na środek. Zmiana po 10 serwisach.','# z 10 returnów za linią serwisową','Returnujący: skróć zamach i wykorzystaj tempo serwisu.'],
+d4:['Wolej kontra drive','A przy siatce, B na linii końcowej. B gra drive na wysokości pasa, A wolejem oddaje głęboko; zmiana co 3 minuty.','# wymian wolej–drive z rzędu','Wolejujący: łap piłkę przed sobą, bez zamachu.'],
+d5:['Ósemka','A gra tylko po krosie, B tylko wzdłuż linii — obaj biegają z narożnika do narożnika. Zamiana ról po 5 minutach.','Wymiany po # uderzeń bez błędu','Wracaj na środek możliwych zagrań rywala, nie na znak środkowy.'],
+d6:['Regularność w głębi','Wymiana przez środek; każda piłka przed linią serwisową zeruje licznik.','# głębokich piłek z rzędu','Celuj 1–2 m nad siatką — wysokość daje głębokość.'],
+d7:['Pojedynek bekhendów','Wymiana bekhend–bekhend tylko w lewej połowie po krosie. Przegrany każdej wymiany robi 3 zamachy na sucho.','# bekhendów w połowie po krosie','Obciąż tylną nogę i przejdź przez piłkę z zamkniętym przednim barkiem.'],
+d8:['Bitwa o miejsce serwisu','Serwujący zapowiada T, ciało lub zewnątrz przed każdym serwisem; returnujący blokuje w głęboki środek. 10 serwisów na karo, potem zmiana.','# z 10 serwisów w zapowiedziane miejsce','Ten sam podrzut na każdy kierunek — maskowanie bije siłę.'],
+d9:['Woleje w narożniki','B gra drive ze środka linii końcowej; A wolejem gra na zmianę w oba narożniki, a B dobiega do każdej piłki.','# głębokich woleji z rzędu','Celuj obrotem barków, nadgarstek trzymaj sztywno.'],
+d10:['Wymiana wysoko nad siatką','Każda piłka musi przejść nad siatką co najmniej o długość rakiety; niższe się nie liczą.','# wysokich, głębokich piłek z rzędu','Szczotkuj tył piłki od dołu do góry.'],
+d11:['Atak z krótkiej piłki','B wyrzuca krótko; A atakuje wzdłuż linii i punkt jest rozgrywany do końca.','Wygraj # z 10 punktów po ataku','Przejdź przez podejście, potem split-step na linii serwisowej.'],
+d12:['Presja na boki','B stoi na środku i gra na zmianę w oba narożniki; A biega i odgrywa każdą piłkę do B.','Odegraj # piłek z rzędu bez błędu','Zatrzymaj się na zewnętrznej nodze, potem odepchnij się do środka.'],
+d13:['Do przodu i do tyłu','B gra na zmianę krótko i głęboko; A wbiega po krótką i wraca po głęboką.','Sekwencja # piłek bez błędu','Obróć się i cofaj krokiem skrzyżnym — nigdy płasko na piętach.'],
+d14:['Return + plus jeden','Serwis, return po krosie, a serwujący gra forhend „plus jeden” w otwarty kort. Rozegrajcie jeszcze 2 uderzenia.','Serwujący wygrywa # z 10 schematów','Serwujący: wybierz cel „plus jeden” przed podrzutem.'],
+d15:['Lob i smecz','A zaczyna przy siatce; B gra głęboki lob, A smeczuje w cel i wraca do przodu. Zmiana po 10 smeczach.','# z 10 smeczów w cel','Ustaw się bokiem i wskaż piłkę wolną ręką.'],
+d16:['Punkty w połowie po krosie','Grajcie punkty tylko w połowie singla po krosie. Jedna piłka wzdłuż linii na punkt jest dozwolona, a winner nią liczy się podwójnie.','Do 11, w tym # wymian po 6+ uderzeń','Buduj wysokim krosem; zmieniaj kierunek tylko na krótkiej piłce.'],
+d17:['Tie-breaki serwis +1','Grajcie tie-breaki, w których pierwsze uderzenie serwującego z głębi musi iść w otwarty kort. Punkty wygrane w 3 uderzeniach liczą się podwójnie.','Wygraj # podwójnych punktów w tie-breaku','Serwis na zewnątrz, mocno w otwarty kort, powrót — zrób z tego nawyk.'],
+d18:['Atakuj albo przegrywasz','Każdą piłkę lądującą przed twoją linią serwisową trzeba zaatakować. Punkt wygrany przy siatce liczy się za 2; odpuszczona krótka piłka to strata punktu.','Wygraj # punktów przy siatce w grze do 11','Atakuj po głębokiej, niskiej piłce — potem pilnuj linii.'],
+d19:['Król głębi','Punkty zaczynają się od wyrzutu. Każda piłka lądująca przed linią serwisową przegrywa punkt.','Wygraj grę do 11, mając najwyżej # krótkich piłek','Celuj w tylną jedną trzecią kortu i pozwól rywalowi ryzykować linie.'],
+d20:['Bitwa wolejowa do 11','Obaj zaczynają na linii serwisowej; miękki wyrzut i punkty tylko z woleja. Bez smeczów powyżej barku.','Wygraj do 11, rywal najwyżej #','Rakieta przed sobą, celuj w stopy rywala.'],
+t1:['Trójkąt','A i B dzielą jedną linię końcową, każdy swoją połowę; C gra sam, na zmianę do A i B. Zmiana C co 4 minuty.','# piłek z rzędu bez błędu','C: po każdej piłce wracaj na środek — kryjesz cały kort.'],
+t2:['Dwóch przy siatce','A i B przy siatce, po jednym na stronę; C z linii końcowej gra drive na zmianę do każdego. Rotacja co 3 minuty.','# woleji z rzędu do C','Wolejujący: split-step przy każdym uderzeniu C.'],
+t3:['Rotacja serwis–return','A serwuje, B returnuje, C czeka za B. Po 5 serwisach rotacja: serwujący → returnujący → czekający.','# z 5 serwisów w karo na turę','Czekający: zamach returnu na sucho w rytmie grającego.'],
+t4:['Dwóch na jednego','B i C kryją po połowie kortu, A sam cały kort. Wymiana kooperacyjna, rotacja samotnego gracza co 4 minuty.','Samotny gracz odgrywa # piłek z rzędu','Samotny gracz: graj wysoko przez środek, żeby kupić czas na powrót.'],
+t5:['Wyrzut i rotacja','C wyrzuca z kosza przy siatce; A i B na zmianę grają po 4 forhendy po krosie i schodzą po każdej serii.','# z 4 piłek w strefie po krosie na turę','Skończ obrót barków, zanim wyrzut się odbije.'],
+t6:['Ściana woleji','A przy siatce przeciw B i C na linii końcowej, którzy grają na zmianę. A wolejem odgrywa każdą piłkę do uderzającego.','# woleji z rzędu','Rakieta w górze między piłkami — bez resetu.'],
+t7:['Serwis na zawołanie','A serwuje, B returnuje, a C przy słupku woła cel (T, ciało, zewnątrz) tuż przed podrzutem.','# z 10 serwisów w zawołany cel','Zaufaj zawołaniu — chybienie w cel jest lepsze niż bezpieczny serwis gdzie indziej.'],
+t8:['Dwóch z tyłu, jeden z przodu','A przy siatce przeciw B i C na linii końcowej, którzy mieszają minięcia i loby. A schodzi po 3 błędach.','A przetrwa # piłek z rzędu','Najpierw kryj środek — niech muszą zagrać idealne minięcie.'],
+t9:['Rotacja australijska','C wyrzuca na zmianę szeroko w prawo i w lewo; A uderza i schodzi, B wchodzi na kolejną piłkę. Taśma nie może stanąć.','# piłek z rzędu łącznie dla obu graczy','Schodź z kortu z celem — następna piłka przyjdzie szybko.'],
+t10:['Fale ataku','C wyrzuca krótką piłkę, potem mijającą; A atakuje i kończy wolejem, B rusza jako następna fala.','# pełnych fal bez błędu','Atakuj wzdłuż linii, potem przesuń się w tę stronę siatki.'],
+t11:['Król kortu','A jest królem po jednej stronie; B i C wyzywają go po kolei. Punkty od wyrzutu, a pretendent, który wygra 2 z rzędu, przejmuje tron.','Utrzymaj tron łącznie przez # punktów','Jako król graj pewnie i głęboko — niech pretendent musi cię przebić.'],
+t12:['Punkty dwóch na jednego','B i C grają w kort deblowy; A broni tylko kortu singlowego. Rotacja samotnego gracza co 7 punktów.','Samotny gracz wygrywa # z 7 punktów','Duet: jeden z przodu, jeden z tyłu. Samotny: graj przez środek.'],
+t13:['Turniej serwisowy','Każdy serwuje po 5 punktów każdemu rywalowi z zasadą serwis +1. Asy i niereturnowane serwisy liczą się podwójnie.','Zdobądź # punktów w rundzie','Wybierz jeden schemat serwisowy na rywala i trzymaj się go.']
+};
+const byId=Object.fromEntries(DB.map(d=>[d.id,d]));
+
+/* state */
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let saved={};try{saved=JSON.parse(localStorage.getItem('drillo')||'{}')}catch(e){}
+const navLang=((navigator.languages&&navigator.languages[0])||navigator.language||'en').toLowerCase().startsWith('pl')?'pl':'en';
+const st={mode:['match','post'].includes(saved.mode)?saved.mode:'train',cards:['light','dark'].includes(saved.cards)?saved.cards:null,corners:saved.corners==='sharp'?'sharp':'round',lang:LANGS[saved.lang]?saved.lang:navLang,slam:SLAMS.includes(saved.slam)?saved.slam:'uso',su:saved.su||'d',lv:saved.lv||'i',foc:saved.foc||['g'],dur:saved.dur||60,ids:[],locks:[false,false,false,false],gen:null};
+const save=()=>{try{localStorage.setItem('drillo',JSON.stringify({mode:st.mode,cards:st.cards,corners:st.corners,lang:st.lang,slam:st.slam,su:st.su,lv:st.lv,foc:st.foc,dur:st.dur}))}catch(e){}};
+const $=(id)=>document.getElementById(id);
+const T=()=>L[st.lang];
+const fill=(s,o)=>s.replace(/\{(\w)\}/g,(_,k)=>o[k]);
+function txt(d){const p=st.lang==='pl'&&PL[d.id];return p?{n:p[0],s:p[1],g:p[2],t:p[3]}:{n:d.n,s:d.s,g:d.g,t:d.t}}
+const goalOf=(d,lv)=>txt(d).g.replace('#',d.k['bia'.indexOf(lv)]);
+
+/* matching */
+function score(d,g){const li='bia'.indexOf(g.lv);let s=d.l.includes(g.lv)?3:([...d.l].some(x=>Math.abs('bia'.indexOf(x)-li)===1)?1:0);s+=g.foc.filter(f=>d.f.includes(f)).length*4;return s}
+function pick(ph,g,exclude){
+  const c=DB.filter(d=>d.su===g.su&&d.ph===ph).map(d=>({d,s:score(d,g)})).sort((a,b)=>b.s-a.s);
+  if(!c.length)return null;
+  const max=c[0].s;let pool=c.filter(x=>x.s>=max-2&&x.d.id!==exclude);
+  if(!pool.length)pool=c.filter(x=>x.d.id!==exclude);
+  if(!pool.length)return exclude;
+  const tot=pool.reduce((a,x)=>a+x.s+1,0);let r=Math.random()*tot;
+  for(const x of pool){r-=x.s+1;if(r<=0)return x.d.id}
+  return pool[0].d.id;
+}
+function split(Tm){const raw=PCT.map(p=>p*Tm),fl=raw.map(Math.floor);let r=Tm-fl.reduce((a,b)=>a+b,0);raw.map((v,i)=>[v-fl[i],i]).sort((a,b)=>b[0]-a[0]).slice(0,r).forEach(([,i])=>fl[i]++);return fl}
+
+/* court svg */
+let uid=0;
+function curve(x1,y1,x2,y2,b){const mx=(x1+x2)/2,my=(y1+y2)/2,dx=x2-x1,dy=y2-y1,Ln=Math.hypot(dx,dy)||1;const cx=mx-dy/Ln*b,cy=my+dx/Ln*b;return `M${x1} ${y1}Q${cx.toFixed(2)} ${cy.toFixed(2)} ${x2} ${y2}`}
+function court(d){
+  const u='m'+(++uid);let o=`<svg viewBox="-3 -1.9 29.77 14.97" role="img" aria-label="${T().court}" preserveAspectRatio="xMidYMid meet">
+  <defs><marker id="${u}b" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto"><path class="ah" d="M0 0L10 5L0 10z"/></marker>
+  <marker id="${u}m" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto"><path class="am" d="M0 0L10 5L0 10z"/></marker></defs>
+  <rect class="c-out" x="-3" y="-1.9" width="29.77" height="14.97"/><rect class="c-in" x="0" y="0" width="23.77" height="10.97"/>
+  <rect class="ln" x="0" y="0" width="23.77" height="10.97"/><path class="ln" d="M0 1.37H23.77M0 9.6H23.77M5.485 1.37V9.6M18.285 1.37V9.6M5.485 5.485H18.285M0 5.485H.3M23.47 5.485H23.77"/>`;
+  (d.Z||[]).forEach(z=>o+=`<rect class="zn${z[4]?' x':''}" x="${z[0]}" y="${z[1]}" width="${z[2]}" height="${z[3]}" rx=".2"/>`);
+  o+=`<line class="netsh" x1="12.05" y1="-.9" x2="12.05" y2="11.87"/><line class="net" x1="11.885" y1="-.9" x2="11.885" y2="11.87"/><circle class="post" cx="11.885" cy="-.9" r=".2"/><circle class="post" cx="11.885" cy="11.87" r=".2"/>`;
+  if(d.W)o+=`<rect class="wall" x="11.4" y="-1.2" width="1" height="13.4" rx=".15"/>`;
+  (d.C||[]).forEach(c=>o+=`<polygon class="cone" points="${c[0]},${c[1]-.42} ${c[0]+.38},${c[1]+.3} ${c[0]-.38},${c[1]+.3}"/>`);
+  if(d.K){const[x,y]=d.K;o+=`<g class="bk"><rect x="${x-.6}" y="${y-.6}" width="1.2" height="1.2" rx=".2"/><circle cx="${x-.22}" cy="${y-.2}" r=".2"/><circle cx="${x+.22}" cy="${y-.2}" r=".2"/><circle cx="${x}" cy="${y+.22}" r=".2"/></g>`}
+  (d.M||[]).forEach(m=>o+=`<path class="mv" d="${curve(...m)}" marker-end="url(#${u}m)"/>`);
+  const B=d.B||[],n=B.length,Tc=n*1.3+.6;
+  B.forEach((b,i)=>{const p=curve(b[0],b[1],b[2],b[3],b[5]);o+=`<path class="bp${b[4]==='s'?' s':''}" d="${p}" marker-end="url(#${u}b)"/><path class="flow" d="${p}"/>`;
+    if(!RM){const s=(i*1.3/Tc).toFixed(4),e=((i*1.3+1.1)/Tc).toFixed(4);
+      o+=`<circle class="bl" r=".26" opacity="0"><animateMotion dur="${Tc}s" repeatCount="indefinite" path="${p}" keyPoints="0;0;1;1" keyTimes="0;${s};${e};1" calcMode="linear"/><animate attributeName="opacity" dur="${Tc}s" repeatCount="indefinite" values="0;1;0" keyTimes="0;${s};${e}" calcMode="discrete"/></circle>`}});
+  (d.P||[]).forEach(p=>{const g=p[2][0]==='_',Lb=g?p[2].slice(1):p[2];o+=`<g class="pl p${Lb}${g?' gh':''}"><circle cx="${p[0]}" cy="${p[1]}" r=".72"/><text x="${p[0]}" y="${p[1]+.03}">${Lb}</text></g>`});
+  return o+'</svg>';
+}
+
+/* render */
+const pills=(el,items,on,cb)=>{el.innerHTML=items.map(([k,h])=>`<button class="pill" data-k="${k}" aria-pressed="${on(k)}">${h}</button>`).join('');el.onclick=e=>{const b=e.target.closest('.pill');if(b)cb(b.dataset.k)}};
+function renderCfg(){
+  const t=T();document.documentElement.lang=st.lang;document.documentElement.dataset.slam=st.slam;const cardsEff=st.cards||'dark';document.documentElement.dataset.cards=cardsEff;document.documentElement.dataset.corners=st.corners;
+  document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t[el.dataset.t]);
+  $('slams').setAttribute('aria-label',t.theme);
+  $('slams').innerHTML=SLAMS.map(k=>`<button class="slam" data-k="${k}" aria-pressed="${st.slam===k}">${SL(k)}</button>`).join('');
+  $('gear').innerHTML=ic('gear');$('gear').setAttribute('aria-label',t.settings);
+  pills($('o-lang'),Object.entries(LANGS),k=>st.lang===k,k=>{st.lang=k;save();renderCfg();if(st.gen)renderSession();if(tm.open)paintTimer()});
+  pills($('o-cards'),[['light',t.light],['dark',t.dark]],k=>cardsEff===k,k=>{st.cards=k;save();renderCfg()});
+  pills($('o-corners'),[['round',t.round],['sharp',t.sharp]],k=>st.corners===k,k=>{st.corners=k;save();renderCfg()});
+  pills($('o-su'),Object.entries(t.su).map(([k,v])=>[k,`${v[0]}<small>${v[1]}</small>`]),k=>st.su===k,k=>{st.su=k;save();renderCfg()});
+  pills($('o-lv'),Object.entries(t.lv),k=>st.lv===k,k=>{st.lv=k;save();renderCfg()});
+  pills($('o-foc'),Object.entries(t.fo),k=>st.foc.includes(k),k=>{const f=st.foc;if(f.includes(k)){if(f.length>1)f.splice(f.indexOf(k),1)}else{if(f.length>=2)f.shift();f.push(k)}save();renderCfg()});
+  pills($('o-dur'),DURS.map(d=>[d,`<span class="tn">${d} min</span>`]),k=>st.dur==k,k=>{st.dur=+k;save();renderCfg()});
+  paintCopy();$('resetProf').innerHTML=`<i class="hold"></i><span>${t.reset}</span>`;$('resetHint').textContent=t.resetSure;renderModes();$('focHint').textContent=st.foc.length===2?t.picked:t.pick;
+  $('gen').innerHTML=`${ic('zap')}${t.gen}`;
+}
+$('slams').onclick=e=>{const b=e.target.closest('.slam');if(!b)return;st.slam=b.dataset.k;save();renderCfg();if(st.gen)renderSession();writeHash()};
+$('gear').onclick=e=>{e.stopPropagation();const open=$('pop').hidden;$('pop').hidden=!open;$('gear').setAttribute('aria-expanded',open)};
+document.addEventListener('click',e=>{if(!e.target.isConnected)return;if(!$('pop').hidden&&!e.target.closest('.setw')){$('pop').hidden=true;$('gear').setAttribute('aria-expanded','false')}});
+
+function generate(fresh){
+  const g={su:st.su,lv:st.lv,foc:[...st.foc],dur:st.dur};
+  if(st.gen&&st.gen.su!==g.su)st.locks=[false,false,false,false];
+  st.gen=g;
+  st.ids=[0,1,2,3].map(i=>st.locks[i]&&st.ids[i]?st.ids[i]:pick(i+1,g,fresh?st.ids[i]:null));
+  stopTimer(true);renderSession([0,1,2,3]);writeHash();
+}
+function renderSession(freshIdx=[]){setTimeout(()=>{if(typeof renderCtx==='function')renderCtx()},0);
+  const g=st.gen,m=split(g.dur),t=T();
+  $('sTitle').textContent=fill(t.title,{d:g.dur,s:SL(st.slam)});
+  $('sMeta').textContent=`${t.su[g.su][0]} · ${t.lv[g.lv]} · ${g.foc.map(f=>t.fo[f]).join(' + ')}`;
+  $('bTimer').innerHTML=`${ic('timer')}${t.timer}`;$('bShare').innerHTML=`${ic('share')}${t.share}`;$('bRe').innerHTML=`${ic('reroll')}${t.re}`;
+  $('pbar').innerHTML=t.ph.map((p,i)=>`<div class="pseg${tm.open&&tm.i===i?' on':''}" style="flex:${m[i]}"><b class="tn">${m[i]}′</b>${p[0]}</div>`).join('');
+  $('cards').innerHTML=st.ids.map((id,i)=>{const d=byId[id],x=txt(d),lk=st.locks[i];
+    return `<article class="card${lk?' locked':''}${freshIdx.includes(i)?' fresh':''}${tm.open&&tm.i===i?' live':''}" data-i="${i}">
+    <div class="ch"><span class="tag">${t.phase} ${i+1} · ${t.ph[i][0]}</span><span class="min tn">${m[i]} ${t.min}</span><span class="sp"></span>
+    <button class="ib rr" aria-label="${t.rr}" title="${t.rr}" ${lk?'disabled':''}>${ic('reroll')}</button>
+    <button class="ib lk" aria-pressed="${lk}" aria-label="${lk?t.unlock:t.lock}" title="${lk?t.unlock:t.lock}">${ic(lk?'lock':'unlock')}</button></div>
+    <h3>${x.n}</h3><div class="badges"><span>${[...d.l].map(v=>t.lv[v]).join(' · ')}</span><span>${[...d.f].map(v=>t.fs[v]).join(', ')}</span></div>
+    <div class="court">${court(d.d)}</div>
+    <div class="txt"><div class="row">${ic('list')}<div><b>${t.setup}</b>${x.s}</div></div>
+    <div class="row">${ic('target')}<div><b>${t.goal}</b>${goalOf(d,g.lv)}</div></div>
+    <div class="row">${ic('bulb')}<div><b>${t.tip}</b>${x.t}</div></div></div>
+    <div class="prog"><i></i></div></article>`}).join('');
+}
+$('cards').onclick=e=>{const card=e.target.closest('.card');if(!card)return;const i=+card.dataset.i;
+  if(e.target.closest('.lk')){st.locks[i]=!st.locks[i];renderSession();if(tm.open)paintTimer()}
+  else if(e.target.closest('.rr')&&!st.locks[i]){const n=pick(i+1,st.gen,st.ids[i]);if(n===st.ids[i]){toast(T().none);return}st.ids[i]=n;renderSession([i]);writeHash();if(tm.open)paintTimer()}};
+$('gen').onclick=()=>{generate(true);rollCopy();if(innerWidth<980)$('session').scrollIntoView({behavior:RM?'auto':'smooth'})};
+$('bRe').onclick=()=>generate(true);
+
+/* hash: s-<slam>-<su>-<lv>-<foc>-<dur>-<id1>-<id2>-<id3>-<id4> */
+let selfHash='';
+function writeHash(){if(!st.gen)return;const g=st.gen;const h=['s',st.slam,g.su,g.lv,g.foc.join(''),g.dur,...st.ids].join('-');selfHash=h;try{history.replaceState(null,'','#'+h)}catch(e){try{location.hash=h}catch(_){}}}
+function readHash(){const p=(location.hash||'').slice(1).split('-');if(p[0]!=='s'||p.length!==10)return false;
+  const[,slam,su,lv,foc,dur,...ids]=p;if(!SLAMS.includes(slam)||!'odt'.includes(su)||su.length!==1||!'bia'.includes(lv)||lv.length!==1||!DURS.includes(+dur))return false;
+  const f=[...foc].filter(x=>'cgnst'.includes(x)).slice(0,2);if(!f.length)return false;
+  if(!ids.every((id,i)=>byId[id]&&byId[id].su===su&&byId[id].ph===i+1))return false;
+  Object.assign(st,{slam,su,lv,foc:f,dur:+dur,ids,gen:{su,lv,foc:[...f],dur:+dur}});selfHash=p.join('-');return true}
+addEventListener('hashchange',()=>{if(location.hash.slice(1)===selfHash)return;if(readHash()){renderCfg();renderSession([0,1,2,3])}});
+
+/* share */
+function shareLink(){return location.href.split('#')[0]+'#'+selfHash}
+function shareText(){const g=st.gen,m=split(g.dur),t=T();
+  return `drillo.pro · ${fill(t.sessionOf,{s:SL(st.slam)})}\n${g.dur} min · ${t.su[g.su][0]} · ${t.lv[g.lv]} · ${g.foc.map(f=>t.fo[f]).join(' + ')}\n\n`+
+  st.ids.map((id,i)=>{const d=byId[id],x=txt(d);return `${i+1}. ${t.ph[i][1]} — ${m[i]} min\n${x.n}\n${x.s}\n${t.goalL} ${goalOf(d,g.lv)}\n${t.tipL} ${x.t}`}).join('\n\n')+`\n\n${t.open} ${shareLink()}`}
+$('bShare').onclick=()=>{const t=T();$('shText').value=shareText();$('cpText').innerHTML=`${ic('copy')}${t.cpT}`;$('cpLink').innerHTML=`${ic('link')}${t.cpL}`;$('scrim').classList.add('open');$('cpText').focus()};
+const closeModal=()=>$('scrim').classList.remove('open');
+$('shClose').onclick=closeModal;$('scrim').onclick=e=>{if(e.target===$('scrim'))closeModal()};
+addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();$('pop').hidden=true;$('gear').setAttribute('aria-expanded','false')}});
+async function copy(s,msg){try{await navigator.clipboard.writeText(s);toast(msg)}catch(e){const ta=$('shText');ta.value=s;ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}toast(ok?msg:T().sel)}}
+$('cpText').onclick=()=>copy(shareText(),T().copiedT);
+$('cpLink').onclick=()=>copy(shareLink(),T().copiedL);
+let tt;function toast(m){const el=$('toast');el.textContent=m;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),1800)}
+
+/* timer */
+const tm={open:false,run:false,i:0,left:0,end:0,h:null};
+const fmt=s=>{s=Math.max(0,Math.ceil(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+const blockSecs=i=>split(st.gen.dur)[i]*60;
+function paintTimer(){const t=T(),tot=blockSecs(tm.i),left=tm.run?(tm.end-Date.now())/1000:tm.left,pct=Math.min(100,Math.max(0,(1-left/tot)*100));
+  $('dClock').textContent=fmt(left);$('dLbl').innerHTML=`${t.phase} ${tm.i+1} ${t.of} 4 · <b>${txt(byId[st.ids[tm.i]]).n}</b>`;$('dBar').style.width=pct+'%';
+  $('dPlay').innerHTML=ic(tm.run?'pause':'play');$('dPrev').disabled=tm.i===0;$('dNext').disabled=tm.i===3;
+  document.querySelectorAll('.card').forEach(c=>{const on=+c.dataset.i===tm.i;c.classList.toggle('live',on);const p=c.querySelector('.prog i');if(p)p.style.width=on?pct+'%':'0'});
+  document.querySelectorAll('.pseg').forEach((s,j)=>s.classList.toggle('on',j===tm.i))}
+function beep(){try{const a=new (window.AudioContext||window.webkitAudioContext)();[0,.22,.44].forEach(x=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=880;g.gain.setValueAtTime(.18,a.currentTime+x);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+x+.18);o.connect(g).connect(a.destination);o.start(a.currentTime+x);o.stop(a.currentTime+x+.2)})}catch(e){}try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}}
+function tick(){const left=(tm.end-Date.now())/1000;if(left<=0){beep();if(tm.i<3){setBlock(tm.i+1,true)}else{tm.run=false;tm.left=0;clearInterval(tm.h);paintTimer();$('dLbl').innerHTML=T().done;return}}paintTimer()}
+function setBlock(i,keep){tm.i=i;tm.left=blockSecs(i);if(keep&&tm.run)tm.end=Date.now()+tm.left*1000;paintTimer();
+  const c=document.querySelector(`.card[data-i="${i}"]`);if(c)c.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})}
+function play(){if(tm.run){tm.left=(tm.end-Date.now())/1000;tm.run=false;clearInterval(tm.h)}else{if(tm.left<=0)tm.left=blockSecs(tm.i);tm.end=Date.now()+tm.left*1000;tm.run=true;clearInterval(tm.h);tm.h=setInterval(tick,250)}paintTimer()}
+function stopTimer(silent){clearInterval(tm.h);tm.run=false;tm.open=false;$('dock').classList.remove('open');if(!silent){document.querySelectorAll('.card').forEach(c=>c.classList.remove('live'));document.querySelectorAll('.pseg').forEach(s=>s.classList.remove('on'))}}
+$('bTimer').onclick=()=>{if(!tm.open){tm.open=true;tm.i=0;tm.left=blockSecs(0);$('dock').classList.add('open')}paintTimer();play()};
+$('dPlay').onclick=play;$('dPrev').onclick=()=>{if(tm.i>0)setBlock(tm.i-1,true)};$('dNext').onclick=()=>{if(tm.i<3)setBlock(tm.i+1,true)};$('dClose').onclick=()=>stopTimer(false);
+$('dPrev').innerHTML=ic('prev');$('dNext').innerHTML=ic('next');$('dClose').innerHTML=ic('x');$('dPlay').innerHTML=ic('play');
+
+/* ===== MATCH MODE ===== */
+const MSTR={
+pl:{prof:'Profil zawodnika',prEmpty:'Profil uczy się z każdego meczu: z odpowiedzi przed meczem i na zmianach stron. Im więcej grasz, tym trafniejsze porady.',stats:'Mecze: {m} · Bilans: {w}–{l} · Zmiany stron: {c}',strong:'Mocne strony',weak:'Słabe strony',noData:'Za mało danych',trainWeak:'Trenuj słabą stronę',
+ prepT:'Mecz za chwilę?',prepP:'Odpowiedz na kilka pytań, a dostaniesz plan gry oparty na zasadach z najlepszych książek tenisowych.',howMany:'Ile pytań?',n:{4:'4 · szybko',8:'8 · standard',12:'12 · dokładnie'},startQ:'Zaczynamy',
+ qT:'Pytania przedmeczowe',answered:'{a} z {n} odpowiedzi',fromProf:'z profilu',genPlan:'Generuj plan meczowy',back:'Wstecz',planT:'Plan meczowy',start:'Mecz start',edit:'Zmień odpowiedzi',
+ srcs:'Na podstawie: B. Gilbert „Winning Ugly”, W. T. Gallwey „The Inner Game of Tennis”, A. Fox „Tennis: Winning the Mental Game”, rutyny J. Loehra i analiz C. O\'Shannessy\'ego.',
+ liveT:'Wynik',me:'Ja',opp:'Rywal',sets:'Sety',newSet:'Nowy set',coT:'Zmiana stron',coP:'Odpowiedz na 3 pytania i weź poradę na kolejne gemy.',curScore:'Aktualny wynik',curP:'Na każdej zmianie stron najpierw wpisz wynik, potem odpowiesz na 3 pytania.',curP2:'Wróciłeś na ławkę? Uzupełnij stan po ostatnich gemach.',scoreOk:'Zatwierdź wynik',changeScore:'Zmień wynik',scoreNow:'Wynik: {s}',getTip:'Daj poradę',need3:'Odpowiedz na wszystkie 3 pytania',
+ tipT:'Porada na następne gemy',prevTips:'Wcześniejsze porady',showPlan:'Pokaż plan meczowy',end:'Koniec meczu',how:'Jak poszło?',won:'Wygrałem',lost:'Przegrałem',cancel:'Anuluj',
+ doneT:'Mecz zapisany',doneW:'Wygrana! Profil zaktualizowany.',doneL:'Porażka też uczy. Profil zaktualizowany.',tipsN:'Porad w meczu: {n}',newMatch:'Nowy mecz',hint:'Z profilu: popracuj nad',apply:'Ustaw',atScore:'przy {s}'},
+en:{prof:'Player profile',prEmpty:'Your profile learns from every match: pre-match answers and changeover check-ins. The more you play, the sharper the advice.',stats:'Matches: {m} · Record: {w}–{l} · Changeovers: {c}',strong:'Strengths',weak:'Weaknesses',noData:'Not enough data yet',trainWeak:'Train your weak spot',
+ prepT:'Match coming up?',prepP:'Answer a few questions and get a game plan built on principles from the best tennis books.',howMany:'How many questions?',n:{4:'4 · quick',8:'8 · standard',12:'12 · thorough'},startQ:"Let's go",
+ qT:'Pre-match questions',answered:'{a} of {n} answered',fromProf:'from profile',genPlan:'Build game plan',back:'Back',planT:'Game plan',start:'Match start',edit:'Edit answers',
+ srcs:"Based on: B. Gilbert, Winning Ugly; W. T. Gallwey, The Inner Game of Tennis; A. Fox, Tennis: Winning the Mental Game; J. Loehr's routines and C. O'Shannessy's analysis.",
+ liveT:'Score',me:'Me',opp:'Opponent',sets:'Sets',newSet:'New set',coT:'Changeover',coP:'Answer 3 questions and get advice for the next games.',curScore:'Current score',curP:'At every changeover enter the score first, then answer 3 questions.',curP2:'Back on the bench? Update the score after the last games.',scoreOk:'Confirm score',changeScore:'Edit score',scoreNow:'Score: {s}',getTip:'Get advice',need3:'Answer all 3 questions',
+ tipT:'Advice for the next games',prevTips:'Earlier advice',showPlan:'Show game plan',end:'End match',how:'How did it go?',won:'I won',lost:'I lost',cancel:'Cancel',
+ doneT:'Match saved',doneW:'Win! Profile updated.',doneL:'Losses teach too. Profile updated.',tipsN:'Advice given: {n}',newMatch:'New match',hint:'From your profile: work on',apply:'Apply',atScore:'at {s}'}};
+const MQ=[
+ ['know','Wiesz coś o rywalu?','Do you know anything about your opponent?',[['yes','Tak','Yes'],['no','Nie','No']]],
+ ['style','Jak gra rywal?','How does your opponent play?',[['grinder','Regularnie z głębi','Baseline grinder'],['hitter','Mocno uderza','Big hitter'],['net','Chodzi do siatki','Net rusher'],['counter','Kontruje i biega','Counterpuncher']]],
+ ['weak','Słabsza strona rywala?',"Opponent's weaker side?",[['bh','Bekhend','Backhand'],['fh','Forhend','Forehand'],['unknown','Nie wiem','Not sure']]],
+ ['hand','Rywal jest…','Your opponent is…',[['R','Praworęczny','Right-handed'],['L','Leworęczny','Left-handed']]],
+ ['h2h','Historia z tym rywalem?','History with this opponent?',[['never','Nie graliśmy','Never played'],['win','Zwykle wygrywam','I usually win'],['lose','Zwykle przegrywam','I usually lose'],['close','Wyrównana','Close']]],
+ ['conf','Pewność siebie dziś?','Confidence today?',[['low','Niska','Low'],['ok','W normie','Normal'],['high','Wysoka','High']]],
+ ['energy','Jak się czujesz fizycznie?','How do you feel physically?',[['tired','Zmęczony','Tired'],['normal','Normalnie','Normal'],['fresh','Świeży','Fresh']]],
+ ['surf','Nawierzchnia?','Surface?',[['hard','Twarda','Hard'],['clay','Mączka','Clay'],['grass','Trawa','Grass'],['carpet','Hala / dywan','Indoor carpet']]],
+ ['cond','Warunki?','Conditions?',[['calm','Spokojnie','Calm'],['wind','Wiatr','Windy'],['sun','Ostre słońce','Strong sun'],['indoor','Hala','Indoor']]],
+ ['fmt','Format meczu?','Match format?',[['bo3','2 z 3 setów','Best of 3'],['mtb','Sety + super tie-break','Sets + match tiebreak'],['one','Jeden set','One set'],['pro','Pro set','Pro set']]],
+ ['goal','Twój cel na ten mecz?','Your goal for this match?',[['win','Wygrać','Win'],['game','Grać swoje','Play my game'],['test','Testować nowe rzeczy','Try new things']]]];
+Object.assign(MSTR.pl,{endSet:'Zakończ set',n:{4:'4 · szybko',8:'8 · standard',99:'Wszystkie · dokładnie'},coT:'Przerwa',giveScore:'Podaj aktualny wynik',giveScoreP:'Uzupełnij gemy, zanim dostaniesz poradę.',next:'Dalej',liveH:'Mecz trwa',liveP:'Wynik i czas są zawsze na górze – wpisuj gemy na bieżąco. Gdy chcesz porady na przerwie, naciśnij Coach u góry.',coachB:'Coach – porada na przerwę',seeCard:'Zobacz kartę zawodnika',noCard:'Nie masz jeszcze profilu – wypełnij wywiad, a plan uwzględni twoje mocne strony.',doIntro:'Wypełnij wywiad',prEmpty:'Profil uczy się z każdego meczu i treningu. Im więcej grasz, tym trafniejsze porady.'});
+Object.assign(MSTR.en,{endSet:'End set',n:{4:'4 · quick',8:'8 · standard',99:'All · thorough'},coT:'Break',giveScore:'Enter the current score',giveScoreP:'Update the games before you get advice.',next:'Next',liveH:'Match in progress',liveP:'Score and time are always at the top — update games as you go. When you want advice at a break, tap Coach at the top.',coachB:'Coach — advice for the break',seeCard:'See your player card',noCard:'No profile yet — do the interview and the plan will use your strengths.',doIntro:'Do the interview',prEmpty:'Your profile learns from every match and practice. The more you play, the sharper the advice.'});
+const qById=k=>MQ.find(q=>q[0]===k);
+function qList(a,n){const L=['know',...(a.know==='yes'?['style','weak','hand','h2h']:[]),'conf','energy','surf','cond','fmt','goal'];return L.slice(0,n)}
+const CQ=[
+ ['work','Co dziś wychodzi? (max 2)',"What's working today? (max 2)",[['serve','Serwis','Serve'],['ret','Return','Return'],['fh','Forhend','Forehand'],['bh','Bekhend','Backhand'],['net','Siatka','Net'],['def','Obrona','Defense']]],
+ ['fail','Co nie wychodzi? (max 2)',"What's not working? (max 2)",[['fs','Pierwszy serwis','First serve'],['ss','Drugi serwis','Second serve'],['ret','Return','Return'],['fh','Forhend','Forehand'],['bh','Bekhend','Backhand'],['net','Woleje / smecz','Volleys / smash'],['dec','Wybór zagrań','Shot selection']]],
+ ['ctrl','Kto dyktuje wymiany?','Who controls the rallies?',[['me','Ja','Me'],['even','Wyrównane','Even'],['opp','Rywal','Opponent']]]];
+const WORK2S={serve:'serve',ret:'ret',fh:'fh',bh:'bh',net:'net',def:'cons'},FAIL2W={fs:'serve',ss:'df',ret:'ret',fh:'fh',bh:'bh',net:'volley',dec:'dec'};
+const SK={serve:['Serwis','Serve'],fh:['Forhend','Forehand'],bh:['Bekhend','Backhand'],net:['Gra przy siatce','Net game'],cons:['Regularność','Consistency']};
+const WK={df:['Drugi serwis / podwójne','Second serve / double faults'],ue:['Błędy własne','Unforced errors'],fh:['Forhend pod presją','Forehand under pressure'],bh:['Bekhend pod presją','Backhand under pressure'],dec:['Decyzje','Decisions'],nerves:['Nerwy','Nerves'],fitness:['Kondycja','Fitness'],winners:['Winnery rywala','Opponent winners'],net:['Gra przeciw siatce','Playing the net rusher']};
+const W2F={df:'s',ue:'c',fh:'g',bh:'g',dec:'t',nerves:'t',fitness:'c',winners:'c',net:'t'};
+const STROKE={fh:['forhend','forehand'],bh:['bekhend','backhand']};
+const SRC={G:['B. Gilbert, Winning Ugly','B. Gilbert, Winning Ugly'],I:['W. T. Gallwey, The Inner Game of Tennis','W. T. Gallwey, The Inner Game of Tennis'],L:['J. Loehr — rutyna między punktami',"J. Loehr — between-point routine"],F:['A. Fox, Tennis: Winning the Mental Game','A. Fox, Tennis: Winning the Mental Game'],O:["C. O'Shannessy, Brain Game Tennis","C. O'Shannessy, Brain Game Tennis"],T:['B. Tilden (przypisywane)','Bill Tilden (attributed)'],S:['Podstawy: nawierzchnia i warunki','Basics: surface & conditions'],P:['Profil drillo','drillo profile']};
+const TIP={
+st_grinder:['G','Rywal gra długie wymiany z głębi. Nie daj się wciągnąć w maraton bez planu: czekaj na krótszą piłkę, atakuj wzdłuż linii i zamykaj siatkę.',"Your opponent grinds from the baseline. Don't get dragged into aimless marathons: wait for a shorter ball, attack down the line and close the net."],
+st_hitter:['G','Rywal mocno uderza. Odbierz mu rytm: zmieniaj tempo, graj niskie slajsy i wysokie piłki z rotacją. Mocni uderzający psują najwięcej, gdy piłka nie wpada im w strefę.',"Your opponent hits big. Take away the rhythm: change pace, use low slices and high topspin. Big hitters miss most when the ball isn't in their strike zone."],
+st_net:['G','Rywal chodzi do siatki. Returny i minięcia graj nisko pod nogi, a gdy stoi blisko – lob nad bekhendem. Pierwsze minięcie najlepiej przez środek.','Your opponent rushes the net. Keep returns and passes low at the feet, and lob over the backhand when they crowd in. Play the first pass through the middle.'],
+st_counter:['G','Rywal kontruje i świetnie biega. Nie przyspieszaj na siłę – on żyje z twojego tempa. Buduj punkt głęboko przez środek i kończ przy siatce.',"Your opponent counterpunches and runs everything down. Don't force pace — they feed on it. Build points deep through the middle and finish at the net."],
+st_unknown:['G','Nie znasz rywala? Potraktuj rozgrzewkę jak zwiad: sprawdź bekhend, wysokie piłki, woleje i drugi serwis. Wyjdź na mecz z jedną słabością do atakowania.',"Don't know your opponent? Treat the warm-up as scouting: test the backhand, high balls, volleys and second serve. Start the match with one weakness to target."],
+weak:['G','Plan domyślny: serwis i ważne piłki na jego {side}. Pod presją gracze chronią słabszą stronę – właśnie wtedy ją naciskaj.','Default plan: serve and play big points to their {side}. Under pressure players protect the weaker side — that is exactly when to lean on it.'],
+w_serve:['O','Twoja broń to serwis. Graj schemat serwis + pierwsza piłka: po serwisie pierwszy forhend w otwarty kort. Większość punktów kończy się w pierwszych czterech uderzeniach.','Your weapon is the serve. Play serve + first ball: after the serve, hit the first forehand into the open court. Most points end within the first four shots.'],
+w_fh:['O','Twoja broń to forhend. Obiegaj bekhend i bierz forhendem jak najwięcej piłek ze środka – inside-out na słabszą stronę rywala.','Your weapon is the forehand. Run around the backhand and take as many middle balls as you can — inside-out to their weaker side.'],
+w_bh:['F','Twoja broń to bekhend. Kros bekhendowy to twoja bezpieczna baza; zmieniaj kierunek wzdłuż linii dopiero na krótszej piłce.','Your weapon is the backhand. The cross-court backhand is your safe base; change direction down the line only on a shorter ball.'],
+w_net:['G','Twoja broń to siatka. Podchodź po głębokim, niskim ataku wzdłuż linii – przy siatce kończysz punkty szybciej i rzadziej psujesz w długich wymianach.','Your weapon is the net. Approach behind a deep, low shot down the line — at the net you finish faster and avoid long-rally errors.'],
+w_cons:['F','Twoja siła to regularność. Na poziomie amatorskim większość punktów kończy się błędem, a nie winnerem – wymuszaj jeszcze jedną piłkę.','Your strength is consistency. At club level most points end with an error, not a winner — make them play one more ball.'],
+p_df:['L','Pod presją psuje się drugi serwis? Graj go na 3/4 tempa z większą rotacją i wysoko nad siatką. Przed każdym serwisem ta sama rutyna: kozłowanie, oddech, podrzut.','Second serve breaks down under pressure? Hit it at 3/4 pace with more spin and plenty of net clearance. Same routine before every serve: bounce, breathe, toss.'],
+p_stroke:['F','Gdy {side} drży pod presją, graj nim wyżej nad siatką i bardziej przez środek. Na ważnych punktach marginesy, nie linie.','When your {side} tightens under pressure, hit it higher over the net and more through the middle. On big points: margins, not lines.'],
+p_dec:['O','Pod presją gubisz decyzje? Ustal przed meczem 2 proste schematy (np. serwis na T + forhend w otwarty kort). Na ważnym punkcie grasz schemat, nie wymyślasz nowego.','Decisions slip under pressure? Pick two simple patterns before the match (e.g. serve to the T + forehand to the open court). On big points you play the pattern, not invent one.'],
+p_nerves:['L','Nerwy? Między punktami: odwróć się od siatki, popraw naciąg, dwa spokojne oddechy, potem rytuał przed serwisem lub returnem. Tak wygląda „16 sekund” Jima Loehra.',"Nerves? Between points: turn away from the net, fix your strings, two calm breaths, then your serve or return ritual. That's Jim Loehr's 16-second routine."],
+c_low:['F','Pewność niska? Zacznij od pewniaków: wysokie, głębokie piłki przez środek i pierwszy serwis w karo. Pewność buduje się wygranymi punktami, nie pięknymi.','Low confidence? Start with the safe stuff: high, deep balls through the middle and first serves in. Confidence comes from points won, not pretty ones.'],
+c_high:['G','Czujesz się mocny – świetnie. Trzymaj się planu przez pierwsze trzy gemy, zanim zaczniesz ryzykować.','Feeling strong — great. Stick to the plan for the first three games before you take risks.'],
+h_L:['G','Rywal leworęczny (a ty praworęczny): twój forhend po krosie trafia w jego bekhend – zrób z tego główny schemat. Uważaj na jego slajs serwisowy z lewej strony, który wyciąga cię za boczną linię.',"Left-handed opponent (and you're right-handed): your cross-court forehand goes to their backhand — make it your main pattern. Watch their slice serve on the ad side pulling you wide."],
+s_clay:['S','Mączka: więcej rotacji, więcej cierpliwości i skrót, gdy rywal stoi daleko za linią.','Clay: more spin, more patience, and drop shots when they camp far behind the baseline.'],
+s_grass:['S','Trawa: niskie odbicie – mocno ugnij kolana. Slajs jest bronią, a serwis i pierwsza piłka decydują o punktach.','Grass: low bounce — bend your knees. Slice is a weapon, and serve + first ball decide points.'],
+e_tired:['O','Mniej energii? Skracaj punkty: serwis + pierwsza piłka, podejście przy krótkiej piłce. Pij na każdej zmianie stron.','Low on energy? Shorten points: serve + first ball, approach on short balls. Drink at every changeover.'],
+e_fresh:['G','Masz dużo energii – wydłużaj wymiany w pierwszym secie i każ rywalowi biegać po narożnikach.','Plenty of energy — lengthen rallies in the first set and make them run corner to corner.'],
+k_wind:['S','Wiatr: pod wiatr graj mocniej i niżej, z wiatrem więcej rotacji i wyżej nad siatką. Przy serwisie podrzucaj niżej.','Wind: into the wind hit harder and lower; with the wind use more spin and more net clearance. Keep the service toss lower.'],
+k_sun:['S','Słońce: z „słonecznej” strony podrzucaj trochę w bok. Gdy rywal ma słońce w oczy – lob jest twoim przyjacielem.','Sun: on the sunny end, move your toss slightly to the side. When your opponent faces the sun, the lob is your friend.'],
+f_mtb:['G','Super tie-break do 10: od pierwszego punktu graj jak przy 5:5 – pierwszy serwis w kort, zero darmowych punktów.',"Match tiebreak to 10: play from the first point like it's 5–5 — first serve in, no free points."],
+f_short:['G','Krótki format – start ma ogromne znaczenie. Pierwsze dwa gemy graj skupiony jak przy break poincie.','Short format — the start matters a lot. Play the first two games with break-point focus.'],
+h2_lose:['T','Zwykle z nim przegrywasz? Zmień coś od pierwszego gema: ustawienie przy returnie, więcej slajsu albo więcej podejść. „Nigdy nie zmieniaj wygrywającej gry, zawsze zmieniaj przegrywającą.”','Usually lose to them? Change something from the first game: return position, more slice or more approaches. “Never change a winning game; always change a losing one.”'],
+h2_win:['G','Zwykle wygrywasz – on przyjdzie z nowym planem. Graj swoje, ale obserwuj, co zmienia, i reaguj po 2–3 gemach.','You usually win — expect a new plan from them. Play your game, but watch what they change and respond after 2–3 games.'],
+g_test:['I','Mecz na naukę: wybierz jedną nową rzecz (np. podejście po slajsie) i oceniaj się za próby, a nie za wynik.','Learning match: pick one new thing (e.g. approaching behind a slice) and judge yourself on attempts, not the score.'],
+inner:['I','Jedna myśl na mecz: patrz na piłkę do momentu kontaktu i powtarzaj w głowie „kozioł – uderzenie”. To wycisza nadmierne analizowanie.','One thought for the match: watch the ball into contact and say “bounce – hit” in your head. It quiets overthinking.'],
+pw:['P','Twój profil: najczęściej tracisz punkty przez „{w}”. Pierwszy cel na dziś: ogranicz właśnie to w pierwszych trzech gemach.','Your profile: you lose the most points to “{w}”. First goal today: limit exactly that in the first three games.'],
+ps:['P','Twój profil: najpewniej działa u ciebie „{s}”. Na ważnych punktach wracaj do schematów opartych na tym.','Your profile: “{s}” works most reliably for you. On big points, go back to patterns built on it.'],
+co_ue:['F','Za dużo błędów własnych. Przez dwa gemy graj metr wyżej nad siatką i metr dalej od linii – niech to rywal popełnia błędy.','Too many unforced errors. For two games, aim a metre higher over the net and a metre inside the lines — let them make the mistakes.'],
+co_df:['L','Podwójne błędy: drugi serwis wolniej, z większą rotacją, w środek karo. Rutyna: dwa kozły, oddech, spokojny podrzut.','Double faults: slower second serve, more spin, aim at the middle of the box. Routine: two bounces, a breath, a calm toss.'],
+co_winners:['G','Rywal kończy punkty winnerami. Nie dawaj mu krótkich, płaskich piłek: graj głębiej i wyżej, żeby uderzał z dala od linii końcowej.','Your opponent is hitting winners. Stop feeding short, flat balls: play deeper and higher so they hit from far behind the baseline.'],
+co_net:['G','Rywal wygrywa przy siatce. Minięcia i returny nisko pod nogi, a gdy podejdzie blisko – lob. Pierwsze minięcie przez środek.','Opponent winning at the net. Keep passes and returns low at their feet, lob when they crowd in. First pass through the middle.'],
+co_nerves:['L','Nerwy biorą górę. Między punktami: odwróć się, popraw naciąg, dwa długie wydechy, rytuał. Myśl tylko o następnym punkcie.','Nerves taking over. Between points: turn away, fix your strings, two long exhales, your ritual. Think only about the next point.'],
+co_fitness:['O','Kondycja siada. Skracaj punkty: serwis + pierwsza piłka, podchodź przy krótkiej piłce. Na zmianie stron pij i usiądź.','Fitness fading. Shorten points: serve + first ball, approach on short balls. Drink and sit down at changeovers.'],
+co_keep:['T','Działa „{s}” – graj tego więcej i wracaj do tego na ważnych punktach. Nie zmieniaj wygrywającej gry.','“{s}” is working — use it more and go back to it on big points. Never change a winning game.'],
+co_none:['I','Nic nie działa? Uprość grę do jednej rzeczy: wysoko i głęboko przez środek, pierwszy serwis w kort. Patrz na piłkę do kontaktu.','Nothing working? Simplify to one thing: high and deep through the middle, first serve in. Watch the ball into contact.'],
+co_tight:['I','Jesteś spięty: rozluźnij chwyt (3 na 10), rób wydech przy uderzeniu i ruszaj stopami między piłkami.',"You're tight: loosen your grip (3 out of 10), exhale on contact and keep your feet moving between balls."],
+co_frus:['L','Frustracja: zostaw ostatni punkt za sobą. Odwróć się, popraw naciąg – następny punkt to nowy mecz.','Frustrated: leave the last point behind. Turn away, fix your strings — the next point is a new match.'],
+co_tired:['L','Zmęczenie: pij, wykorzystaj całą przerwę na zmianie stron i wydłuż rytuał przed serwisem o kilka sekund.','Tired: drink, use the full changeover break and add a few seconds to your pre-serve routine.'],
+co_lead:['G','Prowadzisz – nie zwalniaj. Gem po przełamaniu jest kluczowy: pierwszy serwis w kort i twoje schematy.',"You're ahead — don't ease off. The game after a break is key: first serves in and your patterns."],
+co_behind:['T','Przegrywasz – czas na zmianę. Zmień jedną rzecz: tempo, ustawienie przy returnie albo więcej podejść. Zawsze zmieniaj przegrywającą grę.',"You're behind — time to change. Change one thing: pace, return position or more approaches. Always change a losing game."],
+co_late:['F','Końcówka seta przy wyrównanym wyniku: wysoki procent pierwszych serwisów i zagrania z marginesem. Niech to rywal musi wygrać punkt.','Tight end of the set: high first-serve percentage and shots with margin. Make them win the point.'],
+co_pattern:['P','To powtarzający się wzorzec w twoim profilu – zrób z niego cel najbliższego treningu.','This is a recurring pattern in your profile — make it the goal of your next practice.']};
+
+const lj=()=>st.lang==='pl'?0:1;
+const MT=()=>MSTR[st.lang];
+const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||'null')||d}catch(e){return d}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const PDEF=()=>({str:{},weak:{},m:0,w:0,l:0,co:0,last:{}});
+const MDEF=()=>({phase:'setup',n:8,a:{},plan:[],counted:false,sets:[],g:[0,0],log:[],co:{},endAsk:false,res:null});
+let PROF=Object.assign(PDEF(),ld('drillo-profile',{}));
+let MS=Object.assign(MDEF(),ld('drillo-match',{}));if(MS.co&&MS.co.work&&!Array.isArray(MS.co.work))MS.co={};if(![4,8,99].includes(MS.n))MS.n=8;
+const saveP=()=>sv('drillo-profile',PROF),saveM=()=>sv('drillo-match',MS);
+const inc=(o,k)=>{if(k)o[k]=(o[k]||0)+1};
+const top=o=>Object.entries(o).filter(e=>e[1]>0).sort((a,b)=>b[1]-a[1]);
+function tipText(it){const r=TIP[it.id];if(!r)return{t:'',s:''};let t=r[1+lj()];const v=it.v||{};
+  t=t.replace('{side}',v.side?STROKE[v.side][lj()]:'').replace('{w}',v.w?WK[v.w][lj()]:'').replace('{s}',v.s?SK[v.s][lj()]:'');return{t,s:SRC[r[0]][lj()]}}
+
+function buildPlan(a){const out=[];const add=(id,v)=>{if(out.length<6&&!out.some(o=>o.id===id))out.push({id,v})};
+  const C=CARD||{},tw=top(PROF.weak)[0];
+  if(tw&&tw[1]>=2)add('pw',{w:tw[0]});
+  if(a.know==='no')add('st_unknown');
+  else{if(a.style)add('st_'+a.style);if(a.weak&&a.weak!=='unknown')add('weak',{side:a.weak});if(a.hand==='L')add('h_L');if(a.h2h==='lose')add('h2_lose')}
+  if(C.weapon)add('w_'+C.weapon);
+  if(C.press==='df')add('p_df');else if(C.press==='fh'||C.press==='bh')add('p_stroke',{side:C.press});else if(C.press)add('p_'+C.press);
+  if(a.conf==='low')add('c_low');
+  if(a.fmt==='mtb')add('f_mtb');else if(a.fmt==='one'||a.fmt==='pro')add('f_short');
+  if(a.energy==='tired')add('e_tired');
+  if(a.cond==='wind')add('k_wind');else if(a.cond==='sun')add('k_sun');
+  if(a.surf==='clay')add('s_clay');else if(a.surf==='grass')add('s_grass');
+  if(a.goal==='test')add('g_test');
+  if(a.conf==='high')add('c_high');if(a.energy==='fresh')add('e_fresh');if(a.h2h==='win')add('h2_win');
+  if(out.length<6)add('inner');
+  return out}
+function buildTip(c){const out=[];const me=MS.g[0],op=MS.g[1],lead=me-op;
+  (c.fail||[]).slice(0,2).forEach(f=>{if(f==='fs')out.push({id:'b_fs'});else if(f==='ss')out.push({id:'co_df'});else if(f==='fh'||f==='bh')out.push({id:'b_stroke',v:{side:f}});else out.push({id:'b_'+f})});
+  if((c.work||[]).length&&out.length<2)out.push({id:'co_keep',v:{s:WORK2S[c.work[0]]}});
+  if(lead<=-2)out.push({id:'co_behind'});else if(lead>=2)out.push({id:'co_lead'});else if(me>=4&&op>=4)out.push({id:'co_late'});
+  else if(c.ctrl==='opp')out.push({id:'b_opp'});else if(c.ctrl==='me')out.push({id:'b_me'});
+  if(!out.length)out.push({id:'co_none'});
+  if((c.fail||[]).some(f=>(PROF.weak[FAIL2W[f]]||0)>=3))out.push({id:'co_pattern'});
+  return out.slice(0,4)}
+Object.assign(TIP,{
+b_fs:['F','Pierwszy serwis nie wchodzi: zwolnij do ok. 80% siły i celuj w większy cel – środek karo. Wysoki procent pierwszego serwisu zdejmuje presję z drugiego.','First serve not going in: drop to about 80% pace and aim for a bigger target — the middle of the box. A high first-serve percentage takes pressure off the second.'],
+b_ret:['G','Return nie wychodzi: cofnij się krok, skróć zamach i graj głęboko przez środek. Celem jest wprowadzić piłkę do gry, nie wygrać punkt returnem.',"Return not working: step back a pace, shorten the swing and go deep through the middle. The goal is to start the rally, not win the point with the return."],
+b_stroke:['F','{side} nie wychodzi: więcej rotacji, wyżej nad siatką i kros zamiast linii. Pracuj nogami, żeby uderzać przed sobą, a nie z boku.','{side} not working: more spin, more net clearance, cross-court instead of down the line. Use your feet so you hit in front, not beside you.'],
+b_net:['G','Siatka nie wychodzi: podchodź tylko po głębokim, niskim ataku i zrób split-step przy linii serwisowej przed pierwszym wolejem.','Net play not working: approach only behind a deep, low shot and split-step at the service line before the first volley.'],
+b_dec:['O','Wybór zagrań: wróć do dwóch schematów z planu. Krótka piłka = atak wzdłuż linii, trudna piłka = wysoko przez środek.','Shot selection: go back to the two patterns from your plan. Short ball = attack down the line, tough ball = high through the middle.'],
+b_opp:['G','Rywal dyktuje wymiany: zabierz mu czas i rytm – graj głębiej przez środek, mieszaj slajs z wysoką piłką, żeby nie mógł ustawić się do ataku.',"Your opponent controls the rallies: take away time and rhythm — play deeper through the middle and mix slice with high balls so they can't set up to attack."],
+b_me:['F','Dyktujesz grę – świetnie. Zostań agresywny, ale z marginesem: atakuj krótsze piłki, nie każdą.',"You're controlling play — great. Stay aggressive but with margin: attack the shorter balls, not every ball."]});
+
+function profHTML(){const t=MT(),S=top(PROF.str).slice(0,3),Wk=top(PROF.weak).slice(0,3);
+  const bars=(arr,lab)=>{if(!arr.length)return `<p class="mut">${t.noData}</p>`;const mx=arr[0][1];return `<div class="bars">${arr.map(([k,n])=>`<div class="b"><span>${lab[k][lj()]}</span><span class="t"><i style="width:${n/mx*100}%"></i></span><b class="tn">${n}</b></div>`).join('')}</div>`};
+  const has=PROF.m||PROF.co||S.length||Wk.length;
+  return `<section class="panel side"><h2 class="ph">${ic('user')}${t.prof}</h2>
+  <p class="mut tn">${fill2(t.stats,{m:PROF.m,w:PROF.w,l:PROF.l,c:PROF.co})}</p>
+  ${has?'':`<p class="mut">${t.prEmpty}</p>`}
+  <h3 class="sh">${t.strong}</h3>${bars(S,SK)}<h3 class="sh">${t.weak}</h3>${bars(Wk,WK)}
+  ${Wk.length?`<button class="btn wide" data-act="trainWeak">${ic('target')}${t.trainWeak}</button>`:''}</section>`}
+const fill2=(s,o)=>s.replace(/\{(\w+)\}/g,(_,k)=>o[k]);
+const qGroup=(q,ans,act,multi)=>`<div class="mq"><h3>${q[1+lj()]}</h3><div class="opts">${q[3].map(o=>{const on=multi?(ans[q[0]]||[]).includes(o[0]):ans[q[0]]===o[0];return `<button class="pill" data-act="${act}" data-q="${q[0]}" data-v="${o[0]}" data-m="${multi?1:''}" aria-pressed="${on}">${o[1+lj()]}</button>`}).join('')}</div></div>`;
+const planHTML=plan=>`<ol class="tips">${plan.map(it=>{const x=tipText(it);return `<li><div>${x.t}<span class="src">${x.s}</span></div></li>`}).join('')}</ol>`;
+const scoreStr=()=>[...MS.sets.map(s=>s.join(':')),MS.g.join(':')].join(', ');
+const stepper=(big)=>`<div class="score${big?'':' sm'}">${[0,1].map(i=>`<div><div class="who">${i?MT().opp:MT().me}</div><div class="stp"><button class="ib" data-act="g" data-s="${i}" data-d="-1" aria-label="−">−</button><b class="tn">${MS.g[i]}</b><button class="ib" data-act="g" data-s="${i}" data-d="1" aria-label="+">+</button></div></div>`).join('<span class="colon">:</span>')}</div>`;
+const elapsed=()=>{if(!MS.t0)return '0:00';const s=Math.floor(((MS.t1||Date.now())-MS.t0)/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')};
+let mclock=null;
+function matchCtx(){const t=MT();return `<div class="sb"><div class="sbs"><div class="sbm tn">${MS.sets.length?`${t.sets} ${MS.sets.map(s=>s.join(':')).join(' ')} · `:''}${ic('timer')}<span id="mclock">${elapsed()}</span><button class="sbset" data-act="newSet" ${MS.g[0]||MS.g[1]?'':'disabled'}>${t.endSet}</button></div>
+  <div class="sbr">${[0,1].map(i=>`<button class="sbb" data-act="g" data-s="${i}" data-d="-1" aria-label="${i?t.opp:t.me} −">−</button><b class="tn" title="${i?t.opp:t.me}">${MS.g[i]}</b><button class="sbb" data-act="g" data-s="${i}" data-d="1" aria-label="${i?t.opp:t.me} +">+</button>`).join('<span class="sbc">:</span>')}</div></div>
+  <button class="coach" data-act="coach">${ic('bulb')}Coach</button></div>`}
+function renderMatch(){const t=MT(),el=$('matchView');let main='';
+  if(MS.phase==='setup'){
+    main=`<section class="panel"><h2 class="mh">${t.prepT}</h2><p class="mut">${t.prepP}</p><div class="q"><h2>${t.howMany}</h2><div class="opts">${[4,8,99].map(n=>`<button class="pill" data-act="n" data-v="${n}" aria-pressed="${MS.n===n}">${t.n[n]}</button>`).join('')}</div></div>
+    ${CARD?'':`<p class="mut">${t.noCard} <button class="lnk" data-act="intro">${t.doIntro}</button></p>`}
+    <button class="cta" data-act="startQ">${ic('zap')}${t.startQ}</button></section>`;
+  }else if(MS.phase==='q'){const a=MS.a;
+    if(!a.know){main=`<section class="panel"><h2 class="mh">${t.qT}</h2>${qGroup(qById('know'),a,'qa')}<div class="acts"><button class="btn" data-act="toSetup">${t.back}</button></div></section>`}
+    else{const qs=qList(a,MS.n),cnt=qs.filter(k=>a[k]).length;
+    main=`<section class="panel"><h2 class="mh">${t.qT}</h2><p class="mut tn">${fill2(t.answered,{a:cnt,n:qs.length})}</p>
+    ${qs.map(k=>qGroup(qById(k),a,'qa')).join('')}
+    <button class="cta" data-act="genPlan">${ic('list')}${t.genPlan}</button><div class="acts" style="margin-top:10px"><button class="btn" data-act="toSetup">${t.back}</button></div></section>`}
+  }else if(MS.phase==='plan'){
+    main=`<section class="panel" id="planTop"><h2 class="mh">${t.planT}</h2>${planHTML(MS.plan)}<p class="mut small">${t.srcs}</p>
+    <button class="cta" data-act="start">${ic('flag')}${t.start}</button><div class="acts" style="margin-top:10px"><button class="btn" data-act="edit">${t.edit}</button></div></section>`;
+  }else if(MS.phase==='live'){const last=MS.log[MS.log.length-1],prev=MS.log.slice(0,-1).reverse();
+    if(MS.coach==='score'){
+      main=`<section class="panel"><h2 class="mh">${t.giveScore}</h2><p class="mut">${t.giveScoreP}</p>${MS.sets.length?`<p class="sets tn">${t.sets}: ${MS.sets.map(s=>s.join(':')).join(', ')}</p>`:''}${stepper(1)}
+      <div class="acts" style="margin:14px 0 4px"><button class="btn" data-act="newSet">${t.newSet}</button><button class="btn" data-act="coachX">${t.cancel}</button></div>
+      <button class="cta" data-act="scoreOk">${t.next}</button></section>`;
+    }else if(MS.coach==='qs'){
+      main=`<section class="panel"><h2 class="mh">${t.coT}</h2><p class="mut tn">${fill2(t.scoreNow,{s:scoreStr()})}</p>
+      ${qGroup(CQ[0],MS.co,'ca',1)}${qGroup(CQ[1],MS.co,'ca',1)}${qGroup(CQ[2],MS.co,'ca')}
+      <button class="cta" data-act="tip">${ic('bulb')}${t.getTip}</button><div class="acts" style="margin-top:10px"><button class="btn" data-act="coachX">${t.cancel}</button></div></section>`;
+    }else{
+      main=`${last?`<section class="panel tipbox"><h3>${t.tipT} <small class="tn">· ${fill2(t.atScore,{s:last.sc})}</small></h3>${planHTML(last.tips)}</section>`:''}
+      <section class="panel"><h2 class="mh">${t.liveH}</h2><p class="mut">${t.liveP}</p>
+      ${prev.length?`<details class="more"><summary>${t.prevTips} (${prev.length})</summary>${prev.map(l=>`<div class="old"><b class="tn">${l.sc}</b>${planHTML(l.tips)}</div>`).join('')}</details>`:''}
+      <details class="more"><summary>${t.showPlan}</summary>${planHTML(MS.plan)}</details></section>
+      <section class="panel">${MS.endAsk?`<h2 class="mh">${t.how}</h2><div class="opts"><button class="pill" data-act="won">${t.won}</button><button class="pill" data-act="lost">${t.lost}</button><button class="pill" data-act="cancelEnd">${t.cancel}</button></div>`:`<button class="btn wide" data-act="end">${ic('flag')}${t.end}</button>`}</section>`;
+    }
+  }else{
+    main=`<section class="panel"><h2 class="mh">${t.doneT}</h2><p>${MS.res==='w'?t.doneW:t.doneL}</p><p class="mut tn">${scoreStr()} · ${elapsed()} · ${fill2(t.tipsN,{n:MS.log.length})}</p>
+    <button class="cta" data-act="newMatch">${ic('zap')}${t.newMatch}</button><div class="acts" style="margin-top:10px"><button class="btn" data-act="card">${ic('user')}${t.seeCard}</button></div></section>${profHTML()}`;
+  }
+  el.innerHTML=main;
+  clearInterval(mclock);if(MS.phase==='live')mclock=setInterval(()=>{const c=$('mclock');if(c)c.textContent=elapsed()},1000);
+  renderCtx();
+}
+function act(a,d){const t=MT();
+  if(a==='n'){MS.n=+d.v}
+  else if(a==='intro'){openIntro();return}
+  else if(a==='card'){openCard();return}
+  else if(a==='startQ'){MS.phase='q'}
+  else if(a==='qa'){const o=MS.a;o[d.q]=o[d.q]===d.v?undefined:d.v;if(d.q==='know'&&o.know)scrollTo({top:0})}
+  else if(a==='ca'){const o=MS.co;if(d.m){const arr=o[d.q]||(o[d.q]=[]);const i=arr.indexOf(d.v);if(i>=0)arr.splice(i,1);else{if(arr.length>=2)arr.shift();arr.push(d.v)}}else o[d.q]=o[d.q]===d.v?undefined:d.v}
+  else if(a==='toSetup'){MS.phase='setup';MS.a={}}
+  else if(a==='genPlan'){MS.plan=buildPlan(MS.a);MS.phase='plan';saveM();renderMatch();const p=$('planTop');scrollTo({top:p?p.getBoundingClientRect().top+scrollY-(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hh'))||64)-(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sh'))||60)-8:0,behavior:'auto'});return}
+  else if(a==='edit'){MS.phase='q'}
+  else if(a==='start'){MS.snap=statsNow();MS.phase='live';MS.coach=null;MS.g=[0,0];MS.sets=[];MS.log=[];MS.co={};MS.t0=Date.now();MS.t1=null;saveM();renderMatch();scrollTo({top:0});return}
+  else if(a==='coach'){MS.coach='qs';MS.co={};saveM();renderMatch();scrollTo({top:0,behavior:RM?'auto':'smooth'});return}
+  else if(a==='coachX'){MS.coach=null}
+  else if(a==='scoreOk'){MS.coach='qs';saveM();renderMatch();scrollTo({top:0,behavior:RM?'auto':'smooth'});return}
+  else if(a==='g'){const i=+d.s;MS.g[i]=Math.max(0,Math.min(99,MS.g[i]+ +d.d))}
+  else if(a==='newSet'){MS.sets.push([...MS.g]);MS.g=[0,0]}
+  else if(a==='tip'){const c=MS.co;if(!(c.work||[]).length||!(c.fail||[]).length||!c.ctrl){toast(t.need3);return}
+    MS.log.push({sc:scoreStr(),tips:buildTip(c)});c.work.forEach(k=>inc(PROF.str,WORK2S[k]));c.fail.forEach(k=>inc(PROF.weak,FAIL2W[k]));PROF.co++;saveP();MS.co={};MS.coach=null;
+    saveM();renderMatch();scrollTo({top:0,behavior:RM?'auto':'smooth'});return}
+  else if(a==='end'){MS.endAsk=true}
+  else if(a==='cancelEnd'){MS.endAsk=false}
+  else if(a==='won'||a==='lost'){setTimeout(()=>recordDelta(MS.snap),0);if(MS.g[0]||MS.g[1])MS.sets.push([...MS.g]),MS.g=[0,0];MS.res=a==='won'?'w':'l';MS.t1=Date.now();PROF.m++;PROF[MS.res==='w'?'w':'l']++;saveP();MS.phase='done';MS.endAsk=false;saveM();renderMatch();renderProfBar();scrollTo({top:0});return}
+  else if(a==='newMatch'){const n=MS.n;MS=MDEF();MS.n=n}
+  else if(a==='trainWeak'){const w=top(PROF.weak)[0];if(w){st.foc=[W2F[w[0]]];save()}setMode('train');renderCfg();generate(true);scrollTo({top:0,behavior:RM?'auto':'smooth'});return}
+  saveM();renderMatch()}
+$('matchView').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)act(b.dataset.act,b.dataset)});
+$('ctx').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b){act(b.dataset.act,b.dataset);return}const p=e.target.closest('[data-ph]');if(p){const c=document.querySelector(`.card[data-i="${p.dataset.ph}"]`);if(c)c.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})}});
+function renderCtx(){const c=$('ctx');let h='';
+  if(st.mode==='train'&&st.gen){const m=split(st.gen.dur),t=T(),PI=['flame','target','zap','trophy'];h=`<div class="phs4">${t.ph.map((p,i)=>`<button class="ph4" data-ph="${i}" aria-label="${t.phase} ${i+1}: ${p[0]}, ${m[i]} min" title="${p[0]}">${ic(PI[i])}<span class="tn">${m[i]}′</span></button>`).join('')}</div>`}
+  else if(st.mode==='match'&&MS.phase==='live')h=matchCtx();
+  c.innerHTML=h;c.hidden=!h}
+
+/* ===== AFTER PRACTICE ===== */
+Object.assign(SK,{ret:['Return','Return'],foot:['Praca nóg','Footwork'],tac:['Taktyka','Tactics'],mental:['Głowa','Mental game']});
+Object.assign(WK,{serve:['Serwis','Serve'],ret:['Return','Return'],volley:['Woleje / smecz','Volleys / smash'],foot:['Praca nóg','Footwork'],tac:['Taktyka','Tactics']});
+Object.assign(W2F,{serve:'s',ret:'s',volley:'n',foot:'c',tac:'t'});
+const AREAS=[['serve','Serwis','Serve'],['ret','Return','Return'],['fh','Forhend','Forehand'],['bh','Bekhend','Backhand'],['volley','Wolej / smecz','Volley / smash'],['foot','Praca nóg','Footwork'],['tac','Taktyka','Tactics'],['mental','Głowa','Mental']];
+const A_BEST={serve:'serve',ret:'ret',fh:'fh',bh:'bh',volley:'net',foot:'foot',tac:'tac',mental:'mental'};
+const A_HARD={serve:'serve',ret:'ret',fh:'fh',bh:'bh',volley:'volley',foot:'foot',tac:'tac',mental:'nerves'};
+const A_FOC={serve:'s',ret:'s',fh:'g',bh:'g',volley:'n',foot:'c',tac:'t',mental:'t'};
+const F_W={c:'foot',g:null,n:'volley',s:'serve',t:'tac'},F_S={c:'foot',g:null,n:'net',s:'serve',t:'tac'};
+const BODY=[['shoulder','Bark','Shoulder'],['elbow','Łokieć','Elbow'],['wrist','Nadgarstek','Wrist'],['back','Plecy','Back'],['knee','Kolano','Knee'],['ankle','Kostka / stopa','Ankle / foot']];
+const PSTR={
+pl:{t:'Po treningu',p:'Dwie minuty po zejściu z kortu. Zapisz, co działało, co było trudne i jak się czuje ciało – profil i kolejny trening dopasują się do tego.',
+ src:'Skąd wracasz?',srcO:[['own','Trening z drillo'],['ind','Indywidualny z trenerem'],['grp','Grupowy z trenerem']],
+ drills:'Czy osiągnąłeś cele ćwiczeń?',res:[['y','Tak'],['m','Prawie'],['n','Nie']],noSess:'Brak sesji z drillo – wygeneruj ją w zakładce Trening, a tu ocenisz każde ćwiczenie.',
+ areas:'Nad czym pracowaliście?',dur:'Ile trwał trening?',rpe:'Jak ciężko było? (1–10)',rpeL:['','bardzo lekko','lekko','lekko','umiarkowanie','umiarkowanie','dość ciężko','ciężko','bardzo ciężko','na maksa','maksymalnie'],
+ feel:'Jak się czułeś na korcie?',feelO:[['bad','Słabo'],['ok','OK'],['good','Dobrze'],['great','Świetnie']],
+ best:'Co szło najlepiej? (max 2)',hard:'Co było najtrudniejsze? (max 2)',pain:'Ból albo dyskomfort?',painO:[['no','Nie'],['mild','Lekki dyskomfort'],['yes','Tak, boli']],where:'Gdzie?',
+ grp:'Gry punktowe w grupie',grpO:[['w','Wygrywałem większość'],['e','Pół na pół'],['l','Przegrywałem większość'],['x','Nie było gier']],
+ cn:'Najważniejsza uwaga trenera',cnPh:'np. wcześniej obrót barków przy forhendzie',hw:'Zadanie do następnego razu',hwPh:'np. 50 serwisów z rotacją na T',note:'Notatka dla siebie',notePh:'Co chcesz zapamiętać?',
+ saveB:'Zapisz i podsumuj',sumT:'Podsumowanie treningu',min:'min',goals:'Cele ćwiczeń: {y} osiągnięte, {m} prawie, {n} nie.',bestL:'Mocna strona dziś: {x}.',hardL:'Do poprawy: {x}.',
+ cnL:'Uwaga trenera:',hwL:'Zadanie:',noteL:'Notatka:',next:'Generuj kolejny trening: {f}',newE:'Nowy wpis',journal:'Dziennik',wk:'Ostatnie 7 dni: {n} treningów · {m} min · śr. intensywność {r}',empty:'Brak wpisów. Pierwszy zapis pojawi się tutaj.',
+ srcS:{own:'drillo',ind:'Indywidualny',grp:'Grupowy'},hwHint:'Zadanie od trenera:',
+ rec:{hi:'Ciężka sesja: zadbaj o nawodnienie i sen, a jutro trenuj lżej albo zrób dzień przerwy.',mid:'Solidna sesja: lekkie rozciąganie i nawodnienie wystarczą, jutro możesz trenować normalnie.',lo:'Lekka sesja – ciało jest gotowe na mocniejszy trening jutro.',
+  mild:'Lekki dyskomfort ({w}): obserwuj to miejsce i następny trening zrób dla niego lżejszy.',yes:'Ból ({w}): odpuść obciążanie tej okolicy, a jeśli nie mija w ciągu kilku dni, skonsultuj się z fizjoterapeutą lub lekarzem.',
+  bad:'Słabszy dzień zdarza się każdemu. Zapisz jedną rzecz, która wyszła – od niej zaczniesz następny trening.',great:'Świetny dzień! Zapamiętaj, co dziś robiłeś inaczej – rozgrzewkę, sen, nastawienie.'},
+ need:'Wybierz, skąd wracasz'},
+en:{t:'After practice',p:'Two minutes after you step off court. Log what worked, what was hard and how your body feels — your profile and next session will adapt.',
+ src:'Where are you coming from?',srcO:[['own','drillo session'],['ind','Private lesson'],['grp','Group lesson']],
+ drills:'Did you hit the drill goals?',res:[['y','Yes'],['m','Almost'],['n','No']],noSess:'No drillo session yet — generate one in Practice, then rate each drill here.',
+ areas:'What did you work on?',dur:'How long was it?',rpe:'How hard was it? (1–10)',rpeL:['','very easy','easy','easy','moderate','moderate','fairly hard','hard','very hard','near max','max'],
+ feel:'How did you feel on court?',feelO:[['bad','Poor'],['ok','OK'],['good','Good'],['great','Great']],
+ best:'What went best? (max 2)',hard:'What was hardest? (max 2)',pain:'Any pain or discomfort?',painO:[['no','No'],['mild','Mild discomfort'],['yes','Yes, it hurts']],where:'Where?',
+ grp:'Point play in the group',grpO:[['w','Won most'],['e','About even'],['l','Lost most'],['x','No points played']],
+ cn:"Coach's key correction",cnPh:'e.g. turn the shoulders earlier on the forehand',hw:'Homework for next time',hwPh:'e.g. 50 kick serves to the T',note:'Note to self',notePh:'What do you want to remember?',
+ saveB:'Save & summarise',sumT:'Practice summary',min:'min',goals:'Drill goals: {y} hit, {m} almost, {n} missed.',bestL:'Strength today: {x}.',hardL:'To improve: {x}.',
+ cnL:'Coach:',hwL:'Homework:',noteL:'Note:',next:'Generate next session: {f}',newE:'New entry',journal:'Journal',wk:'Last 7 days: {n} sessions · {m} min · avg intensity {r}',empty:'No entries yet. Your first log will show up here.',
+ srcS:{own:'drillo',ind:'Private',grp:'Group'},hwHint:'Homework from your coach:',
+ rec:{hi:'Hard session: hydrate and sleep well, and go lighter tomorrow or take a rest day.',mid:'Solid session: light stretching and fluids are enough; you can train normally tomorrow.',lo:'Light session — your body is ready for a harder one tomorrow.',
+  mild:'Mild discomfort ({w}): keep an eye on it and go easier on that area next session.',yes:'Pain ({w}): stop loading that area, and if it does not settle within a few days, see a physio or doctor.',
+  bad:'Off days happen to everyone. Write down one thing that worked — start your next session from it.',great:'Great day! Note what you did differently — warm-up, sleep, mindset.'},
+ need:'Pick where you are coming from'}};
+const PT=()=>PSTR[st.lang];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const FDEF=()=>({src:null,dur:60,rpe:6,feel:null,best:[],hard:[],areas:[],pain:'no',where:[],grp:null,cn:'',hw:'',note:'',drills:{}});
+let PO=Object.assign({phase:'form',f:FDEF(),last:null},ld('drillo-post',{}));
+let JR=ld('drillo-journal',[]);
+const savePO=()=>sv('drillo-post',PO),saveJR=()=>sv('drillo-journal',JR);
+const lab=(arr,k)=>{const r=arr.find(x=>x[0]===k);return r?r[1+lj()]:k};
+const chips=(name,opts,sel,multi)=>`<div class="opts any">${opts.map(o=>{const v=o[0],on=multi?sel.includes(v):sel===v;return `<button class="pill" data-pa="${name}" data-v="${v}" aria-pressed="${on}">${o.length>2?o[1+lj()]:o[1]}</button>`}).join('')}</div>`;
+function journalHTML(){const t=PT(),now=Date.now(),wk=JR.filter(e=>now-e.ts<7*864e5);const m=wk.reduce((a,e)=>a+e.dur,0),r=wk.length?(wk.reduce((a,e)=>a+e.rpe,0)/wk.length).toFixed(1):'–';
+  return `<section class="panel side"><h2 class="ph">${ic('post')}${t.journal}</h2><p class="mut tn">${fill2(t.wk,{n:wk.length,m,r})}</p>
+  ${JR.length?`<div class="jr">${JR.slice(-6).reverse().map(e=>`<div class="je"><b class="tn">${new Date(e.ts).toLocaleDateString(st.lang==='pl'?'pl-PL':'en-GB',{day:'numeric',month:'short'})}</b><span>${t.srcS[e.src]}</span><span class="tn">${e.dur} ${t.min} · RPE ${e.rpe}</span></div>`).join('')}</div>`:`<p class="mut">${t.empty}</p>`}</section>`}
+function renderPost(){const t=PT(),f=PO.f,el=$('postView');let main;
+  if(PO.phase==='form'){
+    const sess=st.gen&&st.ids.length===4;
+    main=`<section class="panel"><h2 class="mh">${t.t}</h2><p class="mut">${t.p}</p>
+    <div class="mq"><h3>${t.src}</h3>${chips('src',t.srcO,f.src)}</div>
+    ${f.src==='own'?(sess?`<div class="mq"><h3>${t.drills}</h3>${st.ids.map((id,i)=>{const d=byId[id];return `<div class="dr"><div><b>${txt(d).n}</b><span class="mut">${goalOf(d,st.gen.lv)}</span></div><div class="opts tri">${t.res.map(r=>`<button class="pill" data-pa="drill" data-i="${id}" data-v="${r[0]}" aria-pressed="${f.drills[id]===r[0]}">${r[1]}</button>`).join('')}</div></div>`}).join('')}</div>`:`<p class="mut">${t.noSess}</p>`):''}
+    ${f.src&&f.src!=='own'?`<div class="mq"><h3>${t.areas}</h3>${chips('areas',AREAS,f.areas,1)}</div>`:''}
+    <div class="mq"><h3>${t.dur}</h3>${chips('dur',[30,45,60,90,120].map(n=>[n,n+' '+t.min]),f.dur)}</div>
+    <div class="mq"><h3>${t.rpe}</h3><label class="rpe"><input type="range" min="1" max="10" step="1" value="${f.rpe}" id="rpe"><output id="rpeV" class="tn">${f.rpe} · ${t.rpeL[f.rpe]}</output></label></div>
+    <div class="mq"><h3>${t.feel}</h3>${chips('feel',t.feelO,f.feel)}</div>
+    <div class="mq"><h3>${t.best}</h3>${chips('best',AREAS,f.best,1)}</div>
+    <div class="mq"><h3>${t.hard}</h3>${chips('hard',AREAS,f.hard,1)}</div>
+    <div class="mq"><h3>${t.pain}</h3>${chips('pain',t.painO,f.pain)}${f.pain!=='no'?`<h3 style="margin-top:10px">${t.where}</h3>${chips('where',BODY,f.where,1)}`:''}</div>
+    ${f.src==='grp'?`<div class="mq"><h3>${t.grp}</h3>${chips('grp',t.grpO,f.grp)}</div>`:''}
+    ${f.src&&f.src!=='own'?`<div class="mq"><h3>${t.cn}</h3><textarea class="ta" data-pt="cn" rows="2" placeholder="${t.cnPh}">${esc(f.cn)}</textarea></div><div class="mq"><h3>${t.hw}</h3><textarea class="ta" data-pt="hw" rows="2" placeholder="${t.hwPh}">${esc(f.hw)}</textarea></div>`:''}
+    <div class="mq"><h3>${t.note}</h3><textarea class="ta" data-pt="note" rows="2" placeholder="${t.notePh}">${esc(f.note)}</textarea></div>
+    <button class="cta" data-pa="save">${ic('post')}${t.saveB}</button></section>`;
+  }else{const e=PO.last,L=[];
+    if(e.drills){const v=Object.values(e.drills);if(v.length)L.push(fill2(t.goals,{y:v.filter(x=>x==='y').length,m:v.filter(x=>x==='m').length,n:v.filter(x=>x==='n').length}))}
+    if(e.best.length)L.push(fill2(t.bestL,{x:e.best.map(k=>lab(AREAS,k)).join(', ')}));
+    if(e.hard.length)L.push(fill2(t.hardL,{x:e.hard.map(k=>lab(AREAS,k)).join(', ')}));
+    L.push(e.rpe>=8?t.rec.hi:e.rpe<=4?t.rec.lo:t.rec.mid);
+    const w=e.where.map(k=>lab(BODY,k).toLowerCase()).join(', ')||'–';if(e.pain!=='no')L.push(fill2(t.rec[e.pain],{w}));
+    if(e.feel==='bad'||e.feel==='great')L.push(t.rec[e.feel]);
+    const nf=e.hard.length?A_FOC[e.hard[0]]:null;
+    main=`<section class="panel"><h2 class="mh">${t.sumT}</h2>
+    <div class="kpis"><div><b class="tn">${e.dur}</b><span>${t.min}</span></div><div><b class="tn">${e.rpe}/10</b><span>RPE</span></div><div><b>${e.feel?lab(t.feelO,e.feel):'–'}</b><span>${t.srcS[e.src]}</span></div></div>
+    <ul class="sum">${L.map(x=>`<li>${x}</li>`).join('')}</ul>
+    ${e.cn?`<p class="cnote"><b>${t.cnL}</b> ${esc(e.cn)}</p>`:''}${e.hw?`<p class="cnote"><b>${t.hwL}</b> ${esc(e.hw)}</p>`:''}${e.note?`<p class="cnote"><b>${t.noteL}</b> ${esc(e.note)}</p>`:''}
+    ${nf?`<button class="cta" data-pa="next" data-f="${nf}">${ic('zap')}${fill2(t.next,{f:T().fo[nf]})}</button>`:''}
+    <div class="acts" style="margin-top:10px"><button class="btn" data-pa="new">${t.newE}</button></div></section>`}
+  el.innerHTML=`<div class="side-wrap">${journalHTML()}${profHTML()}</div><div class="mstack">${main}</div>`;
+}
+function postAct(a,d){const f=PO.f,t=PT();const tog=(arr,v,max)=>{const i=arr.indexOf(v);if(i>=0)arr.splice(i,1);else{if(max&&arr.length>=max)arr.shift();arr.push(v)}};
+  if(a==='src'){f.src=d.v}else if(a==='dur'){f.dur=+d.v}else if(a==='feel'||a==='pain'||a==='grp'){f[a]=f[a]===d.v&&a!=='pain'?null:d.v;if(a==='pain'&&d.v==='no')f.where=[]}
+  else if(a==='best'||a==='hard'){tog(f[a],d.v,2)}else if(a==='areas'||a==='where'){tog(f[a],d.v)}
+  else if(a==='drill'){f.drills[d.i]=f.drills[d.i]===d.v?undefined:d.v}
+  else if(a==='save'){if(!f.src){toast(t.need);return}const _b=statsNow();setTimeout(()=>{recordDelta(_b);renderProfBar()},0);
+    const e={ts:Date.now(),...JSON.parse(JSON.stringify(f))};if(e.src!=='own')e.drills=null;else{for(const k in e.drills)if(!e.drills[k])delete e.drills[k]}
+    JR.push(e);if(JR.length>200)JR=JR.slice(-200);saveJR();
+    e.best.forEach(k=>inc(PROF.str,A_BEST[k]));e.hard.forEach(k=>inc(PROF.weak,A_HARD[k]));
+    if(e.drills)for(const[id,r]of Object.entries(e.drills)){const df=byId[id];if(!df)continue;const k=df.f[0];if(r==='y'&&F_S[k])inc(PROF.str,F_S[k]);if(r==='n'&&F_W[k])inc(PROF.weak,F_W[k])}
+    if(e.hw)PROF.hw=e.hw;saveP();PO.last=e;PO.phase='sum';PO.f=FDEF();savePO();renderPost();renderModes();scrollTo({top:0,behavior:RM?'auto':'smooth'});return}
+  else if(a==='new'){PO.phase='form'}
+  else if(a==='next'){st.foc=[d.f];save();setMode('train');renderCfg();generate(true);scrollTo({top:0,behavior:RM?'auto':'smooth'});return}
+  savePO();renderPost()}
+$('postView').addEventListener('click',e=>{const b=e.target.closest('[data-pa]');if(b)postAct(b.dataset.pa,b.dataset)});
+$('postView').addEventListener('input',e=>{const k=e.target.dataset.pt;if(k){PO.f[k]=e.target.value.slice(0,500);savePO()}else if(e.target.id==='rpe'){PO.f.rpe=+e.target.value;$('rpeV').textContent=`${PO.f.rpe} · ${PT().rpeL[PO.f.rpe]}`;savePO()}});
+
+/* ===== PLAYER CARD + INTRO ===== */
+const CS={
+pl:{you:'Twój profil',tapCard:'Dotknij, aby zobaczyć kartę zawodnika',noName:'Zawodnik',photo:'Zdjęcie',interview:'Wywiad',shareImg:'Udostępnij obraz',copyLink:'Kopiuj link',close:'Zamknij',
+ statsNote:'Statystyki: twoja samoocena z wywiadu + nauka z treningów i meczów.',imgHint:'Przytrzymaj obraz, aby go zapisać lub udostępnić.',copyImg:'Kopiuj obraz',shareNow:'Udostępnij',saveImg:'Zapisz',imgCopied:'Obraz skopiowany',imgFail:'Nie udało się skopiować – przytrzymaj obraz',linkCopied:'Link do karty skopiowany',
+ shared:'Udostępniona karta zawodnika',makeOwn:'Stwórz własną kartę',photoErr:'Nie udało się zapisać zdjęcia',
+ st:['SER','FOR','BEK','WOL','RUC','PSY'],stL:['Serwis','Forhend','Bekhend','Wolej','Ruch','Psychika'],hand:{R:'P',L:'L'},rec:'W {w} · P {l}',
+ iT:'Witaj w drillo.pro',iP:'Minuta wywiadu. Na jego podstawie powstanie twoja karta zawodnika, a tryb meczowy nie będzie musiał pytać o twoje mocne strony.',
+ name:'Jak się nazywasz?',namePh:'Imię lub ksywka',handQ:'Którą ręką grasz?',handO:[['R','Prawą'],['L','Lewą']],lvlQ:'Twój poziom',yrsQ:'Od ilu lat grasz?',yrsO:[['0','Poniżej roku'],['1','1–3 lata'],['3','3–10 lat'],['10','Ponad 10 lat']],
+ styleQ:'Twój styl gry',styleO:[['atk','Atak z głębi'],['def','Obrona i regularność'],['sv','Serwis i wolej'],['all','Wszechstronny']],weaponQ:'Twoja najmocniejsza broń',pressQ:'Co psuje ci się pod presją?',
+ rateQ:'Oceń się (1–10)',save:'Zapisz profil',later:'Później'},
+en:{you:'Your profile',tapCard:'Tap to see your player card',noName:'Player',photo:'Photo',interview:'Interview',shareImg:'Share image',copyLink:'Copy link',close:'Close',
+ statsNote:'Stats: your interview self-rating + what the app learns from practice and matches.',imgHint:'Press and hold the image to save or share it.',copyImg:'Copy image',shareNow:'Share',saveImg:'Save',imgCopied:'Image copied',imgFail:"Couldn't copy — press and hold the image",linkCopied:'Card link copied',
+ shared:'Shared player card',makeOwn:'Create your own card',photoErr:"Couldn't save the photo",
+ st:['SRV','FH','BH','VOL','MOV','MEN'],stL:['Serve','Forehand','Backhand','Volley','Movement','Mental'],hand:{R:'R',L:'L'},rec:'W {w} · L {l}',
+ iT:'Welcome to drillo.pro',iP:"A one-minute interview. It builds your player card, so match mode won't have to ask about your strengths.",
+ name:"What's your name?",namePh:'Name or nickname',handQ:'Which hand do you play with?',handO:[['R','Right'],['L','Left']],lvlQ:'Your level',yrsQ:'How long have you played?',yrsO:[['0','Under a year'],['1','1–3 years'],['3','3–10 years'],['10','10+ years']],
+ styleQ:'Your playing style',styleO:[['atk','Aggressive baseliner'],['def','Defender / consistency'],['sv','Serve & volley'],['all','All-court']],weaponQ:'Your best weapon',pressQ:'What breaks down under pressure?',
+ rateQ:'Rate yourself (1–10)',save:'Save profile',later:'Later'}};
+const CT=()=>CS[st.lang];
+const WEAPONS=[['serve','Serwis','Serve'],['fh','Forhend','Forehand'],['bh','Bekhend','Backhand'],['net','Gra przy siatce','Net game'],['cons','Regularność','Consistency']];
+const PRESS=[['df','Drugi serwis','Second serve'],['fh','Forhend','Forehand'],['bh','Bekhend','Backhand'],['dec','Decyzje','Decisions'],['nerves','Nerwy','Nerves']];
+const SKEYS=['srv','fh','bh','vol','mov','men'];
+let CARD=ld('drillo-card',null);
+let PHOTO=null;try{PHOTO=localStorage.getItem('drillo-photo')}catch(e){}
+const POS={atk:'ATK',def:'DEF',sv:'S&V',all:'ALL'};
+function cardStats(){const r=(CARD&&CARD.r)||{},S=PROF.str,W=PROF.weak,n=k=>(S[k]||0),w=k=>(W[k]||0);
+  const adj={srv:n('serve')-w('df')-w('serve'),fh:n('fh')+n('ret')*.5-w('fh')-w('ret')*.5,bh:n('bh')+n('ret')*.5-w('bh')-w('ret')*.5,vol:n('net')-w('volley')-w('net'),mov:n('foot')+n('cons')-w('foot')-w('fitness'),men:n('mental')+n('tac')-w('nerves')-w('dec')-w('tac')-w('ue')*.5};
+  const s=SKEYS.map(k=>Math.round(Math.max(20,Math.min(99,30+(r[k]||5)*6.5+Math.max(-12,Math.min(12,adj[k]*2))))));
+  return{s,o:Math.round(s.reduce((a,b)=>a+b,0)/6)}}
+const tier=o=>o>=75?'gold':o>=60?'silver':'bronze';
+function cardData(){const{s,o}=cardStats(),D=ld('drillo-delta',null);return{dl:D&&Array.isArray(D.d)?D.d:null,n:(CARD&&CARD.name)||'',h:(CARD&&CARD.hand)||'R',p:POS[(CARD&&CARD.style)||'all'],s,o,w:PROF.w,l:PROF.l}}
+const initials=n=>(n||'?').trim().split(/\s+/).map(x=>x[0]).join('').slice(0,2).toUpperCase()||'?';
+
+function renderProfBar(){const c=CT(),d=cardData(),b=$('profBar');b.innerHTML=`${PHOTO?`<img src="${PHOTO}" alt="">`:''}<span><small>OVR</small><b class="tn">${d.o}</b></span>`;b.setAttribute('aria-label',(st.lang==='pl'?'Karta zawodnika, OVR ':'Player card, OVR ')+d.o);b.title=d.n||c.you}
+$('profBar').onclick=()=>openCard();
+let sharedCard=null;
+function openCard(shared){sharedCard=shared||null;const c=CT(),d=shared||cardData();
+  $('cardIn').innerHTML=`<button class="ib sx" data-c="close" aria-label="${c.close}">${ic('x')}</button>${shared?`<p class="shl">${c.shared}</p>`:''}${cardHTML(d,shared?null:PHOTO)}
+  ${shared?`<button class="cta" data-c="own">${c.makeOwn}</button>`:`<p class="cnote2">${c.statsNote}</p><div class="cbtns"><label class="btn"><input type="file" accept="image/*" id="photoIn" hidden>${ic('user')}${c.photo}</label><button class="btn" data-c="intro">${ic('list')}${c.interview}</button><button class="btn" data-c="img">${ic('share')}${c.shareImg}</button><button class="btn" data-c="link">${ic('link')}${c.copyLink}</button></div><div id="cardImgW"></div>`}`;
+  $('cardSheet').classList.add('open');document.body.style.overflow='hidden';bindCardFX();
+  const pi=$('photoIn');if(pi)pi.onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const M=720,sc=Math.min(1,M/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.round(im.width*sc);cv.height=Math.round(im.height*sc);const g=cv.getContext('2d');g.drawImage(im,0,0,cv.width,cv.height);const u=cv.toDataURL('image/jpeg',.82);try{localStorage.setItem('drillo-photo',u);PHOTO=u}catch(err){PHOTO=u;toast(c.photoErr)}openCard();renderProfBar()};im.src=rd.result};rd.readAsDataURL(f)}}
+function closeSheet(id){$(id).classList.remove('open');if(!document.querySelector('.sheet.open'))document.body.style.overflow=''}
+const hexE=s=>Array.from(new TextEncoder().encode(s)).map(b=>b.toString(16).padStart(2,'0')).join('');
+const hexD=h=>new TextDecoder().decode(new Uint8Array((h.match(/../g)||[]).map(x=>parseInt(x,16))));
+function cardLink(){const d=cardData();return location.href.split('#')[0]+'#card-'+hexE(JSON.stringify({n:d.n.slice(0,24),h:d.h,p:d.p,s:d.s,w:d.w,l:d.l,t:st.slam}))}
+function readCardHash(){const h=location.hash.slice(1);if(!h.startsWith('card-'))return null;try{const j=JSON.parse(hexD(h.slice(5)));const s=(j.s||[]).slice(0,6).map(v=>Math.max(1,Math.min(99,+v||0)));if(s.length!==6)return null;
+  return{n:String(j.n||'').slice(0,24),h:j.h==='L'?'L':'R',p:['ATK','DEF','S&V','ALL'].includes(j.p)?j.p:'ALL',s,o:Math.round(s.reduce((a,b)=>a+b,0)/6),w:Math.max(0,+j.w||0),l:Math.max(0,+j.l||0),t:SLAMS.includes(j.t)?j.t:null}}catch(e){return null}}
+const CTH={rg:{f:['#F6A07A','#C85A32','#8E3418','#F2B394'],tint:'rgba(200,90,50,.38)'},wim:{f:['#A57BCB','#542E71','#2E6F40','#C2A6DD'],tint:'rgba(46,111,64,.38)'},ao:{f:['#8AD8FF','#0091D5','#135891','#B3E6FF'],tint:'rgba(26,117,188,.38)'},uso:{f:['#F2FF8A','#D4F828','#3A86FF','#E9FF9C'],tint:'rgba(35,75,130,.45)'}};
+const TIERC={gold:['#F7E08D','#C9962F','#2A1D08'],silver:['#F1F4F6','#A9B4BD','#1E262D'],bronze:['#EDBE98','#A86E44','#2B160A']};
+function cardHTML(d,photo){const c=CT(),th=SLAMS.includes(d.t)?d.t:st.slam;return `<div class="pcwrap"><div class="pcard" data-t="${th}" id="pcard"><div class="pc-in">
+  ${photo?`<div class="pc-bgimg" style="background-image:url(${photo})"></div>`:`<div class="pc-bgimg nobg" style="background-image:url(bg/${th}.jpg)"></div>`}
+  <div class="pc-tint"></div>
+  <svg class="pc-court" viewBox="0 0 100 140" preserveAspectRatio="none" aria-hidden="true"><rect x="12" y="8" width="76" height="124"/><path d="M21 8V132M79 8V132M21 40H79M21 100H79M50 40V100M6 70H94"/></svg>
+  ${photo?`<div class="pc-photo" style="background-image:url(${photo})"></div>`:`<div class="pc-mono">${esc(initials(d.n||c.noName))}</div>`}
+  <div class="pc-dark"></div><div class="pc-holo"></div><div class="pc-spark"></div><div class="pc-glare"></div>
+  <div class="pc-c"><div class="pc-l t-${tier(d.o)}"><b class="tn">${d.o}</b><span>${esc(d.p)}</span><span>${c.hand[d.h]||'R'}</span></div><div class="pc-sp"></div>
+  <div class="pc-name">${esc(d.n||c.noName)}</div><div class="pc-stats">${d.s.map((v,i)=>{const dl=d.dl?d.dl[i]:0;return `<div><b class="tn">${v}</b>${dl?`<i class="dlt ${dl>0?'up':'dn'}" style="animation-delay:${.25+i*.09}s,${1.2+i*.09}s">${dl>0?'+':'−'}${Math.abs(dl)}</i>`:''}<span>${c.st[i]}</span></div>`}).join('')}</div>
+  <div class="pc-foot tn">${fill2(c.rec,{w:d.w,l:d.l})} · drillo.pro</div></div></div><svg class="pc-hair" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="50,0 100,6 100,88 50,100 0,88 0,6"/></svg></div></div>`}
+const statsNow=()=>cardStats().s;
+function recordDelta(before){if(!before)return;const d=statsNow().map((v,i)=>v-before[i]);if(d.some(x=>x))sv('drillo-delta',{d,ts:Date.now()})}
+let cardRAF=null,cardOri=null;
+function bindCardFX(){const el=$('pcard');if(!el)return;let lastIn=-1e9,cx=.5,cy=.4,tx=.5,ty=.4;
+  const apply=()=>{const s=el.parentElement.style;s.setProperty('--mx',(cx*100).toFixed(1)+'%');s.setProperty('--my',(cy*100).toFixed(1)+'%');s.setProperty('--hx',(cx*100).toFixed(1)+'%');s.setProperty('--hy',(cy*100).toFixed(1)+'%');s.setProperty('--rx',((.5-cy)*16).toFixed(2)+'deg');s.setProperty('--ry',((cx-.5)*20).toFixed(2)+'deg')};
+  const cl=v=>Math.max(0,Math.min(1,v));
+  el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();lastIn=performance.now();tx=cl((e.clientX-r.left)/r.width);ty=cl((e.clientY-r.top)/r.height)});
+  if(cardOri)removeEventListener('deviceorientation',cardOri);
+  cardOri=e=>{if(e.gamma==null)return;lastIn=performance.now();tx=cl(.5+e.gamma/40);ty=cl(.5+((e.beta||45)-45)/40)};
+  addEventListener('deviceorientation',cardOri);
+  el.addEventListener('pointerdown',()=>{try{if(window.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission)DeviceOrientationEvent.requestPermission().catch(()=>{})}catch(_){}});
+  cancelAnimationFrame(cardRAF);apply();if(RM)return;let t0=null;
+  const loop=t=>{if(!el.isConnected||!$('cardSheet').classList.contains('open')){removeEventListener('deviceorientation',cardOri);cardRAF=null;return}
+    const idle=t-lastIn>1600;if(idle){if(t0===null)t0=t;const a=(t-t0)/2600;tx=.5+Math.sin(a)*.3;ty=.42+Math.sin(a*.77)*.22}else t0=null;
+    const k=idle?.035:.3;cx+=(tx-cx)*k;cy+=(ty-cy)*k;apply();cardRAF=requestAnimationFrame(loop)};
+  cardRAF=requestAnimationFrame(loop)}
+async function cardImage(){const c=CT(),d=cardData(),th=st.slam,TH=CTH[th],TC=TIERC[tier(d.o)],W=600,H=860,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');
+  try{await document.fonts.ready}catch(e){}
+  const shield=(ctx,i)=>{ctx.beginPath();ctx.moveTo(W/2,i);ctx.lineTo(W-i,H*.06+i*.6);ctx.lineTo(W-i,H*.88-i*.4);ctx.lineTo(W/2,H-i);ctx.lineTo(i,H*.88-i*.4);ctx.lineTo(i,H*.06+i*.6);ctx.closePath()};
+  const load=src=>new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src=src});
+  const cover=(im,x,y,w,h)=>{const s=Math.max(w/im.width,h/im.height),iw=im.width*s,ih=im.height*s;g.drawImage(im,x+(w-iw)/2,y+(h-ih)/2,iw,ih)};
+  const fg=g.createLinearGradient(0,0,W,H);TH.f.forEach((col,i)=>fg.addColorStop([0,.45,.75,1][i],col));shield(g,0);g.fillStyle=fg;g.fill();
+  g.save();shield(g,12);g.clip();
+  const ph=PHOTO?await load(PHOTO):null,bg=ph?null:await load('bg/'+th+'.jpg');
+  if(ph){g.save();try{g.filter='blur(24px) saturate(1.35)'}catch(e){}cover(ph,-60,-60,W+120,H+120);g.restore();try{g.filter='none'}catch(e){}}
+  else if(bg)cover(bg,0,0,W,H);else{g.fillStyle=TH.f[1];g.fillRect(0,0,W,H)}
+  g.fillStyle=TH.tint;g.fillRect(0,0,W,H);
+  g.save();g.globalAlpha=.18;g.strokeStyle='#fff';g.lineWidth=2.5;const X=v=>W*.08+W*.84*v/100,Y=v=>H*.06+H*.84*v/140;g.strokeRect(X(12),Y(8),X(88)-X(12),Y(132)-Y(8));[[21,8,21,132],[79,8,79,132],[21,40,79,40],[21,100,79,100],[50,40,50,100],[6,70,94,70]].forEach(l=>{g.beginPath();g.moveTo(X(l[0]),Y(l[1]));g.lineTo(X(l[2]),Y(l[3]));g.stroke()});g.restore();
+  if(ph){const PW=W,PH=Math.round(H*.66),o=document.createElement('canvas');o.width=PW;o.height=PH;const oc=o.getContext('2d');const s=Math.max(PW/ph.width,PH/ph.height),iw=ph.width*s,ih=ph.height*s;oc.drawImage(ph,(PW-iw)/2,0,iw,ih);
+    oc.globalCompositeOperation='destination-in';oc.save();oc.translate(PW/2,PH*.42);oc.scale(1,PH/PW*1.15);const rg=oc.createRadialGradient(0,0,0,0,0,PW*.5);rg.addColorStop(0,'#000');rg.addColorStop(.62,'#000');rg.addColorStop(1,'rgba(0,0,0,0)');oc.fillStyle=rg;oc.fillRect(-PW,-PW,PW*2,PW*2);oc.restore();g.drawImage(o,0,H*.04)}
+  else{g.save();g.beginPath();g.arc(W/2,H*.12+W*.27,W*.27,0,7);g.fillStyle='rgba(255,255,255,.16)';g.fill();g.lineWidth=6;g.strokeStyle='rgba(255,255,255,.55)';g.stroke();g.fillStyle='#fff';g.font=`800 120px 'Plus Jakarta Sans',sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(initials(d.n||c.noName),W/2,H*.12+W*.27+6);g.restore()}
+  const dk=g.createLinearGradient(0,0,0,H);dk.addColorStop(.38,'rgba(0,0,0,0)');dk.addColorStop(.62,'rgba(0,0,0,.55)');dk.addColorStop(1,'rgba(0,0,0,.88)');g.fillStyle=dk;g.fillRect(0,0,W,H);
+  g.save();g.globalCompositeOperation='overlay';const gl=g.createRadialGradient(W*.32,H*.24,0,W*.32,H*.24,W*.65);gl.addColorStop(0,'rgba(255,255,255,.75)');gl.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gl;g.fillRect(0,0,W,H);
+  g.globalAlpha=.35;const hg=g.createRadialGradient(W*.32,H*.24,0,W*.32,H*.24,W*.5);hg.addColorStop(0,'#7df9ff');hg.addColorStop(.35,'#ff3cac');hg.addColorStop(.65,'#fff27a');hg.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=hg;g.fillRect(0,0,W,H);g.restore();
+  const F=(w,s)=>`${w} ${s}px 'Plus Jakarta Sans',sans-serif`;
+  const pg=g.createLinearGradient(54,84,182,280);pg.addColorStop(0,TC[0]);pg.addColorStop(1,TC[1]);g.fillStyle=pg;g.beginPath();g.roundRect?g.roundRect(54,84,128,196,22):g.rect(54,84,128,196);g.fill();
+  g.textAlign='center';g.fillStyle=TC[2];g.font=F(800,88);g.fillText(d.o,118,172);g.font=F(800,30);g.fillText(d.p,118,220);g.fillText(c.hand[d.h],118,258);
+  g.fillStyle='#fff';g.font=F(800,46);g.fillText((d.n||c.noName).toUpperCase().slice(0,18),W/2,H*.62);g.fillStyle=TH.f[1];g.fillRect(80,H*.64,W-160,4);g.fillStyle='#fff';
+  d.s.forEach((v,i)=>{const col=i%2,row=Math.floor(i/2),x=col?330:100,y=H*.705+row*54;g.textAlign='right';g.font=F(800,40);g.fillText(v,x+66,y);let lx=x+80;const dl=d.dl?d.dl[i]:0;if(dl){const tx=(dl>0?'+':'−')+Math.abs(dl);g.font=F(800,20);const tw=g.measureText(tx).width+14;g.fillStyle=dl>0?'#34C759':'#FF5A5F';g.beginPath();g.roundRect?g.roundRect(lx,y-26,tw,26,7):g.rect(lx,y-26,tw,26);g.fill();g.fillStyle='#fff';g.textAlign='left';g.fillText(tx,lx+7,y-7);lx+=tw+8}g.textAlign='left';g.font=F(600,30);g.globalAlpha=.85;g.fillText(c.st[i],lx,y);g.globalAlpha=1});
+  g.textAlign='center';g.globalAlpha=.75;g.font=F(700,20);g.fillText(fill2(c.rec,{w:d.w,l:d.l})+' · drillo.pro',W/2,H*.9);g.globalAlpha=1;g.restore();
+  g.save();shield(g,6);g.strokeStyle='rgba(255,255,255,.55)';g.lineWidth=2;g.stroke();g.restore();g.save();shield(g,1);g.strokeStyle='rgba(255,255,255,.3)';g.lineWidth=2;g.stroke();g.restore();
+  return new Promise((r,rej)=>{try{cv.toBlob(b=>r({url:cv.toDataURL('image/png'),blob:b}),'image/png')}catch(e){rej(e)}})}
+
+$('cardSheet').addEventListener('click',async e=>{const c=CT();if(e.target===$('cardSheet')){closeSheet('cardSheet');return}const b=e.target.closest('[data-c]');if(!b)return;const k=b.dataset.c;
+  if(k==='close'){closeSheet('cardSheet');if(sharedCard){try{history.replaceState(null,'',location.href.split('#')[0])}catch(_){}}}
+  else if(k==='own'){closeSheet('cardSheet');try{history.replaceState(null,'',location.href.split('#')[0])}catch(_){}if(!CARD)openIntro();else openCard()}
+  else if(k==='intro'){closeSheet('cardSheet');openIntro()}
+  else if(k==='link'){copy(cardLink(),c.linkCopied)}
+  else if(k==='img'){let r;try{r=await cardImage()}catch(err){toast(c.imgFail);return}window._cardBlob=r.blob;$('cardImgW').innerHTML=`<img class="cimg" src="${r.url}" alt=""><p class="cnote2">${c.imgHint}</p><div class="cbtns"><button class="btn" data-c="shimg">${ic('share')}${c.shareNow}</button><a class="btn" href="${r.url}" download="drillo-karta.png">${ic('copy')}${c.saveImg}</a><button class="btn" data-c="cpimg">${ic('copy')}${c.copyImg}</button></div>`;$('cardImgW').scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})}
+  else if(k==='shimg'){try{const f=new File([window._cardBlob],'drillo-karta.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'drillo.pro'})}else toast(c.imgFail)}catch(err){if(err&&err.name!=='AbortError')toast(c.imgFail)}}
+  else if(k==='cpimg'){try{await navigator.clipboard.write([new ClipboardItem({'image/png':window._cardBlob})]);toast(c.imgCopied)}catch(err){toast(c.imgFail)}}});
+/* intro interview */
+let IF=null;
+function openIntro(){const C=CARD||{};IF={name:C.name||'',hand:C.hand||'R',lvl:C.lvl||st.lv||'i',yrs:C.yrs||null,style:C.style||null,weapon:C.weapon||null,press:C.press||null,r:Object.assign({srv:5,fh:5,bh:5,vol:5,mov:5,men:5},C.r||{})};renderIntro();$('introSheet').classList.add('open');document.body.style.overflow='hidden'}
+function renderIntro(){const c=CT(),t=T(),ch=(k,opts)=>`<div class="opts any">${opts.map(o=>`<button class="pill" data-ik="${k}" data-v="${o[0]}" aria-pressed="${IF[k]===o[0]}">${o.length>2?o[1+lj()]:o[1]}</button>`).join('')}</div>`;
+  $('introIn').innerHTML=`<button class="ib sx" data-i="later" aria-label="${c.later}">${ic('x')}</button><h2 class="mh">${c.iT}</h2><p class="mut">${c.iP}</p>
+  <div class="mq"><h3>${c.name}</h3><input class="ta" id="iName" name="given-name" autocomplete="given-name" autocapitalize="words" maxlength="24" value="${esc(IF.name)}" placeholder="${c.namePh}"></div>
+  <div class="mq"><h3>${c.handQ}</h3>${ch('hand',c.handO)}</div>
+  <div class="mq"><h3>${c.lvlQ}</h3>${ch('lvl',Object.entries(t.lv))}</div>
+  <div class="mq"><h3>${c.yrsQ}</h3>${ch('yrs',c.yrsO)}</div>
+  <div class="mq"><h3>${c.styleQ}</h3>${ch('style',c.styleO)}</div>
+  <div class="mq"><h3>${c.weaponQ}</h3>${ch('weapon',WEAPONS)}</div>
+  <div class="mq"><h3>${c.pressQ}</h3>${ch('press',PRESS)}</div>
+  <div class="mq"><h3>${c.rateQ}</h3>${SKEYS.map((k,i)=>`<label class="rg2"><span>${c.stL[i]}</span><input type="range" min="1" max="10" step="1" value="${IF.r[k]}" data-ir="${k}"><output class="tn" id="ir-${k}">${IF.r[k]}</output></label>`).join('')}</div>
+  <button class="cta" data-i="save">${c.save}</button><div class="acts" style="margin-top:10px"><button class="btn" data-i="later">${c.later}</button></div>`}
+$('introSheet').addEventListener('click',e=>{const b=e.target.closest('[data-ik],[data-i]');if(!b)return;
+  if(b.dataset.ik){IF[b.dataset.ik]=b.dataset.v;renderIntro();return}
+  if(b.dataset.i==='later'){try{localStorage.setItem('drillo-intro','1')}catch(_){}closeSheet('introSheet')}
+  else if(b.dataset.i==='save'){CARD={...IF,name:IF.name.trim().slice(0,24)};sv('drillo-card',CARD);try{localStorage.setItem('drillo-intro','1')}catch(_){}
+    if(CARD.lvl&&'bia'.includes(CARD.lvl)){st.lv=CARD.lvl;save();renderCfg()}closeSheet('introSheet');renderProfBar();if(st.mode==='match')renderMatch()}});
+$('introSheet').addEventListener('input',e=>{if(e.target.id==='iName')IF.name=e.target.value;else if(e.target.dataset.ir){const k=e.target.dataset.ir;IF.r[k]=+e.target.value;$('ir-'+k).textContent=IF.r[k]}});
+/* ===== RULES ===== */
+const RULES=[
+['Punktacja','Scoring',[
+ ['Jak liczy się punkty w gemie?','0, 15, 30, 40, gem. Przy 40:40 (równowaga) trzeba wygrać dwa punkty z rzędu: najpierw przewaga, potem gem. W formacie „no-ad” przy 40:40 gra się jeden decydujący punkt.','How are points counted in a game?','0 (love), 15, 30, 40, game. At 40–40 (deuce) you need two points in a row: advantage, then game. In no-ad scoring a single deciding point is played at deuce.'],
+ ['Kiedy wygrywa się seta?','Gdy zdobędziesz 6 gemów z przewagą co najmniej dwóch. Przy 6:6 zwykle gra się tie-break.','When do you win a set?','When you reach six games with a lead of at least two. At 6–6 a tiebreak is usually played.'],
+ ['Ile setów gra się w meczu?','Najczęściej do dwóch wygranych setów. W ligach amatorskich trzeciego seta często zastępuje super tie-break do 10.','How many sets are played?','Usually best of three. In club leagues a match tiebreak to 10 often replaces the third set.']]],
+['Tie-break','Tiebreak',[
+ ['Jak liczy się tie-break?','Do 7 punktów z przewagą dwóch. Punkty liczy się 1, 2, 3… Pierwszy punkt serwuje gracz, na którego przypada kolej, potem serwis zmienia się co dwa punkty.','How is a tiebreak scored?','First to 7 points with a two-point lead, counted 1, 2, 3… The player due to serve serves the first point, then serve alternates every two points.'],
+ ['Co to jest super tie-break?','Tie-break do 10 punktów z przewagą dwóch, rozgrywany zamiast decydującego seta.','What is a match tiebreak?','A tiebreak to 10 points with a two-point lead, played instead of a deciding set.'],
+ ['Kto serwuje po tie-breaku?','W pierwszym gemie kolejnego seta serwuje gracz, który odbierał serwis w pierwszym punkcie tie-breaka.','Who serves after a tiebreak?','The player who received in the first point of the tiebreak serves the first game of the next set.']]],
+['Zmiana stron i przerwy','Changing ends & breaks',[
+ ['Po ilu gemach zmienia się strony?','Po 1., 3., 5. i każdym kolejnym nieparzystym gemie seta. Po zakończeniu seta zmieniasz strony, jeśli suma jego gemów była nieparzysta; jeśli parzysta – po pierwszym gemie następnego seta.','When do players change ends?','After the 1st, 3rd, 5th and every following odd game of a set. At the end of a set you change if its total number of games was odd; if even, after the first game of the next set.'],
+ ['Kiedy zmienia się strony w tie-breaku?','Co 6 punktów (po 6., 12. itd.).','When do you change ends in a tiebreak?','Every six points (after the 6th, 12th and so on).'],
+ ['Ile trwa przerwa?','Przy zmianie stron do 90 sekund, między setami do 120 sekund. Po pierwszym gemie seta i w trakcie tie-breaka zmienia się strony bez odpoczynku.','How long are the breaks?','Up to 90 seconds at a change of ends and up to 120 seconds between sets. After the first game of a set and during a tiebreak, players change ends without a rest.'],
+ ['Ile czasu między punktami?','Maksymalnie 25 sekund.','How much time between points?','A maximum of 25 seconds.'],
+ ['Ile trwa rozgrzewka?','Zwykle do 5 minut przed meczem.','How long is the warm-up?','Usually up to five minutes before the match.']]],
+['Serwis','Serve',[
+ ['Ile mam prób serwisu?','Dwie. Pierwszy nieudany serwis to błąd (fault), dwa z rzędu to podwójny błąd i strata punktu.','How many serve attempts do I get?','Two. A missed first serve is a fault; two in a row is a double fault and you lose the point.'],
+ ['Skąd się serwuje?','Zza linii końcowej, między przedłużeniem znaku środkowego a linią boczną. Pierwszy punkt gema z prawej strony, potem na zmianę.','Where do I serve from?','From behind the baseline, between the imaginary extension of the centre mark and the sideline. The first point of each game from the right, then alternate.'],
+ ['Co to jest błąd stóp?','Nadepnięcie linii końcowej lub kortu przed nią (albo przejście za przedłużenie znaku środkowego czy linii bocznej) przed uderzeniem piłki. Liczy się jak zwykły błąd serwisu.','What is a foot fault?','Touching the baseline or the court inside it (or crossing the extension of the centre mark or sideline) before hitting the ball. It counts as a fault.'],
+ ['Serwis dotknął taśmy i wpadł – co dalej?','To let: serwis powtarza się, bez limitu takich powtórek. Jeśli po taśmie piłka wypadła – to zwykły błąd.','The serve clipped the net and landed in?','That is a let: replay the serve, with no limit on lets. If it clips the net and lands out, it is a fault.'],
+ ['Czy mogę złapać nieudany podrzut?','Tak. Jeśli nie próbujesz uderzyć, podrzut możesz powtórzyć bez kary.','Can I catch a bad toss?','Yes. If you make no attempt to hit it, you can toss again without penalty.'],
+ ['Czy serwis od dołu jest dozwolony?','Tak, przepisy nie określają sposobu uderzenia.','Is an underarm serve legal?','Yes, the rules do not specify the type of swing.']]],
+['W trakcie wymiany','During the rally',[
+ ['Piłka na linii – dobra czy aut?','Dobra. Linia jest częścią pola, więc piłka dotykająca linii jest w korcie.','Ball on the line — in or out?','In. Lines are part of the court, so a ball touching the line is good.'],
+ ['Czy mogę dotknąć siatki?','Nie podczas wymiany. Dotknięcie siatki, słupka lub połowy rywala rakietą, ciałem albo ubraniem to strata punktu.','Can I touch the net?','Not while the ball is in play. Touching the net, post or the opponent’s half with your racket, body or clothing loses the point.'],
+ ['Czy mogę uderzyć piłkę nad siatką?','Kontakt musi nastąpić po twojej stronie; zamach może potem przejść nad siatkę. Wyjątek: gdy piłka po koźle sama wraca na stronę rywala, możesz sięgnąć nad siatkę.','Can I hit the ball over the net?','Contact must be on your side; your follow-through may then cross the net. Exception: if the ball bounces back over to the other side by itself, you may reach over.'],
+ ['Piłka trafiła mnie przed koziołkiem – co teraz?','Tracisz punkt, nawet jeśli stoisz poza kortem i piłka leciała w aut.','The ball hit me before bouncing?','You lose the point, even if you were standing outside the court and the ball was going out.'],
+ ['Piłka odbiła się od słupka i wpadła w kort?','W trakcie wymiany jest dobra. Serwis, który trafi w słupek, to błąd.','The ball hit the net post and landed in?','During a rally it is good. A serve that hits the post is a fault.'],
+ ['Co jeśli coś mi przeszkodzi?','Przypadkowa przeszkoda (np. piłka z sąsiedniego kortu) – punkt się powtarza. Celowe przeszkadzanie przez rywala – wygrywasz punkt.','What if something hinders me?','An accidental hindrance (e.g. a ball from the next court) means the point is replayed. Deliberate hindrance by your opponent means you win the point.']]],
+['Ciekawostki z kortu','Good to know',[
+ ['Let czy net?','Oficjalnie „let”. Gdy serwis dotknie taśmy i wpadnie w dobre karo, sędzia woła „let” i serwis się powtarza. „Net” to potoczne określenie z kortów klubowych. W trakcie wymiany piłka po taśmie jest w grze – nic się nie powtarza.','Let or net?','Officially “let”. When a serve clips the net and lands in the correct box, the umpire calls “let” and the serve is replayed. “Net” is just club slang. During a rally a ball that clips the net is in play — nothing is replayed.'],
+ ['Dlaczego mówi się „love”?','Tak po angielsku nazywa się zero w tenisie: „15–love” to 15:0, a „love game” to gem wygrany bez straconego punktu.','What does “love” mean?','It is tennis English for zero: “15–love” is 15–0, and a “love game” is a game won without dropping a point.'],
+ ['Rakieta wypadła mi z ręki i odbiła piłkę – liczy się?','Nie. Piłkę trzeba uderzyć rakietą trzymaną w ręce; rzucona rakieta oznacza stratę punktu.','My racket slipped out and hit the ball — does it count?','No. You must hit the ball with the racket in your hand; a thrown racket loses the point.'],
+ ['Czy mogę zmienić rękę w trakcie wymiany?','Tak. Możesz grać obiema rękami albo przełożyć rakietę do drugiej ręki – przepisy tego nie zabraniają.','Can I switch hands during a rally?','Yes. You can play two-handed or switch the racket to your other hand — the rules allow it.']]],
+['Co mówi sędzia?','What does the umpire say?',[
+ ['„Let”','Powtórka: serwis dotknął taśmy i wpadł w karo albo punkt przerwała przeszkoda.','“Let”','Replay: the serve clipped the net and landed in, or the point was interrupted.'],
+ ['„Fault” / „Foot fault”','Błąd serwisu / błąd stóp przy serwisie. Dwa z rzędu to podwójny błąd.','“Fault” / “Foot fault”','A missed serve / a foot fault on the serve. Two in a row is a double fault.'],
+ ['„Out”','Piłka wylądowała poza kortem.','“Out”','The ball landed outside the court.'],
+ ['„Not up”','Piłka odbiła się dwa razy, zanim gracz ją uderzył.','“Not up”','The ball bounced twice before the player hit it.'],
+ ['„Through”','Piłka przeleciała przez siatkę (przez dziurę lub pod taśmą), a nie nad nią.','“Through”','The ball went through the net (a hole or under the tape) rather than over it.'],
+ ['„Touch”','Gracz dotknął siatki albo piłka dotknęła gracza – strata punktu.','“Touch”','A player touched the net or the ball touched a player — point lost.'],
+ ['„Deuce”, „Advantage…”, „Game…”','Równowaga (40:40), przewaga danego gracza, gem dla danego gracza. Wynik zawsze podaje się zaczynając od serwującego.','“Deuce”, “Advantage…”, “Game…”','40–40, advantage to a player, game to a player. The score is always called with the server’s score first.'],
+ ['„Correction”','Sędzia poprawia wcześniejsze wywołanie, np. piłka uznana za aut była dobra.','“Correction”','The umpire corrects an earlier call, e.g. a ball called out was actually good.'],
+ ['„Time violation”, „Code violation”','Przekroczenie czasu między punktami / naruszenie zasad zachowania. Kolejne przewinienia mogą kosztować punkt lub gem.','“Time violation”, “Code violation”','Too much time between points / a breach of the code of conduct. Repeat offences can cost a point or a game.']]],
+['Mecz bez sędziego','Playing without an umpire',[
+ ['Kto decyduje o autach?','Każdy gracz o piłkach po swojej stronie siatki.','Who makes the line calls?','Each player calls the balls on their own side of the net.'],
+ ['Nie jestem pewien, czy był aut?','Wtedy piłka jest dobra – wątpliwości rozstrzyga się na korzyść rywala.','Not sure if it was out?','Then it is good — any doubt goes in your opponent’s favour.'],
+ ['Kto podaje wynik?','Serwujący ogłasza wynik przed każdym punktem, głośno i wyraźnie.','Who announces the score?','The server announces the score before each point, loud and clear.']]],
+['Debel','Doubles',[
+ ['Jak wygląda kolejność serwisu w deblu?','Pary serwują na zmianę co gem, a w parze partnerzy też się zmieniają. Kolejność ustala się na początku każdego seta.','What is the serving order in doubles?','Teams alternate games, and partners alternate within the team. The order is set at the start of each set.'],
+ ['Kto odbiera serwis w deblu?','Każdy gracz odbiera z jednej, stałej strony przez cały set.','Who receives in doubles?','Each player receives on the same side for the whole set.'],
+ ['Czy korytarze deblowe są w grze?','Tak, w trakcie wymiany. Serwis musi jednak trafić w karo, tak jak w singlu.','Are the doubles alleys in play?','Yes, during rallies. The serve must still land in the service box, as in singles.']]]];
+function renderRules(){const c=CT();$('rulesIn').innerHTML=`<button class="ib sx" data-r="close" aria-label="${c.close}">${ic('x')}</button><h2 class="mh">${ic('book')} ${st.lang==='pl'?'Zasady tenisa':'Tennis rules'}</h2><p class="mut">${st.lang==='pl'?'Najczęstsze pytania na korcie, w skrócie. Na podstawie przepisów ITF.':'The questions that come up most on court, in short. Based on the ITF Rules of Tennis.'}</p>
+  ${RULES.map((g,gi)=>`<section class="rcat"><h3>${g[lj()]}</h3>${g[2].map(q=>`<details class="rq"><summary>${q[lj()*2]}</summary><p>${q[lj()*2+1]}</p></details>`).join('')}</section>`).join('')}`}
+$('rulesBtn').onclick=()=>{renderRules();$('rulesSheet').classList.add('open');document.body.style.overflow='hidden'};
+$('rulesSheet').addEventListener('click',e=>{if(e.target===$('rulesSheet')||e.target.closest('[data-r=close]'))closeSheet('rulesSheet')});
+$('introSheet').addEventListener('click',e=>{if(e.target===$('introSheet'))closeSheet('introSheet')});
+addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.sheet.open').forEach(s=>closeSheet(s.id))});
+
+/* modes */
+function setMode(m){st.mode=m;save();for(const v of ['train','match','post'])$(v+'View').classList.toggle('hidden',m!==v);
+  document.querySelectorAll('.mode').forEach(b=>b.setAttribute('aria-selected',b.dataset.m===m));if(m==='match')renderMatch();if(m==='post')renderPost();renderCtx()}
+$('modes').onclick=e=>{const b=e.target.closest('.mode');if(b)setMode(b.dataset.m)};
+function renderModes(){const t=T();$('modes').innerHTML=`<button class="mode" role="tab" data-m="train" aria-selected="${st.mode==='train'}">${ic('target')}${t.trainM}</button><button class="mode" role="tab" data-m="match" aria-selected="${st.mode==='match'}">${ic('trophy')}${t.matchM}</button><button class="mode" role="tab" data-m="post" aria-selected="${st.mode==='post'}">${ic('post')}${t.postM}</button>`;
+  const w=top(PROF.weak)[0],h=$('profHint');if(w&&W2F[w[0]]&&!st.foc.includes(W2F[w[0]])){const f=W2F[w[0]];h.innerHTML=`${MT().hint} <b>${t.fo[f]}</b> <button class="lnk" data-f="${f}">${MT().apply}</button>`;h.hidden=false}else{h.hidden=true;h.innerHTML=''}
+  if(PROF.hw){h.innerHTML+=`${h.hidden?'':'<br>'}${PT().hwHint} <b>${esc(PROF.hw)}</b>`;h.hidden=false}
+  renderProfBar();$('rulesBtn').innerHTML=ic('book');$('rulesBtn').setAttribute('aria-label',st.lang==='pl'?'Zasady tenisa':'Tennis rules');
+  if(st.mode==='match')renderMatch();if(st.mode==='post')renderPost();renderCtx()}
+$('profHint').onclick=e=>{const b=e.target.closest('[data-f]');if(b){st.foc=[b.dataset.f];save();renderCfg()}};
+{let hT=null;const rb=$('resetProf');
+ const start=e=>{if(e.type==='keydown'&&!(e.key==='Enter'||e.key===' '))return;if(hT)return;e.preventDefault();rb.classList.add('holding');
+   hT=setTimeout(()=>{hT=null;try{Object.keys(localStorage).filter(k=>k.startsWith('drillo')).forEach(k=>localStorage.removeItem(k))}catch(_){}
+     toast(T().resetDone);try{history.replaceState(null,'',location.href.split('#')[0])}catch(_){}setTimeout(()=>location.reload(),600)},5000)};
+ const stop=()=>{if(hT){clearTimeout(hT);hT=null}rb.classList.remove('holding')};
+ rb.addEventListener('pointerdown',start);['pointerup','pointerleave','pointercancel'].forEach(ev=>rb.addEventListener(ev,stop));
+ rb.addEventListener('keydown',start);rb.addEventListener('keyup',stop);rb.addEventListener('contextmenu',e=>e.preventDefault());}
+
+/* boot */
+if(readHash()){renderCfg();renderSession()}else{renderCfg();generate(false)}
+setMode(st.mode);
+$('factBtn').onclick=()=>{const f=$('fact');f.hidden=!f.hidden;$('factBtn').setAttribute('aria-expanded',!f.hidden)};
+{const R=document.documentElement,fit=()=>{R.style.setProperty('--hh',$('hdr').offsetHeight+'px');R.style.setProperty('--sh',$('snav').offsetHeight+'px')};const ro3=new ResizeObserver(fit);ro3.observe($('hdr'));ro3.observe($('snav'));fit()}
+['rg','wim','ao','uso'].forEach(k=>{const im=new Image();im.decoding='async';im.src='bg/'+k+'.jpg'});
+{const sc=readCardHash();if(sc)openCard(sc);else{let seen=null;try{seen=localStorage.getItem('drillo-intro')}catch(e){}if(!CARD&&!seen)openIntro()}}
+addEventListener('hashchange',()=>{const sc=readCardHash();if(sc)openCard(sc)});
+}
+</script>
+</body>
+</html>

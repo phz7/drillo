@@ -1,0 +1,9 @@
+# drillo.pro — wersje
+
+## 0.01 — pierwsza publikacja na drillo.pro
+- Trening: generator sesji (solo / 1 na 1 / 3 graczy, poziom, cel, czas), 4 fazy, 51 ćwiczeń z diagramami, blokada i losowanie, timer na korcie, udostępnianie planu.
+- Mecz: pytania przedmeczowe, plan meczowy oparty na literaturze, wynik i czas na górze, Coach na przerwie, zakończ set / mecz.
+- Po treningu: dziennik, regeneracja, uwagi trenera, kolejny trening z najsłabszego elementu.
+- Profil: wywiad początkowy, karta zawodnika z OVR, przyrostami statystyk, zdjęciem i efektem holograficznym; udostępnianie jako obraz lub link.
+- Zasady tenisa (ITF), motywy RG / WIM / AO / USO, PL/EN, „Wyzeruj wszystko” (przytrzymanie 5 s).
+- Własna domena: favicon, ikona na ekran główny (manifest), podgląd linku (og.jpg), cache teł.
