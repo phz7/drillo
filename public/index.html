@@ -222,6 +222,8 @@ input.ta{height:46px}
 .pop .hint{font-weight:500;font-size:12px;margin:6px 0 0}
 .sbset{margin-left:auto;min-height:26px;padding:0 9px;border-radius:8px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-size:12px;font-weight:800}.sbset:disabled{opacity:.35}
 .sbm{width:100%}
+.savec{width:min(300px,78vw)}.motb{width:min(300px,78vw);justify-content:center}
+body,body *{touch-action:manipulation}.pcard,.pcard *{touch-action:none}
 .foot{margin-top:auto;position:relative;z-index:26;text-align:center;font-size:12px;color:rgba(255,255,255,.7);padding:4px 16px calc(10px + env(safe-area-inset-bottom))}
 .modal .btn{border-color:var(--line);background:var(--card);color:var(--ink)}
 .modal .btn.pri{background:var(--ink);color:var(--card);border-color:var(--ink)}
@@ -407,6 +409,8 @@ const I={
  post:'<rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/>',
  book:'<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>',
  flame:'<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
+ down:'<path d="M12 15V3"/><path d="m7 10 5 5 5-5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>',
+ phone:'<rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/>',
  gear:'<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>'
 };
 const ic=(n)=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
@@ -1052,7 +1056,7 @@ $('postView').addEventListener('input',e=>{const k=e.target.dataset.pt;if(k){PO.
 
 /* ===== PLAYER CARD + INTRO ===== */
 const CS={
-pl:{you:'Twój profil',tapCard:'Dotknij, aby zobaczyć kartę zawodnika',noName:'Zawodnik',photo:'Zdjęcie',interview:'Wywiad',shareImg:'Udostępnij obraz',copyLink:'Kopiuj link',close:'Zamknij',
+pl:{you:'Twój profil',tapCard:'Dotknij, aby zobaczyć kartę zawodnika',noName:'Zawodnik',photo:'Zdjęcie',interview:'Wywiad',shareImg:'Udostępnij obraz',savePhoto:'Zapisz jako zdjęcie',wait:'Chwila, przygotowuję obraz…',saved:'Obraz zapisany',motion:'Włącz reakcję na ruch telefonu',motionOn:'Przechyl telefon – karta się mieni',motionNo:'Brak zgody na czujnik ruchu',copyLink:'Kopiuj link',close:'Zamknij',
  statsNote:'Statystyki: twoja samoocena z wywiadu + nauka z treningów i meczów.',imgHint:'Przytrzymaj obraz, aby go zapisać lub udostępnić.',copyImg:'Kopiuj obraz',shareNow:'Udostępnij',saveImg:'Zapisz',imgCopied:'Obraz skopiowany',imgFail:'Nie udało się skopiować – przytrzymaj obraz',linkCopied:'Link do karty skopiowany',
  shared:'Udostępniona karta zawodnika',makeOwn:'Stwórz własną kartę',photoErr:'Nie udało się zapisać zdjęcia',
  st:['SER','FOR','BEK','WOL','RUC','PSY'],stL:['Serwis','Forhend','Bekhend','Wolej','Ruch','Psychika'],hand:{R:'P',L:'L'},rec:'W {w} · P {l}',
@@ -1060,7 +1064,7 @@ pl:{you:'Twój profil',tapCard:'Dotknij, aby zobaczyć kartę zawodnika',noName:
  name:'Jak się nazywasz?',namePh:'Imię lub ksywka',handQ:'Którą ręką grasz?',handO:[['R','Prawą'],['L','Lewą']],lvlQ:'Twój poziom',yrsQ:'Od ilu lat grasz?',yrsO:[['0','Poniżej roku'],['1','1–3 lata'],['3','3–10 lat'],['10','Ponad 10 lat']],
  styleQ:'Twój styl gry',styleO:[['atk','Atak z głębi'],['def','Obrona i regularność'],['sv','Serwis i wolej'],['all','Wszechstronny']],weaponQ:'Twoja najmocniejsza broń',pressQ:'Co psuje ci się pod presją?',
  rateQ:'Oceń się (1–10)',save:'Zapisz profil',later:'Później'},
-en:{you:'Your profile',tapCard:'Tap to see your player card',noName:'Player',photo:'Photo',interview:'Interview',shareImg:'Share image',copyLink:'Copy link',close:'Close',
+en:{you:'Your profile',tapCard:'Tap to see your player card',noName:'Player',photo:'Photo',interview:'Interview',shareImg:'Share image',savePhoto:'Save as photo',wait:'One moment, preparing the image…',saved:'Image saved',motion:'Turn on phone-motion effect',motionOn:'Tilt your phone — the card shimmers',motionNo:'Motion sensor not allowed',copyLink:'Copy link',close:'Close',
  statsNote:'Stats: your interview self-rating + what the app learns from practice and matches.',imgHint:'Press and hold the image to save or share it.',copyImg:'Copy image',shareNow:'Share',saveImg:'Save',imgCopied:'Image copied',imgFail:"Couldn't copy — press and hold the image",linkCopied:'Card link copied',
  shared:'Shared player card',makeOwn:'Create your own card',photoErr:"Couldn't save the photo",
  st:['SRV','FH','BH','VOL','MOV','MEN'],stL:['Serve','Forehand','Backhand','Volley','Movement','Mental'],hand:{R:'R',L:'L'},rec:'W {w} · L {l}',
@@ -1088,8 +1092,8 @@ $('profBar').onclick=()=>openCard();
 let sharedCard=null;
 function openCard(shared){sharedCard=shared||null;const c=CT(),d=shared||cardData();
   $('cardIn').innerHTML=`<button class="ib sx" data-c="close" aria-label="${c.close}">${ic('x')}</button>${shared?`<p class="shl">${c.shared}</p>`:''}${cardHTML(d,shared?null:PHOTO)}
-  ${shared?`<button class="cta" data-c="own">${c.makeOwn}</button>`:`<p class="cnote2">${c.statsNote}</p><div class="cbtns"><label class="btn"><input type="file" accept="image/*" id="photoIn" hidden>${ic('user')}${c.photo}</label><button class="btn" data-c="intro">${ic('list')}${c.interview}</button><button class="btn" data-c="img">${ic('share')}${c.shareImg}</button><button class="btn" data-c="link">${ic('link')}${c.copyLink}</button></div><div id="cardImgW"></div>`}`;
-  $('cardSheet').classList.add('open');document.body.style.overflow='hidden';bindCardFX();
+  ${shared?`<button class="cta" data-c="own">${c.makeOwn}</button>`:`<p class="cnote2">${c.statsNote}</p><div class="cbtns"><label class="btn"><input type="file" accept="image/*" id="photoIn" hidden>${ic('user')}${c.photo}</label><button class="btn" data-c="intro">${ic('list')}${c.interview}</button><button class="btn" data-c="link">${ic('link')}${c.copyLink}</button></div><button class="cta savec" data-c="save">${ic('down')}${c.savePhoto}</button>${needMotion()?`<button class="btn motb" data-c="motion">${ic('phone')}${c.motion}</button>`:''}`}`;
+  $('cardSheet').classList.add('open');document.body.style.overflow='hidden';bindCardFX();if(!shared)prepImage();
   const pi=$('photoIn');if(pi)pi.onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const M=720,sc=Math.min(1,M/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.round(im.width*sc);cv.height=Math.round(im.height*sc);const g=cv.getContext('2d');g.drawImage(im,0,0,cv.width,cv.height);const u=cv.toDataURL('image/jpeg',.82);try{localStorage.setItem('drillo-photo',u);PHOTO=u}catch(err){PHOTO=u;toast(c.photoErr)}openCard();renderProfBar()};im.src=rd.result};rd.readAsDataURL(f)}}
 function closeSheet(id){$(id).classList.remove('open');if(!document.querySelector('.sheet.open'))document.body.style.overflow=''}
 const hexE=s=>Array.from(new TextEncoder().encode(s)).map(b=>b.toString(16).padStart(2,'0')).join('');
@@ -1110,6 +1114,10 @@ function cardHTML(d,photo){const c=CT(),th=SLAMS.includes(d.t)?d.t:st.slam;retur
   <div class="pc-foot tn">${fill2(c.rec,{w:d.w,l:d.l})} · drillo.pro</div></div></div><svg class="pc-hair" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="50,0 100,6 100,88 50,100 0,88 0,6"/></svg></div></div>`}
 const statsNow=()=>cardStats().s;
 function recordDelta(before){if(!before)return;const d=statsNow().map((v,i)=>v-before[i]);if(d.some(x=>x))sv('drillo-delta',{d,ts:Date.now()})}
+let cardBlob=null,prepN=0;
+async function prepImage(){const n=++prepN;cardBlob=null;try{const r=await cardImage();if(n===prepN)cardBlob=r.blob}catch(e){}}
+let motionOK=false;try{motionOK=sessionStorage.getItem('drillo-motion')==='1'}catch(_){}
+const needMotion=()=>!motionOK&&window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function';
 let cardRAF=null,cardOri=null;
 function bindCardFX(){const el=$('pcard');if(!el)return;let lastIn=-1e9,cx=.5,cy=.4,tx=.5,ty=.4;
   const apply=()=>{const s=el.parentElement.style;s.setProperty('--mx',(cx*100).toFixed(1)+'%');s.setProperty('--my',(cy*100).toFixed(1)+'%');s.setProperty('--hx',(cx*100).toFixed(1)+'%');s.setProperty('--hy',(cy*100).toFixed(1)+'%');s.setProperty('--rx',((.5-cy)*16).toFixed(2)+'deg');s.setProperty('--ry',((cx-.5)*20).toFixed(2)+'deg')};
@@ -1118,7 +1126,6 @@ function bindCardFX(){const el=$('pcard');if(!el)return;let lastIn=-1e9,cx=.5,cy
   if(cardOri)removeEventListener('deviceorientation',cardOri);
   cardOri=e=>{if(e.gamma==null)return;lastIn=performance.now();tx=cl(.5+e.gamma/40);ty=cl(.5+((e.beta||45)-45)/40)};
   addEventListener('deviceorientation',cardOri);
-  el.addEventListener('pointerdown',()=>{try{if(window.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission)DeviceOrientationEvent.requestPermission().catch(()=>{})}catch(_){}});
   cancelAnimationFrame(cardRAF);apply();if(RM)return;let t0=null;
   const loop=t=>{if(!el.isConnected||!$('cardSheet').classList.contains('open')){removeEventListener('deviceorientation',cardOri);cardRAF=null;return}
     const idle=t-lastIn>1600;if(idle){if(t0===null)t0=t;const a=(t-t0)/2600;tx=.5+Math.sin(a)*.3;ty=.42+Math.sin(a*.77)*.22}else t0=null;
@@ -1156,9 +1163,10 @@ $('cardSheet').addEventListener('click',async e=>{const c=CT();if(e.target===$('
   else if(k==='own'){closeSheet('cardSheet');try{history.replaceState(null,'',location.href.split('#')[0])}catch(_){}if(!CARD)openIntro();else openCard()}
   else if(k==='intro'){closeSheet('cardSheet');openIntro()}
   else if(k==='link'){copy(cardLink(),c.linkCopied)}
-  else if(k==='img'){let r;try{r=await cardImage()}catch(err){toast(c.imgFail);return}window._cardBlob=r.blob;$('cardImgW').innerHTML=`<img class="cimg" src="${r.url}" alt=""><p class="cnote2">${c.imgHint}</p><div class="cbtns"><button class="btn" data-c="shimg">${ic('share')}${c.shareNow}</button><a class="btn" href="${r.url}" download="drillo-karta.png">${ic('copy')}${c.saveImg}</a><button class="btn" data-c="cpimg">${ic('copy')}${c.copyImg}</button></div>`;$('cardImgW').scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})}
-  else if(k==='shimg'){try{const f=new File([window._cardBlob],'drillo-karta.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'drillo.pro'})}else toast(c.imgFail)}catch(err){if(err&&err.name!=='AbortError')toast(c.imgFail)}}
-  else if(k==='cpimg'){try{await navigator.clipboard.write([new ClipboardItem({'image/png':window._cardBlob})]);toast(c.imgCopied)}catch(err){toast(c.imgFail)}}});
+  else if(k==='save'){const b=cardBlob;if(!b){toast(c.wait);prepImage();return}const f=new File([b],'drillo-karta.png',{type:'image/png'});
+    try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(err){if(err&&err.name==='AbortError')return}
+    const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='drillo-karta.png';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);toast(c.saved)}
+  else if(k==='motion'){try{const r=await DeviceOrientationEvent.requestPermission();if(r==='granted'){motionOK=true;try{sessionStorage.setItem('drillo-motion','1')}catch(_){}b.remove();toast(c.motionOn)}else toast(c.motionNo)}catch(err){toast(c.motionNo)}}});
 /* intro interview */
 let IF=null;
 function openIntro(){const C=CARD||{};IF={name:C.name||'',hand:C.hand||'R',lvl:C.lvl||st.lv||'i',yrs:C.yrs||null,style:C.style||null,weapon:C.weapon||null,press:C.press||null,r:Object.assign({srv:5,fh:5,bh:5,vol:5,mov:5,men:5},C.r||{})};renderIntro();$('introSheet').classList.add('open');document.body.style.overflow='hidden'}

@@ -1,5 +1,10 @@
 # drillo.pro — wersje
 
+## 0.01 · poprawka 2
+- Karta zawodnika: „Zapisz jako zdjęcie” otwiera systemowe menu udostępniania (na iPhonie „Zapisz obraz” → Zdjęcia); na komputerze pobiera plik PNG. Obraz przygotowuje się w tle po otwarciu karty.
+- Przycisk „Włącz reakcję na ruch telefonu” (iPhone wymaga zgody) – karta mieni się przy przechylaniu telefonu.
+- Wyłączone przybliżanie podwójnym dotknięciem na przyciskach i w całej aplikacji.
+
 ## 0.01 · poprawka 1
 - Dół ekranu: przyciemnienie z rozmyciem sięga pod samą krawędź (także pod pasek przeglądarki i strefę gestów iPhone’a), bez odsłoniętego pasa.
 - Obsługa wycięć ekranu (safe area): górna belka i timer nie wchodzą pod notch ani pasek domowy.
