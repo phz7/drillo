@@ -1,5 +1,11 @@
 # drillo.pro — wersje
 
+## 0.01 · karta – ruch i refleks
+- Wejście karty: start mocno pomniejszony, obrócony i rozmyty, długie wyhamowanie bez dobicia; odbicie światła po wylądowaniu.
+- Palcem (lub myszą) przechylasz kartę w 3D; satynowy refleks wynika z położenia karty względem światła, a nie z pozycji palca. Większy, miększy refleks.
+- Dodawanie zdjęcia: ikona galerii, wybór tylko obrazów.
+- Przyciski pod kartą niżej; pełne nazwy statystyk (Serwis, Forhend…), większe liczby; to samo na obrazie do wysłania.
+
 ## 0.01 · karta i zasady
 - Karta zawodnika: wjazd z obrotem, lekkim rozmyciem i pomniejszeniem, ostre odbicie światła po ustawieniu się przodem, ciągły delikatny ruch 3D; przyrosty (+2) pojawiają się od razu.
 - Ekran karty bez przewijania; sterowanie blaskiem palcem wyłączone. Na dole w jednym rzędzie: ikona zdjęcia, „Kopiuj link”, „Wyślij kartę” (menu udostępniania: wysłanie lub zapis do zdjęć).
