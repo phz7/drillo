@@ -177,7 +177,8 @@ button:focus-visible{outline:3px solid #111;outline-offset:2px;box-shadow:0 0 0 
 .cnote2{margin:0;font-size:13px;opacity:.85;text-align:center;max-width:340px}
 .cbtns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.cbtns .btn{cursor:pointer}
 .cimg{width:min(300px,78vw);border-radius:12px}
-.pcwrap{perspective:1000px;filter:drop-shadow(0 30px 40px rgba(0,0,0,.55))}
+.pcwrap{perspective:1000px;filter:drop-shadow(0 30px 40px rgba(0,0,0,.55));animation:cardIn 1s cubic-bezier(.18,.9,.22,1) both}
+@keyframes cardIn{0%{transform:perspective(1000px) rotateY(-42deg) rotateX(10deg) scale(.8);filter:blur(7px) drop-shadow(0 30px 40px rgba(0,0,0,.55));opacity:.5}55%{transform:perspective(1000px) rotateY(7deg) rotateX(-2deg) scale(1.03);filter:blur(0) drop-shadow(0 30px 40px rgba(0,0,0,.55));opacity:1}100%{transform:none;filter:drop-shadow(0 30px 40px rgba(0,0,0,.55))}}
 .pcard{position:relative;width:min(300px,78vw);aspect-ratio:300/430;clip-path:polygon(50% 0,100% 6%,100% 88%,50% 100%,0 88%,0 6%);transform:rotateX(var(--rx)) rotateY(var(--ry));touch-action:none;color:#fff}
 .pcard[data-t=rg]{--cf:linear-gradient(160deg,#F6A07A,#C85A32 45%,#8E3418 75%,#F2B394);--ct:rgba(200,90,50,.38);--ca:#E8794B}
 .pcard[data-t=wim]{--cf:linear-gradient(160deg,#A57BCB,#542E71 45%,#2E6F40 75%,#C2A6DD);--ct:rgba(46,111,64,.38);--ca:#9B6BC4}
@@ -250,6 +251,17 @@ div.cd:not(#cd){font-size:18px}
 .nwt{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);font-weight:700}.ntag{background:var(--tint);color:var(--pt);padding:3px 8px;border-radius:999px}.nnew{margin-left:auto;background:#FF5A5F;color:#fff;padding:2px 7px;border-radius:999px;font-size:11px}
 .nw h4{margin:0;font-size:16px;line-height:1.25}.nw p{margin:0;font-size:14px;line-height:1.5}.nw a{font-size:13px;font-weight:700;color:var(--pt);text-decoration:none}
 @media(max-width:440px){.ver{display:none}.slam{min-width:33px;padding:0 5px;font-size:11.5px}.gear{width:40px;height:40px}.tr{gap:5px}}
+.pc-sweep{position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.9) 49%,rgba(255,255,255,.35) 53%,transparent 62%);background-size:300% 100%;background-position:120% 0;mix-blend-mode:overlay;animation:sweep .9s .55s cubic-bezier(.4,0,.2,1) both}
+@keyframes sweep{0%{background-position:120% 0;opacity:1}100%{background-position:-20% 0;opacity:0}}
+#cardSheet{overflow:hidden;overscroll-behavior:none;touch-action:none;display:none;align-items:center;justify-content:center}#cardSheet.open{display:flex}
+#cardSheet .in.cardin{padding-top:0;margin:0;width:100%}
+#cardSheet .pcard,#cardSheet .pc-hair{width:min(300px,78vw,calc((100dvh - 190px) * .6977))}
+.cbar{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:nowrap;max-width:100%}.cbar .btn{white-space:nowrap;padding:0 14px}.cbar .btn.pri{background:var(--hi);color:var(--hink);border-color:var(--hi)}
+.cph{flex:none;background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.35);color:#fff;cursor:pointer}
+.cardin .sx{position:fixed;top:max(12px,env(safe-area-inset-top));right:12px}
+.rq summary{justify-content:space-between;gap:10px}.rq summary span{flex:1}
+.rbm{flex:none;width:36px;height:36px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:var(--muted);display:grid;place-items:center}.rbm .ic{width:17px;height:17px}.rbm.on{color:var(--pi);background:var(--p);border-color:var(--p)}.rbm.on .ic{fill:currentColor}
+.rsaved h3{display:flex;align-items:center;gap:6px}
 .foot{margin-top:auto;position:relative;z-index:26;text-align:center;font-size:12px;color:rgba(255,255,255,.7);padding:4px 16px calc(10px + env(safe-area-inset-bottom))}
 .modal .btn{border-color:var(--line);background:var(--card);color:var(--ink)}
 .modal .btn.pri{background:var(--ink);color:var(--card);border-color:var(--ink)}
@@ -336,12 +348,12 @@ div.cd:not(#cd){font-size:18px}
 <body>
 <div class="bgimg" aria-hidden="true"></div><div class="topfade" aria-hidden="true"></div><div class="bgfade" aria-hidden="true"></div>
 <header class="top" id="hdr"><div class="wrap">
-  <div class="mark" aria-label="drillo.pro"><span class="w1">drillo</span><svg viewBox="0 0 24 24" aria-hidden="true"><defs><mask id="seam"><rect width="24" height="24" fill="#fff"/><path d="M4 4.6c4.2 3.6 4.2 11.2 0 14.8M20 4.6c-4.2 3.6-4.2 11.2 0 14.8" fill="none" stroke="#000" stroke-width="2.1" stroke-linecap="round"/></mask></defs><circle cx="12" cy="12" r="11.5" fill="#DDEE3A" mask="url(#seam)"/></svg><span>pro</span><em class="ver">v0.01</em></div>
+  <div class="mark" id="logoHome" role="link" tabindex="0" aria-label="drillo.pro"><span class="w1">drillo</span><svg viewBox="0 0 24 24" aria-hidden="true"><defs><mask id="seam"><rect width="24" height="24" fill="#fff"/><path d="M4 4.6c4.2 3.6 4.2 11.2 0 14.8M20 4.6c-4.2 3.6-4.2 11.2 0 14.8" fill="none" stroke="#000" stroke-width="2.1" stroke-linecap="round"/></mask></defs><circle cx="12" cy="12" r="11.5" fill="#DDEE3A" mask="url(#seam)"/></svg><span>pro</span><em class="ver">v0.01</em></div>
   <div class="tr"><button class="gear newsb" id="newsBtn"></button>
     <div class="slams" role="group" id="slams"></div>
     <div class="setw">
       <button class="gear" id="gear" aria-haspopup="true" aria-expanded="false"></button>
-      <div class="pop" id="pop" hidden><h3 data-t="settings"></h3><div class="lab" data-t="lang"></div><div class="opts" id="o-lang"></div><div class="lab" data-t="cards" style="margin-top:12px"></div><div class="opts" id="o-cards"></div><div class="lab" data-t="corners" style="margin-top:12px"></div><div class="opts" id="o-corners"></div><div class="lab" data-t="profH" style="margin-top:12px"></div><button class="btn wide holdb" id="resetProf"></button><p class="lab hint" id="resetHint"></p></div>
+      <div class="pop" id="pop" hidden><h3 data-t="settings"></h3><div class="lab" data-t="lang"></div><div class="opts" id="o-lang"></div><div class="lab" data-t="cards" style="margin-top:12px"></div><div class="opts" id="o-cards"></div><div class="lab" data-t="corners" style="margin-top:12px"></div><div class="opts" id="o-corners"></div><div class="lab" style="margin-top:12px" id="ivLab"></div><button class="btn wide" id="ivBtn"></button><div class="lab" data-t="profH" style="margin-top:12px"></div><button class="btn wide holdb" id="resetProf"></button><p class="lab hint" id="resetHint"></p></div>
     </div>
   </div>
 </div></header>
@@ -439,6 +451,8 @@ const I={
  down:'<path d="M12 15V3"/><path d="m7 10 5 5 5-5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>',
  phone:'<rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/>',
  news:'<path d="M15 18h-5M18 14h-8"/><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0v-9a2 2 0 0 1 2-2h2"/><rect width="8" height="4" x="10" y="6" rx="1"/>',
+ bmark:'<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>',
+ camera:'<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/>',
  gear:'<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>'
 };
 const ic=(n)=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
@@ -675,7 +689,7 @@ function renderCfg(){
   pills($('o-lv'),Object.entries(t.lv),k=>st.lv===k,k=>{st.lv=k;save();renderCfg()});
   pills($('o-foc'),Object.entries(t.fo),k=>st.foc.includes(k),k=>{const f=st.foc;if(f.includes(k)){if(f.length>1)f.splice(f.indexOf(k),1)}else{if(f.length>=2)f.shift();f.push(k)}save();renderCfg()});
   pills($('o-dur'),DURS.map(d=>[d,`<span class="tn">${d} min</span>`]),k=>st.dur==k,k=>{st.dur=+k;save();renderCfg()});
-  paintCopy();$('resetProf').innerHTML=`<i class="hold"></i><span>${t.reset}</span>`;$('resetHint').textContent=t.resetSure;renderModes();$('focHint').textContent=st.foc.length===2?t.picked:t.pick;
+  paintCopy();$('resetProf').innerHTML=`<i class="hold"></i><span>${t.reset}</span>`;$('resetHint').textContent=t.resetSure;$('ivLab').textContent=st.lang==='pl'?'Profil zawodnika':'Player profile';$('ivBtn').innerHTML=`${ic('list')}<span>${st.lang==='pl'?'Wywiad – edytuj':'Edit interview'}</span>`;renderModes();$('focHint').textContent=st.foc.length===2?t.picked:t.pick;
   $('gen').innerHTML=`${ic('zap')}${t.gen}`;
 }
 $('slams').onclick=e=>{const b=e.target.closest('.slam');if(!b)return;st.slam=b.dataset.k;save();renderCfg();if(st.gen)renderSession();writeHash()};
@@ -1085,7 +1099,7 @@ $('postView').addEventListener('input',e=>{const k=e.target.dataset.pt;if(k){PO.
 
 /* ===== PLAYER CARD + INTRO ===== */
 const CS={
-pl:{you:'Twój profil',tapCard:'Dotknij, aby zobaczyć kartę zawodnika',noName:'Zawodnik',photo:'Zdjęcie',interview:'Wywiad',shareImg:'Udostępnij obraz',savePhoto:'Zapisz jako zdjęcie',wait:'Chwila, przygotowuję obraz…',saved:'Obraz zapisany',motion:'Włącz reakcję na ruch telefonu',motionOn:'Przechyl telefon – karta się mieni',motionNo:'Brak zgody na czujnik ruchu',copyLink:'Kopiuj link',close:'Zamknij',
+pl:{you:'Twój profil',tapCard:'Dotknij, aby zobaczyć kartę zawodnika',noName:'Zawodnik',photo:'Zdjęcie',interview:'Wywiad',shareImg:'Udostępnij obraz',savePhoto:'Zapisz jako zdjęcie',sendCard:'Wyślij kartę',wait:'Chwila, przygotowuję obraz…',saved:'Obraz zapisany',motion:'Włącz reakcję na ruch telefonu',motionOn:'Przechyl telefon – karta się mieni',motionNo:'Brak zgody na czujnik ruchu',copyLink:'Kopiuj link',close:'Zamknij',
  statsNote:'Statystyki: twoja samoocena z wywiadu + nauka z treningów i meczów.',imgHint:'Przytrzymaj obraz, aby go zapisać lub udostępnić.',copyImg:'Kopiuj obraz',shareNow:'Udostępnij',saveImg:'Zapisz',imgCopied:'Obraz skopiowany',imgFail:'Nie udało się skopiować – przytrzymaj obraz',linkCopied:'Link do karty skopiowany',
  shared:'Udostępniona karta zawodnika',makeOwn:'Stwórz własną kartę',photoErr:'Nie udało się zapisać zdjęcia',
  st:['SER','FOR','BEK','WOL','RUC','PSY'],stL:['Serwis','Forhend','Bekhend','Wolej','Ruch','Psychika'],hand:{R:'P',L:'L'},rec:'W {w} · P {l}',
@@ -1093,7 +1107,7 @@ pl:{you:'Twój profil',tapCard:'Dotknij, aby zobaczyć kartę zawodnika',noName:
  name:'Jak się nazywasz?',namePh:'Imię lub ksywka',handQ:'Którą ręką grasz?',handO:[['R','Prawą'],['L','Lewą']],lvlQ:'Twój poziom',yrsQ:'Od ilu lat grasz?',yrsO:[['0','Poniżej roku'],['1','1–3 lata'],['3','3–10 lat'],['10','Ponad 10 lat']],
  styleQ:'Twój styl gry',styleO:[['atk','Atak z głębi'],['def','Obrona i regularność'],['sv','Serwis i wolej'],['all','Wszechstronny']],weaponQ:'Twoja najmocniejsza broń',pressQ:'Co psuje ci się pod presją?',
  rateQ:'Oceń się (1–10)',save:'Zapisz profil',later:'Później'},
-en:{you:'Your profile',tapCard:'Tap to see your player card',noName:'Player',photo:'Photo',interview:'Interview',shareImg:'Share image',savePhoto:'Save as photo',wait:'One moment, preparing the image…',saved:'Image saved',motion:'Turn on phone-motion effect',motionOn:'Tilt your phone — the card shimmers',motionNo:'Motion sensor not allowed',copyLink:'Copy link',close:'Close',
+en:{you:'Your profile',tapCard:'Tap to see your player card',noName:'Player',photo:'Photo',interview:'Interview',shareImg:'Share image',savePhoto:'Save as photo',sendCard:'Send card',wait:'One moment, preparing the image…',saved:'Image saved',motion:'Turn on phone-motion effect',motionOn:'Tilt your phone — the card shimmers',motionNo:'Motion sensor not allowed',copyLink:'Copy link',close:'Close',
  statsNote:'Stats: your interview self-rating + what the app learns from practice and matches.',imgHint:'Press and hold the image to save or share it.',copyImg:'Copy image',shareNow:'Share',saveImg:'Save',imgCopied:'Image copied',imgFail:"Couldn't copy — press and hold the image",linkCopied:'Card link copied',
  shared:'Shared player card',makeOwn:'Create your own card',photoErr:"Couldn't save the photo",
  st:['SRV','FH','BH','VOL','MOV','MEN'],stL:['Serve','Forehand','Backhand','Volley','Movement','Mental'],hand:{R:'R',L:'L'},rec:'W {w} · L {l}',
@@ -1121,7 +1135,7 @@ $('profBar').onclick=()=>openCard();
 let sharedCard=null;
 function openCard(shared){sharedCard=shared||null;const c=CT(),d=shared||cardData();
   $('cardIn').innerHTML=`<button class="ib sx" data-c="close" aria-label="${c.close}">${ic('x')}</button>${shared?`<p class="shl">${c.shared}</p>`:''}${cardHTML(d,shared?null:PHOTO)}
-  ${shared?`<button class="cta" data-c="own">${c.makeOwn}</button>`:`<p class="cnote2">${c.statsNote}</p><div class="cbtns"><label class="btn"><input type="file" accept="image/*" id="photoIn" hidden>${ic('user')}${c.photo}</label><button class="btn" data-c="intro">${ic('list')}${c.interview}</button><button class="btn" data-c="link">${ic('link')}${c.copyLink}</button></div><button class="cta savec" data-c="save">${ic('down')}${c.savePhoto}</button>${needMotion()?`<button class="btn motb" data-c="motion">${ic('phone')}${c.motion}</button>`:''}`}`;
+  ${shared?`<button class="cta" data-c="own">${c.makeOwn}</button>`:`<div class="cbar"><label class="ib cph" aria-label="${c.photo}" title="${c.photo}"><input type="file" accept="image/*" id="photoIn" hidden>${ic('camera')}</label><button class="btn" data-c="link">${ic('link')}${c.copyLink}</button><button class="btn pri" data-c="save">${ic('share')}${c.sendCard}</button></div>`}`;
   $('cardSheet').classList.add('open');document.body.style.overflow='hidden';bindCardFX();if(!shared)prepImage();
   const pi=$('photoIn');if(pi)pi.onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const M=720,sc=Math.min(1,M/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.round(im.width*sc);cv.height=Math.round(im.height*sc);const g=cv.getContext('2d');g.drawImage(im,0,0,cv.width,cv.height);const u=cv.toDataURL('image/jpeg',.82);try{localStorage.setItem('drillo-photo',u);PHOTO=u}catch(err){PHOTO=u;toast(c.photoErr)}openCard();renderProfBar()};im.src=rd.result};rd.readAsDataURL(f)}}
 function closeSheet(id){$(id).classList.remove('open');if(!document.querySelector('.sheet.open'))document.body.style.overflow=''}
@@ -1137,9 +1151,9 @@ function cardHTML(d,photo){const c=CT(),th=SLAMS.includes(d.t)?d.t:st.slam;retur
   <div class="pc-tint"></div>
   <svg class="pc-court" viewBox="0 0 100 140" preserveAspectRatio="none" aria-hidden="true"><rect x="12" y="8" width="76" height="124"/><path d="M21 8V132M79 8V132M21 40H79M21 100H79M50 40V100M6 70H94"/></svg>
   ${photo?`<div class="pc-photo" style="background-image:url(${photo})"></div>`:`<div class="pc-mono">${esc(initials(d.n||c.noName))}</div>`}
-  <div class="pc-dark"></div><div class="pc-holo"></div><div class="pc-spark"></div><div class="pc-glare"></div>
+  <div class="pc-dark"></div><div class="pc-sweep"></div><div class="pc-holo"></div><div class="pc-spark"></div><div class="pc-glare"></div>
   <div class="pc-c"><div class="pc-l t-${tier(d.o)}"><b class="tn">${d.o}</b><span>${esc(d.p)}</span><span>${c.hand[d.h]||'R'}</span></div><div class="pc-sp"></div>
-  <div class="pc-name">${esc(d.n||c.noName)}</div><div class="pc-stats">${d.s.map((v,i)=>{const dl=d.dl?d.dl[i]:0;return `<div><b class="tn">${v}</b>${dl?`<i class="dlt ${dl>0?'up':'dn'}" style="animation-delay:${.25+i*.09}s,${1.2+i*.09}s">${dl>0?'+':'−'}${Math.abs(dl)}</i>`:''}<span>${c.st[i]}</span></div>`}).join('')}</div>
+  <div class="pc-name">${esc(d.n||c.noName)}</div><div class="pc-stats">${d.s.map((v,i)=>{const dl=d.dl?d.dl[i]:0;return `<div><b class="tn">${v}</b>${dl?`<i class="dlt ${dl>0?'up':'dn'}" style="animation-delay:${.05+i*.06}s,${1+i*.09}s">${dl>0?'+':'−'}${Math.abs(dl)}</i>`:''}<span>${c.st[i]}</span></div>`}).join('')}</div>
   <div class="pc-foot tn">${fill2(c.rec,{w:d.w,l:d.l})} · drillo.pro</div></div></div><svg class="pc-hair" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="50,0 100,6 100,88 50,100 0,88 0,6"/></svg></div></div>`}
 const statsNow=()=>cardStats().s;
 function recordDelta(before){if(!before)return;const d=statsNow().map((v,i)=>v-before[i]);if(d.some(x=>x))sv('drillo-delta',{d,ts:Date.now()})}
@@ -1151,7 +1165,6 @@ let cardRAF=null,cardOri=null;
 function bindCardFX(){const el=$('pcard');if(!el)return;let lastIn=-1e9,cx=.5,cy=.4,tx=.5,ty=.4;
   const apply=()=>{const s=el.parentElement.style;s.setProperty('--mx',(cx*100).toFixed(1)+'%');s.setProperty('--my',(cy*100).toFixed(1)+'%');s.setProperty('--hx',(cx*100).toFixed(1)+'%');s.setProperty('--hy',(cy*100).toFixed(1)+'%');s.setProperty('--rx',((.5-cy)*16).toFixed(2)+'deg');s.setProperty('--ry',((cx-.5)*20).toFixed(2)+'deg')};
   const cl=v=>Math.max(0,Math.min(1,v));
-  el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();lastIn=performance.now();tx=cl((e.clientX-r.left)/r.width);ty=cl((e.clientY-r.top)/r.height)});
   if(cardOri)removeEventListener('deviceorientation',cardOri);
   cardOri=e=>{if(e.gamma==null)return;lastIn=performance.now();tx=cl(.5+e.gamma/40);ty=cl(.5+((e.beta||45)-45)/40)};
   addEventListener('deviceorientation',cardOri);
@@ -1187,6 +1200,7 @@ async function cardImage(){const c=CT(),d=cardData(),th=st.slam,TH=CTH[th],TC=TI
   g.save();shield(g,6);g.strokeStyle='rgba(255,255,255,.55)';g.lineWidth=2;g.stroke();g.restore();g.save();shield(g,1);g.strokeStyle='rgba(255,255,255,.3)';g.lineWidth=2;g.stroke();g.restore();
   return new Promise((r,rej)=>{try{cv.toBlob(b=>r({url:cv.toDataURL('image/png'),blob:b}),'image/png')}catch(e){rej(e)}})}
 
+$('cardSheet').addEventListener('touchmove',e=>{if(!e.target.closest('input'))e.preventDefault()},{passive:false});
 $('cardSheet').addEventListener('click',async e=>{const c=CT();if(e.target===$('cardSheet')){closeSheet('cardSheet');return}const b=e.target.closest('[data-c]');if(!b)return;const k=b.dataset.c;
   if(k==='close'){closeSheet('cardSheet');if(sharedCard){try{history.replaceState(null,'',location.href.split('#')[0])}catch(_){}}}
   else if(k==='own'){closeSheet('cardSheet');try{history.replaceState(null,'',location.href.split('#')[0])}catch(_){}if(!CARD)openIntro();else openCard()}
@@ -1269,8 +1283,14 @@ const RULES=[
  ['Jak wygląda kolejność serwisu w deblu?','Pary serwują na zmianę co gem, a w parze partnerzy też się zmieniają. Kolejność ustala się na początku każdego seta.','What is the serving order in doubles?','Teams alternate games, and partners alternate within the team. The order is set at the start of each set.'],
  ['Kto odbiera serwis w deblu?','Każdy gracz odbiera z jednej, stałej strony przez cały set.','Who receives in doubles?','Each player receives on the same side for the whole set.'],
  ['Czy korytarze deblowe są w grze?','Tak, w trakcie wymiany. Serwis musi jednak trafić w karo, tak jak w singlu.','Are the doubles alleys in play?','Yes, during rallies. The serve must still land in the service box, as in singles.']]]];
-function renderRules(){const c=CT();$('rulesIn').innerHTML=`<button class="ib sx" data-r="close" aria-label="${c.close}">${ic('x')}</button><h2 class="mh">${ic('book')} ${st.lang==='pl'?'Zasady tenisa':'Tennis rules'}</h2><p class="mut">${st.lang==='pl'?'Najczęstsze pytania na korcie, w skrócie. Na podstawie przepisów ITF.':'The questions that come up most on court, in short. Based on the ITF Rules of Tennis.'}</p>
-  ${RULES.map((g,gi)=>`<section class="rcat"><h3>${g[lj()]}</h3>${g[2].map(q=>`<details class="rq"><summary>${q[lj()*2]}</summary><p>${q[lj()*2+1]}</p></details>`).join('')}</section>`).join('')}`}
+let RB=ld('drillo-rb',[]);
+function renderRules(){const c=CT(),pl=st.lang==='pl',open=new Set([...document.querySelectorAll('#rulesIn details[open]')].map(d=>d.dataset.k));
+  const item=(g,gi,q,qi)=>{const k=gi+'-'+qi,on=RB.includes(k);return `<details class="rq" data-k="${k}"${open.has(k)?' open':''}><summary><span>${q[lj()*2]}</span><button class="rbm${on?' on':''}" data-rb="${k}" aria-pressed="${on}" aria-label="${pl?(on?'Usuń zakładkę':'Dodaj zakładkę'):(on?'Remove bookmark':'Bookmark')}">${ic('bmark')}</button></summary><p>${q[lj()*2+1]}</p></details>`};
+  const saved=RB.map(k=>{const[gi,qi]=k.split('-').map(Number);const g=RULES[gi];return g&&g[2][qi]?item(g,gi,g[2][qi],qi):''}).join('');
+  $('rulesIn').innerHTML=`<button class="ib sx" data-r="close" aria-label="${c.close}">${ic('x')}</button><h2 class="mh">${ic('book')} ${pl?'Zasady tenisa':'Tennis rules'}</h2><p class="mut">${pl?'Najczęstsze pytania na korcie, w skrócie. Na podstawie przepisów ITF. Zakładką oznaczysz przepis, by mieć go na górze.':'The questions that come up most on court, in short. Based on the ITF Rules of Tennis. Bookmark a rule to keep it at the top.'}</p>
+  ${saved?`<section class="rcat rsaved"><h3>${ic('bmark')} ${pl?'Zapisane':'Saved'}</h3>${saved}</section>`:''}
+  ${RULES.map((g,gi)=>`<section class="rcat"><h3>${g[lj()]}</h3>${g[2].map((q,qi)=>item(g,gi,q,qi)).join('')}</section>`).join('')}`}
+$('rulesIn').addEventListener('click',e=>{const b=e.target.closest('[data-rb]');if(!b)return;e.preventDefault();e.stopPropagation();const k=b.dataset.rb,i=RB.indexOf(k);if(i>=0)RB.splice(i,1);else RB.unshift(k);sv('drillo-rb',RB);const y=$('rulesSheet').scrollTop;renderRules();$('rulesSheet').scrollTop=y});
 $('rulesBtn').onclick=()=>{renderRules();$('rulesSheet').classList.add('open');document.body.style.overflow='hidden'};
 $('rulesSheet').addEventListener('click',e=>{if(e.target===$('rulesSheet')||e.target.closest('[data-r=close]'))closeSheet('rulesSheet')});
 $('introSheet').addEventListener('click',e=>{if(e.target===$('introSheet'))closeSheet('introSheet')});
@@ -1285,12 +1305,12 @@ const SL_DATA={
 const HS={
 pl:{hi:'Cześć',hiN:'Cześć, {n}',sub:'Co dziś robimy na korcie?',ovr:'OVR',wk:'treningi · 7 dni',rec:'bilans meczów',calT:'Kalendarz Wielkiego Szlema 2027',next:'Następny',in:'za',days:'dni',d:'d',h:'godz.',m:'min',live:'Trwa · dzień {d} z {n}',done:'Zakończony',champ:'Obrońcy tytułu',setTheme:'Ustaw motyw',themeSet:'Motyw {s} ustawiony',
  chT:'Wyzwanie tygodnia',chDone:'Zrobione!',chMark:'Oznacz jako zrobione',chStreak:'Seria: {n} tyg. z rzędu',chInfo:'Ukończone wyzwanie podnosi statystykę na twojej karcie.',chNew:'Nowe wyzwanie w poniedziałek',
- qT:'Quiz dnia',qOk:'Dobrze!',qBad:'Niestety nie.',qStreak:'Seria trafień: {n} dni',qNext:'Nowe pytanie jutro',
+ qT:'Quiz dnia',qOk:'Dobrze!',qBad:'Niestety nie.',qStreak:'Liczba trafień: {n}',qNext:'Nowe pytanie jutro',
  nT:'Aktualności',nSub:'Stan na 1 grudnia 2026 · odświeżane z każdą wersją aplikacji',nNew:'Nowe',src:'Źródło',
  tags:{rules:'Przepisy',tour:'Turnieje',rank:'Ranking',pro:'Z zawodowców'},go:{train:'Generuj trening',match:'Mecz',post:'Po treningu'}},
 en:{hi:'Hi',hiN:'Hi, {n}',sub:"What's on court today?",ovr:'OVR',wk:'sessions · 7 days',rec:'match record',calT:'2027 Grand Slam calendar',next:'Next up',in:'in',days:'days',d:'d',h:'h',m:'min',live:'Live · day {d} of {n}',done:'Finished',champ:'Defending champions',setTheme:'Use this theme',themeSet:'{s} theme on',
  chT:'Challenge of the week',chDone:'Done!',chMark:'Mark as done',chStreak:'Streak: {n} weeks in a row',chInfo:'A completed challenge raises a stat on your card.',chNew:'New challenge on Monday',
- qT:'Quiz of the day',qOk:'Correct!',qBad:'Not quite.',qStreak:'Correct streak: {n} days',qNext:'New question tomorrow',
+ qT:'Quiz of the day',qOk:'Correct!',qBad:'Not quite.',qStreak:'Correct answers: {n}',qNext:'New question tomorrow',
  nT:'News',nSub:'As of 1 December 2026 · refreshed with every app version',nNew:'New',src:'Source',
  tags:{rules:'Rules',tour:'Tournaments',rank:'Rankings',pro:'From the pros'},go:{train:'Generate session',match:'Match',post:'After practice'}}};
 const HT=()=>HS[st.lang];
@@ -1340,7 +1360,7 @@ const unseen=()=>NEWS.filter(n=>!HM.seen.includes(n.id)).length;
 function slamState(k){const D=SL_DATA[k],s=new Date(D.s+'T00:00:00'),e=new Date(D.e+'T23:59:59'),now=new Date();if(now>e)return{st:'done'};if(now>=s)return{st:'live',d:Math.floor((now-s)/864e5)+1,n:Math.round((e-s)/864e5)+1};return{st:'soon',ms:s-now,days:Math.ceil((s-now)/864e5)}}
 const fmtD=iso=>new Date(iso+'T12:00:00').toLocaleDateString(st.lang==='pl'?'pl-PL':'en-GB',{day:'numeric',month:'short'});
 function chStreak(){let n=0,w=weekId();if(!HM.ch[w]){const p=new Date();p.setDate(p.getDate()-7);w=weekId(p)}let t=new Date();if(!HM.ch[weekId()])t.setDate(t.getDate()-7);while(HM.ch[weekId(t)]){n++;t.setDate(t.getDate()-7)}return n}
-function qStreak(){let n=0,d=dayNo();if(HM.q[d]===undefined)d--;while(HM.q[d]&&HM.q[d].ok){n++;d--}return n}
+function qStreak(){return Object.values(HM.q).filter(x=>x&&x.ok).length}
 let homeTick=null;
 function renderHome(){const h=HT(),t=T(),el=$('homeView'),d=cardData(),now=Date.now();
   const wk=JR.filter(e=>now-e.ts<7*864e5).length;
@@ -1368,6 +1388,8 @@ function renderHome(){const h=HT(),t=T(),el=$('homeView'),d=cardData(),now=Date.
   const newIds=NEWS.map(n=>n.id).filter(id=>!HM.seen.includes(id));if(newIds.length){setTimeout(()=>{HM.seen.push(...newIds);saveH();renderNewsBtn()},4000)}
 }
 function renderNewsBtn(){const b=$('newsBtn');b.innerHTML=ic('news')+(unseen()?'<i class="ndot"></i>':'');b.setAttribute('aria-label',HT().nT);b.setAttribute('aria-pressed',st.mode==='home')}
+$('ivBtn').onclick=()=>{$('pop').hidden=true;$('gear').setAttribute('aria-expanded','false');openIntro()};
+$('logoHome').onclick=()=>{setMode('home');scrollTo({top:0,behavior:RM?'auto':'smooth'})};$('logoHome').onkeydown=e=>{if(e.key==='Enter')$('logoHome').click()};
 $('newsBtn').onclick=()=>{setMode('home');scrollTo({top:0,behavior:RM?'auto':'smooth'})};
 $('homeView').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(!b)return;const k=b.dataset.h,h=HT();
   if(k==='go'){setMode(b.dataset.m);scrollTo({top:0})}

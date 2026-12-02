@@ -1,5 +1,12 @@
 # drillo.pro — wersje
 
+## 0.01 · karta i zasady
+- Karta zawodnika: wjazd z obrotem, lekkim rozmyciem i pomniejszeniem, ostre odbicie światła po ustawieniu się przodem, ciągły delikatny ruch 3D; przyrosty (+2) pojawiają się od razu.
+- Ekran karty bez przewijania; sterowanie blaskiem palcem wyłączone. Na dole w jednym rzędzie: ikona zdjęcia, „Kopiuj link”, „Wyślij kartę” (menu udostępniania: wysłanie lub zapis do zdjęć).
+- Z karty usunięte „Wywiad” i włączanie czujnika ruchu; wywiad dostępny w ustawieniach.
+- Zasady tenisa: zakładki przy przepisach i sekcja „Zapisane” na górze.
+- Logo drillo.pro wraca na stronę startową. Quiz: „Liczba trafień” zamiast serii.
+
 ## 0.01 · strona startowa
 - Nowa strona startowa (ikona aktualności w górnej belce, czerwona kropka przy nowych wpisach): powitanie z OVR, treningami z 7 dni i bilansem meczów, szybkie przejście do trybów.
 - Kalendarz Wielkiego Szlema 2027 (AO, RG, WIM, USO): odliczanie do najbliższego turnieju na żywo, terminy, miasto, nawierzchnia, obrońcy tytułu, przełączenie motywu jednym dotknięciem.
