@@ -1,5 +1,10 @@
 # drillo.pro — wersje
 
+## 0.01 · karta – stopka i zapis
+- „drillo.pro” przy dolnym czubku karty, mniejsze i cieńsze; bilans W · P wyżej.
+- Przycisk OVR w górnej belce: sam wynik na srebrnej (lub złotej) plakietce, bez zdjęcia.
+- Zapisany obraz karty: jeden cienki obrys jak na ekranie, bez refleksu, z ukośnymi paseczkami i kropeczkami.
+
 ## 0.01 · karta – kolory i jakość
 - Odbicie światła rusza niemal od razu, gdy karta leci do przodu.
 - Ostrzejsze zdjęcie: karta nie jest już renderowana w niskiej rozdzielczości podczas animacji; nowe zdjęcia zapisują się w wyższej jakości (do 1200 px).
