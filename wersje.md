@@ -1,5 +1,12 @@
 # drillo.pro — wersje
 
+## 0.01 · karta – szlif
+- Odbicie światła przechodzi wcześniej, już podczas lotu karty do przodu.
+- Włosowaty obrys jest częścią karty i nie odkleja się przy ruchu.
+- Zdjęcie sięga górnej krawędzi karty na całą szerokość, zanika tylko ku dołowi (także na obrazie do wysłania).
+- Gładkie krawędzie karty przy obrocie 3D (maska zamiast przycinania).
+- Słabszy refleks i tęczowa poświata – nie przepalają zdjęcia.
+
 ## 0.01 · karta – ruch i refleks
 - Wejście karty: start mocno pomniejszony, obrócony i rozmyty, długie wyhamowanie bez dobicia; odbicie światła po wylądowaniu.
 - Palcem (lub myszą) przechylasz kartę w 3D; satynowy refleks wynika z położenia karty względem światła, a nie z pozycji palca. Większy, miększy refleks.
