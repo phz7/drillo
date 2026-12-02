@@ -1,5 +1,10 @@
 # drillo.pro — wersje
 
+## 0.01 · karta – skróty i winieta
+- Statystyki jako skróty (SER, FOR, BEK, WOL, RUC, PSY) tej samej wielkości co liczby, cieńszą czcionką; ikona „i” pod kartą przełącza na pełne nazwy (zapamiętywane, obraz do wysłania też).
+- Plakietka: większy wynik, węższa, styl jako skrót (ALL, ATK, DEF, S&V), ręka: PRAWA / LEWA; błysk wolniejszy i delikatniejszy.
+- Paseczki i kropeczki słabsze; ich widoczność rośnie, gdy karta się obraca.
+
 ## 0.01 · karta – winieta i plakietka OVR
 - Paseczki i kropeczki tylko na brzegach karty (winieta), w kolorach hologramu motywu; środek czysty – na ekranie i na zapisanym obrazie.
 - Bilans W · P trochę niżej.
