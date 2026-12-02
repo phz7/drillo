@@ -1,5 +1,13 @@
 # drillo.pro — wersje
 
+## 0.01 · poprawki tła, zakładek i karty
+- Tło przy scrollowaniu: boxy znów mocniej rozmyte, słabszy blur tylko w zaciemnieniu pod boxami na dole.
+- Po otwarciu aplikacji zawsze startują newsy (link udostępnionej sesji nadal otwiera trening).
+- Kalendarz: skrót turnieju (np. AO) nie nachodzi na opis.
+- Wybrany turniej: sama obwódka w kolorze turnieju, bez wypełnienia.
+- Zakładki wypełniają rząd – odstęp do OVR taki jak między OVR a zasadami.
+- Karta: paseczki i kropeczki jeszcze słabsze, OVR bez białej obwódki i stałej szerokości (pełne nazwy zmniejszają się, żeby się zmieścić), przycisk „i” w lewym dolnym rogu, jak X w prawym górnym.
+
 ## 0.01 · zakładki i motywy
 - Ikona newsów przeniesiona z górnego paska do zakładek, przed „Trening”.
 - Mniejsze rozmycie pod wszystkimi boxami.
