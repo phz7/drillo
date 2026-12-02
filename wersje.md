@@ -1,5 +1,11 @@
 # drillo.pro — wersje
 
+## 0.01 · karta – winieta i plakietka OVR
+- Paseczki i kropeczki tylko na brzegach karty (winieta), w kolorach hologramu motywu; środek czysty – na ekranie i na zapisanym obrazie.
+- Bilans W · P trochę niżej.
+- Plakietka OVR: napis „OVR”, metaliczna ramka i połysk, błysk przechodzący co kilka sekund (także na przycisku OVR w górnej belce).
+- Pod wynikiem opisy z ikonami: styl gry (np. „Uniwersalny”) i ręka („Prawa ręka”).
+
 ## 0.01 · karta – stopka i zapis
 - „drillo.pro” przy dolnym czubku karty, mniejsze i cieńsze; bilans W · P wyżej.
 - Przycisk OVR w górnej belce: sam wynik na srebrnej (lub złotej) plakietce, bez zdjęcia.
