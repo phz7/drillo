@@ -1,5 +1,12 @@
 # drillo.pro — wersje
 
+## 0.01 · karta – kolory i jakość
+- Odbicie światła rusza niemal od razu, gdy karta leci do przodu.
+- Ostrzejsze zdjęcie: karta nie jest już renderowana w niskiej rozdzielczości podczas animacji; nowe zdjęcia zapisują się w wyższej jakości (do 1200 px).
+- Kolory hologramu zależą od motywu: RG ciepłe, WIM fiolet i zieleń, AO błękity, USO żółto-zielony z niebieskim (też na obrazie do wysłania).
+- Nazwy statystyk wielkimi literami; bilans większy i niżej.
+- Płytka OVR i przycisk OVR w górnej belce: srebrne, a od OVR 75 złote.
+
 ## 0.01 · karta – szlif
 - Odbicie światła przechodzi wcześniej, już podczas lotu karty do przodu.
 - Włosowaty obrys jest częścią karty i nie odkleja się przy ruchu.
