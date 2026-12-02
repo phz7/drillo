@@ -41,7 +41,7 @@ html[data-slam=rg]{--img:url(bg/rg.jpg)}html[data-slam=wim]{--img:url(bg/wim.jpg
 .bgimg{position:fixed;inset:0;z-index:-2;background:linear-gradient(rgba(0,0,0,.12),rgba(0,0,0,.12)),var(--img) center/cover no-repeat,var(--bg);transition:background-image .4s}
 .bgfade{position:absolute;left:0;right:0;top:0;height:120vh;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,.4) 38%,rgba(0,0,0,0) 100%)}
 body{position:relative;isolation:isolate;display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}body>.wrap,body>main,body>section{width:100%}
-.panel,.card,.dock,.pop,.modal{-webkit-backdrop-filter:blur(18px) saturate(1.2);backdrop-filter:blur(18px) saturate(1.2)}
+.panel,.card,.dock,.pop,.modal{-webkit-backdrop-filter:blur(7px) saturate(1.15);backdrop-filter:blur(7px) saturate(1.15)}
 .botfade{position:fixed;left:0;right:0;bottom:-80px;height:calc(230px + env(safe-area-inset-bottom));z-index:-1;pointer-events:none;background:linear-gradient(0deg,#000 0%,#000 calc(80px + env(safe-area-inset-bottom)),rgba(0,0,0,.7) 60%,rgba(0,0,0,0) 100%);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);-webkit-mask-image:linear-gradient(0deg,#000 65%,transparent);mask-image:linear-gradient(0deg,#000 65%,transparent)}
 .cfg .sub{font-style:italic}
 .shead{text-shadow:0 1px 12px rgba(0,0,0,.35)}
@@ -61,7 +61,7 @@ button:focus-visible{outline:3px solid #111;outline-offset:2px;box-shadow:0 0 0 
 .tr{display:flex;align-items:center;gap:8px}
 .slams{display:flex;gap:2px;padding:3px;border-radius:999px;background:rgba(0,0,0,.18)}
 .slam{min-height:40px;min-width:46px;padding:0 11px;border:0;border-radius:999px;background:transparent;font-weight:700;font-size:13px;color:var(--onbg2);transition:background-color .3s,color .3s}
-.slam[aria-pressed=true]{background:var(--hi);color:var(--hink)}
+.slam[aria-pressed=true]{background:var(--p);color:var(--pi);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6),0 2px 8px rgba(0,0,0,.25)}
 .setw{position:relative}
 .gear{width:44px;height:44px;border-radius:999px;border:1.5px solid rgba(255,255,255,.35);background:transparent;color:var(--onbg);display:grid;place-items:center}
 .gear[aria-expanded=true]{background:var(--hi);color:var(--hink);border-color:var(--hi)}
@@ -159,7 +159,7 @@ button:focus-visible{outline:3px solid #111;outline-offset:2px;box-shadow:0 0 0 
 .phc{flex:none;min-height:36px;padding:0 12px 0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.28);color:var(--onbg);font-weight:700;font-size:13px;display:inline-flex;gap:7px;align-items:center}
 .phc b{background:var(--hi);color:var(--hink);border-radius:999px;width:22px;height:22px;display:grid;place-items:center;font-size:12px}.phc span{opacity:.8}
 .card{scroll-margin-top:calc(var(--hh,64px) + var(--sh,110px) + 8px)}
-.sb{display:flex;align-items:center;gap:10px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:6px 6px 6px 12px;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.sb{display:flex;align-items:center;gap:10px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:6px 6px 6px 12px;-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
 .sbs{flex:1;min-width:0}.sbm{font-size:12px;color:var(--muted);font-weight:700;display:flex;align-items:center;gap:4px;white-space:nowrap}.sbm .ic{width:14px;height:14px}
 .sbr{display:flex;align-items:center;gap:4px;margin-top:2px}.sbr b{font-size:26px;font-weight:800;min-width:1.1em;text-align:center;line-height:1}.sbc{font-size:22px;font-weight:800;color:var(--muted);padding:0 2px}
 .sbb{width:32px;height:32px;border-radius:9px;border:1.5px solid var(--line);background:transparent;font-size:18px;font-weight:700;display:grid;place-items:center;padding:0}
@@ -230,7 +230,7 @@ input.ta{height:46px}
 .sbm{width:100%}
 .savec{width:min(300px,78vw)}.motb{width:min(300px,78vw);justify-content:center}
 body,body *{touch-action:manipulation}.pcard,.pcard *{touch-action:none}
-.newsb{position:relative}.newsb[aria-pressed=true]{background:var(--hi);color:var(--hink);border-color:var(--hi)}
+.newsb{position:relative}.mode.modei{padding:0 12px!important}@media(max-width:440px){.modes{gap:2px;padding:3px}.mode{padding:0 8px!important;font-size:14px}.mode.modei{padding:0 9px!important}}@media(max-width:400px){.mode{padding:0 6px!important;font-size:13.5px;letter-spacing:-.01em}.mode.modei{padding:0 7px!important}.mode.modei .ic{width:18px;height:18px}}.mode.modei .ic{display:inline-block!important;width:19px;height:19px}.mode.modei .ndot{top:6px;right:6px;width:8px;height:8px}
 .ndot{position:absolute;top:7px;right:7px;width:9px;height:9px;border-radius:50%;background:#FF5A5F;box-shadow:0 0 0 2px rgba(0,0,0,.4)}
 .iwm{display:flex;flex-wrap:wrap;align-items:baseline;gap:.25em}.wm{display:inline-flex;align-items:baseline;gap:.07em;font-weight:800;letter-spacing:.005em}.wm svg{width:.42em;height:.42em}.wm>span{opacity:.86}
 .hhero .kpis{margin-top:4px}.hgo{display:grid;grid-template-columns:1fr 1fr;gap:8px}.hgo .cta{grid-column:1/-1;margin:0}.hgo .btn{justify-content:center}
@@ -357,7 +357,7 @@ div.cd:not(#cd){font-size:18px}
 <div class="bgimg" aria-hidden="true"></div><div class="topfade" aria-hidden="true"></div><div class="bgfade" aria-hidden="true"></div>
 <header class="top" id="hdr"><div class="wrap">
   <div class="mark" id="logoHome" role="link" tabindex="0" aria-label="drillo.pro"><span class="w1">drillo</span><svg viewBox="0 0 24 24" aria-hidden="true"><defs><mask id="seam"><rect width="24" height="24" fill="#fff"/><path d="M4 4.6c4.2 3.6 4.2 11.2 0 14.8M20 4.6c-4.2 3.6-4.2 11.2 0 14.8" fill="none" stroke="#000" stroke-width="2.1" stroke-linecap="round"/></mask></defs><circle cx="12" cy="12" r="11.5" fill="#DDEE3A" mask="url(#seam)"/></svg><span>pro</span><em class="ver">v0.01</em></div>
-  <div class="tr"><button class="gear newsb" id="newsBtn"></button>
+  <div class="tr">
     <div class="slams" role="group" id="slams"></div>
     <div class="setw">
       <button class="gear" id="gear" aria-haspopup="true" aria-expanded="false"></button>
@@ -1415,10 +1415,10 @@ function renderHome(){const h=HT(),t=T(),el=$('homeView'),d=cardData(),now=Date.
   if(ns.st==='soon'){const tick=()=>{const c=$('cd');if(!c){clearInterval(homeTick);return}const ms=new Date(ND.s+'T00:00:00')-Date.now(),dd=Math.floor(ms/864e5),hh=Math.floor(ms%864e5/36e5),mm=Math.floor(ms%36e5/6e4),ss=Math.floor(ms%6e4/1e3);c.innerHTML=`<span><b>${dd}</b>${h.d}</span><span><b>${String(hh).padStart(2,'0')}</b>${h.h}</span><span><b>${String(mm).padStart(2,'0')}</b>${h.m}</span><span><b>${String(ss).padStart(2,'0')}</b>s</span>`};tick();homeTick=setInterval(tick,1000)}
   const newIds=NEWS.map(n=>n.id).filter(id=>!HM.seen.includes(id));if(newIds.length){setTimeout(()=>{HM.seen.push(...newIds);saveH();renderNewsBtn()},4000)}
 }
-function renderNewsBtn(){const b=$('newsBtn');b.innerHTML=ic('news')+(unseen()?'<i class="ndot"></i>':'');b.setAttribute('aria-label',HT().nT);b.setAttribute('aria-pressed',st.mode==='home')}
+function renderNewsBtn(){const b=$('newsBtn');if(!b)return;b.innerHTML=ic('news')+(unseen()?'<i class="ndot"></i>':'');b.setAttribute('aria-label',HT().nT);b.setAttribute('aria-selected',st.mode==='home')}
 $('ivBtn').onclick=()=>{$('pop').hidden=true;$('gear').setAttribute('aria-expanded','false');openIntro()};
 $('logoHome').onclick=()=>{setMode('home');scrollTo({top:0,behavior:RM?'auto':'smooth'})};$('logoHome').onkeydown=e=>{if(e.key==='Enter')$('logoHome').click()};
-$('newsBtn').onclick=()=>{setMode('home');scrollTo({top:0,behavior:RM?'auto':'smooth'})};
+
 $('homeView').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(!b)return;const k=b.dataset.h,h=HT();
   if(k==='go'){setMode(b.dataset.m);scrollTo({top:0})}
   else if(k==='theme'){st.slam=b.dataset.k;save();renderCfg();if(st.gen)renderSession();writeHash();toast(fill2(h.themeSet,{s:st.slam.toUpperCase()}))}
@@ -1428,8 +1428,8 @@ $('homeView').addEventListener('click',e=>{const b=e.target.closest('[data-h]');
 /* modes */
 function setMode(m){st.mode=m;save();for(const v of ['train','match','post','home'])$(v+'View').classList.toggle('hidden',m!==v);
   document.querySelectorAll('.mode').forEach(b=>b.setAttribute('aria-selected',b.dataset.m===m));if(m==='match')renderMatch();if(m==='post')renderPost();if(m==='home')renderHome();else clearInterval(homeTick);renderNewsBtn();renderCtx()}
-$('modes').onclick=e=>{const b=e.target.closest('.mode');if(b)setMode(b.dataset.m)};
-function renderModes(){const t=T();$('modes').innerHTML=`<button class="mode" role="tab" data-m="train" aria-selected="${st.mode==='train'}">${ic('target')}${t.trainM}</button><button class="mode" role="tab" data-m="match" aria-selected="${st.mode==='match'}">${ic('trophy')}${t.matchM}</button><button class="mode" role="tab" data-m="post" aria-selected="${st.mode==='post'}">${ic('post')}${t.postM}</button>`;
+$('modes').onclick=e=>{const b=e.target.closest('.mode');if(!b)return;setMode(b.dataset.m);if(b.dataset.m==='home')scrollTo({top:0,behavior:RM?'auto':'smooth'})};
+function renderModes(){const t=T();$('modes').innerHTML=`<button class="mode modei newsb" role="tab" id="newsBtn" data-m="home" aria-selected="${st.mode==='home'}"></button><button class="mode" role="tab" data-m="train" aria-selected="${st.mode==='train'}">${ic('target')}${t.trainM}</button><button class="mode" role="tab" data-m="match" aria-selected="${st.mode==='match'}">${ic('trophy')}${t.matchM}</button><button class="mode" role="tab" data-m="post" aria-selected="${st.mode==='post'}">${ic('post')}${t.postM}</button>`;renderNewsBtn();
   const w=top(PROF.weak)[0],h=$('profHint');if(w&&W2F[w[0]]&&!st.foc.includes(W2F[w[0]])){const f=W2F[w[0]];h.innerHTML=`${MT().hint} <b>${t.fo[f]}</b> <button class="lnk" data-f="${f}">${MT().apply}</button>`;h.hidden=false}else{h.hidden=true;h.innerHTML=''}
   if(PROF.hw){h.innerHTML+=`${h.hidden?'':'<br>'}${PT().hwHint} <b>${esc(PROF.hw)}</b>`;h.hidden=false}
   renderProfBar();$('rulesBtn').innerHTML=ic('book');$('rulesBtn').setAttribute('aria-label',st.lang==='pl'?'Zasady tenisa':'Tennis rules');

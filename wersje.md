@@ -1,5 +1,10 @@
 # drillo.pro — wersje
 
+## 0.01 · zakładki i motywy
+- Ikona newsów przeniesiona z górnego paska do zakładek, przed „Trening”.
+- Mniejsze rozmycie pod wszystkimi boxami.
+- Wybrany turniej (RG, WIM, AO, USO) podświetlony w jego kolorze.
+
 ## 0.01 · karta – skróty i winieta
 - Statystyki jako skróty (SER, FOR, BEK, WOL, RUC, PSY) tej samej wielkości co liczby, cieńszą czcionką; ikona „i” pod kartą przełącza na pełne nazwy (zapamiętywane, obraz do wysłania też).
 - Plakietka: większy wynik, węższa, styl jako skrót (ALL, ATK, DEF, S&V), ręka: PRAWA / LEWA; błysk wolniejszy i delikatniejszy.
